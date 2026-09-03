@@ -1,0 +1,14 @@
+{
+  "currentPortfolio": {
+    "equity": {
+      "isin": "IE00B4L5Y983",
+      "lots": 10
+    }
+  },
+  "marketData": {
+    "equity": {
+      "price": 100
+    }
+  },
+  "history": []
+}

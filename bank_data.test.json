@@ -1,0 +1,20 @@
+{
+  "accounts": [
+    {
+      "id": "acc_bpm",
+      "wallets": [
+        {
+          "id": "w_bpm_main",
+          "balance": 3000
+        }
+      ]
+    }
+  ],
+  "transactions": [
+    {
+      "id": "tx_1",
+      "amount": -50,
+      "walletId": "w_bpm_main"
+    }
+  ]
+}

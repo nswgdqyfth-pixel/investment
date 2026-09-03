@@ -1,0 +1,3001 @@
+{
+  "portfolio": {
+    "bpm": {
+      "equity": {
+        "lots": 51,
+        "isin": "IE00BK5BQT80",
+        "pmc": 109.17,
+        "commission": 0
+      },
+      "smallcap": {
+        "lots": 0,
+        "isin": "IE00BF4RFH31",
+        "pmc": 0,
+        "commission": 0
+      },
+      "bond": {
+        "lots": 2175,
+        "isin": "IE00BDBRDM35",
+        "pmc": 6.59,
+        "commission": 0
+      },
+      "overnight": {
+        "lots": 0,
+        "isin": "LU0290358497",
+        "pmc": 0,
+        "commission": 0
+      },
+      "gold": {
+        "lots": 141,
+        "isin": "IE00B4ND3602",
+        "pmc": 47.05,
+        "commission": 0
+      },
+      "cash": 920,
+      "totalCommissions": 211
+    },
+    "traderepublic": {
+      "equity": {
+        "lots": 4.200000000000001,
+        "isin": "IE00BK5BQT80",
+        "pmc": 150,
+        "commission": 0
+      },
+      "smallcap": {
+        "lots": 0,
+        "isin": "IE00BF4RFH31",
+        "pmc": 0,
+        "commission": 0
+      },
+      "bond": {
+        "lots": 0,
+        "isin": "IE00BDBRDM35",
+        "pmc": 0,
+        "commission": 0
+      },
+      "overnight": {
+        "lots": 0,
+        "isin": "LU0290358497",
+        "pmc": 0,
+        "commission": 0
+      },
+      "gold": {
+        "lots": 0,
+        "isin": "IE00B4ND3602",
+        "pmc": 0,
+        "commission": 0
+      },
+      "cash": 0,
+      "totalCommissions": 0
+    },
+    "history": [
+      {
+        "id": "1787393367672",
+        "broker": "bpm",
+        "date": "2026-08-22T10:09:27.672Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        }
+      },
+      {
+        "id": "1787393595538",
+        "broker": "bpm",
+        "date": "2026-08-22T10:13:15.538Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        }
+      },
+      {
+        "id": "1787393902494",
+        "broker": "bpm",
+        "date": "2026-08-22T10:18:22.494Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        }
+      },
+      {
+        "id": "1787393955032",
+        "broker": "bpm",
+        "date": "2026-08-22T10:19:15.032Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        }
+      },
+      {
+        "id": "1787394051097",
+        "broker": "bpm",
+        "date": "2026-08-22T10:20:51.097Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        }
+      },
+      {
+        "id": "1787394188699",
+        "broker": "bpm",
+        "date": "2026-08-22T10:23:08.699Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        }
+      },
+      {
+        "id": "1787394565211",
+        "broker": "bpm",
+        "date": "2026-08-22T10:29:25.211Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        }
+      },
+      {
+        "id": "1787403506024",
+        "broker": "bpm",
+        "date": "2026-08-22T12:58:26.024Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        }
+      },
+      {
+        "id": "1787403604643",
+        "broker": "bpm",
+        "date": "2026-08-22T13:00:04.643Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        }
+      },
+      {
+        "id": "1787406701148",
+        "broker": "bpm",
+        "date": "2026-08-22T13:51:41.148Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        }
+      },
+      {
+        "id": "1787411319674",
+        "broker": "bpm",
+        "date": "2026-08-22T15:08:39.674Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        }
+      },
+      {
+        "id": "1787411606943",
+        "broker": "bpm",
+        "date": "2026-08-22T15:13:26.943Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        }
+      },
+      {
+        "id": "1787413490939",
+        "broker": "bpm",
+        "date": "2026-08-22T15:44:50.939Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        }
+      },
+      {
+        "id": "1787413659061",
+        "broker": "bpm",
+        "date": "2026-08-22T15:47:39.061Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        }
+      },
+      {
+        "id": "1787413750556",
+        "broker": "bpm",
+        "date": "2026-08-22T15:49:10.556Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        }
+      },
+      {
+        "id": "1787565955115",
+        "broker": "bpm",
+        "date": "2026-08-24T10:05:55.115Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        }
+      },
+      {
+        "id": "1787566849402",
+        "broker": "bpm",
+        "date": "2026-08-24T10:20:49.402Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        }
+      },
+      {
+        "id": "1787567092441",
+        "broker": "bpm",
+        "date": "2026-08-24T10:24:52.441Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        }
+      },
+      {
+        "id": "1787567815624",
+        "broker": "bpm",
+        "date": "2026-08-24T10:36:55.624Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        }
+      },
+      {
+        "id": "1787567886645",
+        "broker": "bpm",
+        "date": "2026-08-24T10:38:06.645Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        }
+      },
+      {
+        "id": "1787568102209",
+        "broker": "bpm",
+        "date": "2026-08-24T10:41:42.209Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        }
+      },
+      {
+        "id": "1787568368664",
+        "broker": "bpm",
+        "date": "2026-08-24T10:46:08.664Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        }
+      },
+      {
+        "id": "1787568567545",
+        "broker": "bpm",
+        "date": "2026-08-24T10:49:27.545Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        }
+      },
+      {
+        "id": "1787568688594",
+        "broker": "bpm",
+        "date": "2026-08-24T10:51:28.594Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        }
+      },
+      {
+        "id": "1787568766135",
+        "broker": "bpm",
+        "date": "2026-08-24T10:52:46.135Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        }
+      },
+      {
+        "id": "1787568950947",
+        "broker": "bpm",
+        "date": "2026-08-24T10:55:50.947Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        }
+      },
+      {
+        "id": "1787640515730",
+        "broker": "bpm",
+        "date": "2026-08-25T06:48:35.730Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        }
+      },
+      {
+        "id": "1787640841785",
+        "broker": "bpm",
+        "date": "2026-08-25T06:54:01.785Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        }
+      },
+      {
+        "id": "1787640985209",
+        "broker": "bpm",
+        "date": "2026-08-25T06:56:25.209Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        }
+      },
+      {
+        "id": "1787641094843",
+        "broker": "bpm",
+        "date": "2026-08-25T06:58:14.843Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        }
+      },
+      {
+        "id": "1787642569251",
+        "broker": "bpm",
+        "date": "2026-08-25T07:22:49.251Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        }
+      },
+      {
+        "id": "1787642671302",
+        "broker": "bpm",
+        "date": "2026-08-25T07:24:31.302Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        }
+      },
+      {
+        "id": "1787642815543",
+        "broker": "bpm",
+        "date": "2026-08-25T07:26:55.543Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        }
+      },
+      {
+        "id": "1787643672745",
+        "broker": "bpm",
+        "date": "2026-08-25T07:41:12.745Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        }
+      },
+      {
+        "id": "1787643799496",
+        "broker": "bpm",
+        "date": "2026-08-25T07:43:19.496Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        }
+      },
+      {
+        "id": "1787643948429",
+        "broker": "bpm",
+        "date": "2026-08-25T07:45:48.429Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        }
+      },
+      {
+        "id": "1787645230900",
+        "broker": "bpm",
+        "date": "2026-08-25T08:07:10.900Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        }
+      },
+      {
+        "id": "1787645686273",
+        "broker": "bpm",
+        "date": "2026-08-25T08:14:46.273Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        }
+      },
+      {
+        "id": "1787646132642",
+        "broker": "bpm",
+        "date": "2026-08-25T08:22:12.642Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        }
+      },
+      {
+        "id": "1787899925080",
+        "broker": "bpm",
+        "date": "2026-08-28T06:52:05.080Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        }
+      },
+      {
+        "id": "1787899971101",
+        "broker": "bpm",
+        "date": "2026-08-28T06:52:51.101Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        }
+      },
+      {
+        "id": "1787900252400",
+        "broker": "bpm",
+        "date": "2026-08-28T06:57:32.400Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        }
+      },
+      {
+        "id": "1787900341250",
+        "broker": "bpm",
+        "date": "2026-08-28T06:59:01.250Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        }
+      },
+      {
+        "id": "1787900832108",
+        "broker": "bpm",
+        "date": "2026-08-28T07:07:12.108Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        }
+      },
+      {
+        "id": "1787900849447",
+        "broker": "bpm",
+        "date": "2026-08-28T07:07:29.447Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        }
+      },
+      {
+        "id": "1787903155420",
+        "broker": "bpm",
+        "date": "2026-08-28T07:45:55.420Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        }
+      },
+      {
+        "id": "1787903175376",
+        "broker": "bpm",
+        "date": "2026-08-28T07:46:15.376Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        }
+      },
+      {
+        "id": "1787903323868",
+        "broker": "bpm",
+        "date": "2026-08-28T07:48:43.868Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        }
+      },
+      {
+        "id": "1787903348908",
+        "broker": "bpm",
+        "date": "2026-08-28T07:49:08.908Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        }
+      },
+      {
+        "id": "1788009461516",
+        "broker": "bpm",
+        "date": "2026-08-29T13:17:41.516Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        },
+        "isCashback": false
+      },
+      {
+        "id": "1788009470618",
+        "broker": "bpm",
+        "date": "2026-08-29T13:17:50.618Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        },
+        "isCashback": false
+      },
+      {
+        "id": "1788009470622",
+        "broker": "traderepublic",
+        "date": "2026-08-29T13:17:50.622Z",
+        "totalAmount": 15,
+        "split": {
+          "equity": {
+            "lots": 0.1,
+            "price": 150,
+            "amount": 15,
+            "commission": 0
+          }
+        },
+        "isCashback": true
+      },
+      {
+        "id": "1788009598015",
+        "broker": "bpm",
+        "date": "2026-08-29T13:19:58.015Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        },
+        "isCashback": false
+      },
+      {
+        "id": "1788009598018",
+        "broker": "traderepublic",
+        "date": "2026-08-29T13:19:58.018Z",
+        "totalAmount": 15,
+        "split": {
+          "equity": {
+            "lots": 0.1,
+            "price": 150,
+            "amount": 15,
+            "commission": 0
+          }
+        },
+        "isCashback": true
+      },
+      {
+        "id": "1788009611913",
+        "broker": "bpm",
+        "date": "2026-08-29T13:20:11.913Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        },
+        "isCashback": false
+      },
+      {
+        "id": "1788009611917",
+        "broker": "traderepublic",
+        "date": "2026-08-29T13:20:11.917Z",
+        "totalAmount": 15,
+        "split": {
+          "equity": {
+            "lots": 0.1,
+            "price": 150,
+            "amount": 15,
+            "commission": 0
+          }
+        },
+        "isCashback": true
+      },
+      {
+        "id": "1788009683538",
+        "broker": "bpm",
+        "date": "2026-08-29T13:21:23.538Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        },
+        "isCashback": false
+      },
+      {
+        "id": "1788009683542",
+        "broker": "traderepublic",
+        "date": "2026-08-29T13:21:23.542Z",
+        "totalAmount": 15,
+        "split": {
+          "equity": {
+            "lots": 0.1,
+            "price": 150,
+            "amount": 15,
+            "commission": 0
+          }
+        },
+        "isCashback": true
+      },
+      {
+        "id": "1788009775798",
+        "broker": "bpm",
+        "date": "2026-08-29T13:22:55.798Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        },
+        "isCashback": false
+      },
+      {
+        "id": "1788009775802",
+        "broker": "traderepublic",
+        "date": "2026-08-29T13:22:55.802Z",
+        "totalAmount": 15,
+        "split": {
+          "equity": {
+            "lots": 0.1,
+            "price": 150,
+            "amount": 15,
+            "commission": 0
+          }
+        },
+        "isCashback": true
+      },
+      {
+        "id": "1788009879358",
+        "broker": "bpm",
+        "date": "2026-08-29T13:24:39.358Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        },
+        "isCashback": false
+      },
+      {
+        "id": "1788009879362",
+        "broker": "traderepublic",
+        "date": "2026-08-29T13:24:39.362Z",
+        "totalAmount": 15,
+        "split": {
+          "equity": {
+            "lots": 0.1,
+            "price": 150,
+            "amount": 15,
+            "commission": 0
+          }
+        },
+        "isCashback": true
+      },
+      {
+        "id": "1788010480740",
+        "broker": "bpm",
+        "date": "2026-08-29T13:34:40.740Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        },
+        "isCashback": false
+      },
+      {
+        "id": "1788010480745",
+        "broker": "traderepublic",
+        "date": "2026-08-29T13:34:40.745Z",
+        "totalAmount": 15,
+        "split": {
+          "equity": {
+            "lots": 0.1,
+            "price": 150,
+            "amount": 15,
+            "commission": 0
+          }
+        },
+        "isCashback": true
+      },
+      {
+        "id": "1788093265739",
+        "broker": "bpm",
+        "date": "2026-08-30T12:34:25.739Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        },
+        "isCashback": false
+      },
+      {
+        "id": "1788093265744",
+        "broker": "traderepublic",
+        "date": "2026-08-30T12:34:25.744Z",
+        "totalAmount": 15,
+        "split": {
+          "equity": {
+            "lots": 0.1,
+            "price": 150,
+            "amount": 15,
+            "commission": 0
+          }
+        },
+        "isCashback": true
+      },
+      {
+        "id": "1788093279341",
+        "broker": "bpm",
+        "date": "2026-08-30T12:34:39.341Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        },
+        "isCashback": false
+      },
+      {
+        "id": "1788093279345",
+        "broker": "traderepublic",
+        "date": "2026-08-30T12:34:39.345Z",
+        "totalAmount": 15,
+        "split": {
+          "equity": {
+            "lots": 0.1,
+            "price": 150,
+            "amount": 15,
+            "commission": 0
+          }
+        },
+        "isCashback": true
+      },
+      {
+        "id": "1788160990786",
+        "broker": "bpm",
+        "date": "2026-08-31T07:23:10.786Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        },
+        "isCashback": false
+      },
+      {
+        "id": "1788160990789",
+        "broker": "traderepublic",
+        "date": "2026-08-31T07:23:10.789Z",
+        "totalAmount": 15,
+        "split": {
+          "equity": {
+            "lots": 0.1,
+            "price": 150,
+            "amount": 15,
+            "commission": 0
+          }
+        },
+        "isCashback": true
+      },
+      {
+        "id": "1788161053481",
+        "broker": "bpm",
+        "date": "2026-08-31T07:24:13.481Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        },
+        "isCashback": false
+      },
+      {
+        "id": "1788161053485",
+        "broker": "traderepublic",
+        "date": "2026-08-31T07:24:13.485Z",
+        "totalAmount": 15,
+        "split": {
+          "equity": {
+            "lots": 0.1,
+            "price": 150,
+            "amount": 15,
+            "commission": 0
+          }
+        },
+        "isCashback": true
+      },
+      {
+        "id": "1788161426285",
+        "broker": "bpm",
+        "date": "2026-08-31T07:30:26.285Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        },
+        "isCashback": false
+      },
+      {
+        "id": "1788161426288",
+        "broker": "traderepublic",
+        "date": "2026-08-31T07:30:26.288Z",
+        "totalAmount": 15,
+        "split": {
+          "equity": {
+            "lots": 0.1,
+            "price": 150,
+            "amount": 15,
+            "commission": 0
+          }
+        },
+        "isCashback": true
+      },
+      {
+        "id": "1788161717281",
+        "broker": "bpm",
+        "date": "2026-08-31T07:35:17.281Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        },
+        "isCashback": false
+      },
+      {
+        "id": "1788161717287",
+        "broker": "traderepublic",
+        "date": "2026-08-31T07:35:17.287Z",
+        "totalAmount": 15,
+        "split": {
+          "equity": {
+            "lots": 0.1,
+            "price": 150,
+            "amount": 15,
+            "commission": 0
+          }
+        },
+        "isCashback": true
+      },
+      {
+        "id": "1788161751715",
+        "broker": "bpm",
+        "date": "2026-08-31T07:35:51.715Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        },
+        "isCashback": false
+      },
+      {
+        "id": "1788161751719",
+        "broker": "traderepublic",
+        "date": "2026-08-31T07:35:51.719Z",
+        "totalAmount": 15,
+        "split": {
+          "equity": {
+            "lots": 0.1,
+            "price": 150,
+            "amount": 15,
+            "commission": 0
+          }
+        },
+        "isCashback": true
+      },
+      {
+        "id": "1788161823259",
+        "broker": "bpm",
+        "date": "2026-08-31T07:37:03.259Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        },
+        "isCashback": false
+      },
+      {
+        "id": "1788161823264",
+        "broker": "traderepublic",
+        "date": "2026-08-31T07:37:03.264Z",
+        "totalAmount": 15,
+        "split": {
+          "equity": {
+            "lots": 0.1,
+            "price": 150,
+            "amount": 15,
+            "commission": 0
+          }
+        },
+        "isCashback": true
+      },
+      {
+        "id": "1788162059997",
+        "broker": "bpm",
+        "date": "2026-08-31T07:40:59.997Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        },
+        "isCashback": false
+      },
+      {
+        "id": "1788162060005",
+        "broker": "traderepublic",
+        "date": "2026-08-31T07:41:00.005Z",
+        "totalAmount": 15,
+        "split": {
+          "equity": {
+            "lots": 0.1,
+            "price": 150,
+            "amount": 15,
+            "commission": 0
+          }
+        },
+        "isCashback": true
+      },
+      {
+        "id": "1788162131562",
+        "broker": "bpm",
+        "date": "2026-08-31T07:42:11.562Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        },
+        "isCashback": false
+      },
+      {
+        "id": "1788162131565",
+        "broker": "traderepublic",
+        "date": "2026-08-31T07:42:11.565Z",
+        "totalAmount": 15,
+        "split": {
+          "equity": {
+            "lots": 0.1,
+            "price": 150,
+            "amount": 15,
+            "commission": 0
+          }
+        },
+        "isCashback": true
+      },
+      {
+        "id": "1788162151042",
+        "broker": "bpm",
+        "date": "2026-08-31T07:42:31.042Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        },
+        "isCashback": false
+      },
+      {
+        "id": "1788162151045",
+        "broker": "traderepublic",
+        "date": "2026-08-31T07:42:31.045Z",
+        "totalAmount": 15,
+        "split": {
+          "equity": {
+            "lots": 0.1,
+            "price": 150,
+            "amount": 15,
+            "commission": 0
+          }
+        },
+        "isCashback": true
+      },
+      {
+        "id": "1788162294204",
+        "broker": "bpm",
+        "date": "2026-08-31T07:44:54.204Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        },
+        "isCashback": false
+      },
+      {
+        "id": "1788162294208",
+        "broker": "traderepublic",
+        "date": "2026-08-31T07:44:54.208Z",
+        "totalAmount": 15,
+        "split": {
+          "equity": {
+            "lots": 0.1,
+            "price": 150,
+            "amount": 15,
+            "commission": 0
+          }
+        },
+        "isCashback": true
+      },
+      {
+        "id": "1788163089201",
+        "broker": "bpm",
+        "date": "2026-08-31T07:58:09.201Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        },
+        "isCashback": false
+      },
+      {
+        "id": "1788163089206",
+        "broker": "traderepublic",
+        "date": "2026-08-31T07:58:09.206Z",
+        "totalAmount": 15,
+        "split": {
+          "equity": {
+            "lots": 0.1,
+            "price": 150,
+            "amount": 15,
+            "commission": 0
+          }
+        },
+        "isCashback": true
+      },
+      {
+        "id": "1788163670419",
+        "broker": "bpm",
+        "date": "2026-08-31T08:07:50.419Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        },
+        "isCashback": false
+      },
+      {
+        "id": "1788163670422",
+        "broker": "traderepublic",
+        "date": "2026-08-31T08:07:50.422Z",
+        "totalAmount": 15,
+        "split": {
+          "equity": {
+            "lots": 0.1,
+            "price": 150,
+            "amount": 15,
+            "commission": 0
+          }
+        },
+        "isCashback": true
+      },
+      {
+        "id": "1788164422528",
+        "broker": "bpm",
+        "date": "2026-08-31T08:20:22.528Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        },
+        "isCashback": false
+      },
+      {
+        "id": "1788164422531",
+        "broker": "traderepublic",
+        "date": "2026-08-31T08:20:22.531Z",
+        "totalAmount": 15,
+        "split": {
+          "equity": {
+            "lots": 0.1,
+            "price": 150,
+            "amount": 15,
+            "commission": 0
+          }
+        },
+        "isCashback": true
+      },
+      {
+        "id": "1788170284322",
+        "broker": "bpm",
+        "date": "2026-08-31T09:58:04.322Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        },
+        "isCashback": false
+      },
+      {
+        "id": "1788170284327",
+        "broker": "traderepublic",
+        "date": "2026-08-31T09:58:04.327Z",
+        "totalAmount": 15,
+        "split": {
+          "equity": {
+            "lots": 0.1,
+            "price": 150,
+            "amount": 15,
+            "commission": 0
+          }
+        },
+        "isCashback": true
+      },
+      {
+        "id": "1788172095515",
+        "broker": "bpm",
+        "date": "2026-08-31T10:28:15.515Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        },
+        "isCashback": false
+      },
+      {
+        "id": "1788172095520",
+        "broker": "traderepublic",
+        "date": "2026-08-31T10:28:15.520Z",
+        "totalAmount": 15,
+        "split": {
+          "equity": {
+            "lots": 0.1,
+            "price": 150,
+            "amount": 15,
+            "commission": 0
+          }
+        },
+        "isCashback": true
+      },
+      {
+        "id": "1788174693148",
+        "broker": "bpm",
+        "date": "2026-08-31T11:11:33.148Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        },
+        "isCashback": false
+      },
+      {
+        "id": "1788174693153",
+        "broker": "traderepublic",
+        "date": "2026-08-31T11:11:33.153Z",
+        "totalAmount": 15,
+        "split": {
+          "equity": {
+            "lots": 0.1,
+            "price": 150,
+            "amount": 15,
+            "commission": 0
+          }
+        },
+        "isCashback": true
+      },
+      {
+        "id": "1788174830337",
+        "broker": "bpm",
+        "date": "2026-08-31T11:13:50.338Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        },
+        "isCashback": false
+      },
+      {
+        "id": "1788174830341",
+        "broker": "traderepublic",
+        "date": "2026-08-31T11:13:50.341Z",
+        "totalAmount": 15,
+        "split": {
+          "equity": {
+            "lots": 0.1,
+            "price": 150,
+            "amount": 15,
+            "commission": 0
+          }
+        },
+        "isCashback": true
+      },
+      {
+        "id": "1788252793157",
+        "broker": "bpm",
+        "date": "2026-09-01T08:53:13.157Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        },
+        "isCashback": false
+      },
+      {
+        "id": "1788252793162",
+        "broker": "traderepublic",
+        "date": "2026-09-01T08:53:13.162Z",
+        "totalAmount": 15,
+        "split": {
+          "equity": {
+            "lots": 0.1,
+            "price": 150,
+            "amount": 15,
+            "commission": 0
+          }
+        },
+        "isCashback": true
+      },
+      {
+        "id": "1788253054451",
+        "broker": "bpm",
+        "date": "2026-09-01T08:57:34.451Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        },
+        "isCashback": false
+      },
+      {
+        "id": "1788253054457",
+        "broker": "traderepublic",
+        "date": "2026-09-01T08:57:34.457Z",
+        "totalAmount": 15,
+        "split": {
+          "equity": {
+            "lots": 0.1,
+            "price": 150,
+            "amount": 15,
+            "commission": 0
+          }
+        },
+        "isCashback": true
+      },
+      {
+        "id": "1788253100462",
+        "broker": "bpm",
+        "date": "2026-09-01T08:58:20.462Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        },
+        "isCashback": false
+      },
+      {
+        "id": "1788253100466",
+        "broker": "traderepublic",
+        "date": "2026-09-01T08:58:20.466Z",
+        "totalAmount": 15,
+        "split": {
+          "equity": {
+            "lots": 0.1,
+            "price": 150,
+            "amount": 15,
+            "commission": 0
+          }
+        },
+        "isCashback": true
+      },
+      {
+        "id": "1788253137585",
+        "broker": "bpm",
+        "date": "2026-09-01T08:58:57.585Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        },
+        "isCashback": false
+      },
+      {
+        "id": "1788253137588",
+        "broker": "traderepublic",
+        "date": "2026-09-01T08:58:57.588Z",
+        "totalAmount": 15,
+        "split": {
+          "equity": {
+            "lots": 0.1,
+            "price": 150,
+            "amount": 15,
+            "commission": 0
+          }
+        },
+        "isCashback": true
+      },
+      {
+        "id": "1788253557393",
+        "broker": "bpm",
+        "date": "2026-09-01T09:05:57.393Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        },
+        "isCashback": false
+      },
+      {
+        "id": "1788253557396",
+        "broker": "traderepublic",
+        "date": "2026-09-01T09:05:57.396Z",
+        "totalAmount": 15,
+        "split": {
+          "equity": {
+            "lots": 0.1,
+            "price": 150,
+            "amount": 15,
+            "commission": 0
+          }
+        },
+        "isCashback": true
+      },
+      {
+        "id": "1788262237165",
+        "broker": "bpm",
+        "date": "2026-09-01T11:30:37.165Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        },
+        "isCashback": false
+      },
+      {
+        "id": "1788262237168",
+        "broker": "traderepublic",
+        "date": "2026-09-01T11:30:37.168Z",
+        "totalAmount": 15,
+        "split": {
+          "equity": {
+            "lots": 0.1,
+            "price": 150,
+            "amount": 15,
+            "commission": 0
+          }
+        },
+        "isCashback": true
+      },
+      {
+        "id": "1788265022931",
+        "broker": "bpm",
+        "date": "2026-09-01T12:17:02.931Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        },
+        "isCashback": false
+      },
+      {
+        "id": "1788265022935",
+        "broker": "traderepublic",
+        "date": "2026-09-01T12:17:02.935Z",
+        "totalAmount": 15,
+        "split": {
+          "equity": {
+            "lots": 0.1,
+            "price": 150,
+            "amount": 15,
+            "commission": 0
+          }
+        },
+        "isCashback": true
+      },
+      {
+        "id": "1788265157667",
+        "broker": "bpm",
+        "date": "2026-09-01T12:19:17.667Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        },
+        "isCashback": false
+      },
+      {
+        "id": "1788265157671",
+        "broker": "traderepublic",
+        "date": "2026-09-01T12:19:17.671Z",
+        "totalAmount": 15,
+        "split": {
+          "equity": {
+            "lots": 0.1,
+            "price": 150,
+            "amount": 15,
+            "commission": 0
+          }
+        },
+        "isCashback": true
+      },
+      {
+        "id": "1788265264078",
+        "broker": "bpm",
+        "date": "2026-09-01T12:21:04.078Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        },
+        "isCashback": false
+      },
+      {
+        "id": "1788265264081",
+        "broker": "traderepublic",
+        "date": "2026-09-01T12:21:04.081Z",
+        "totalAmount": 15,
+        "split": {
+          "equity": {
+            "lots": 0.1,
+            "price": 150,
+            "amount": 15,
+            "commission": 0
+          }
+        },
+        "isCashback": true
+      },
+      {
+        "id": "1788265476860",
+        "broker": "bpm",
+        "date": "2026-09-01T12:24:36.860Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        },
+        "isCashback": false
+      },
+      {
+        "id": "1788265476864",
+        "broker": "traderepublic",
+        "date": "2026-09-01T12:24:36.864Z",
+        "totalAmount": 15,
+        "split": {
+          "equity": {
+            "lots": 0.1,
+            "price": 150,
+            "amount": 15,
+            "commission": 0
+          }
+        },
+        "isCashback": true
+      },
+      {
+        "id": "1788266721134",
+        "broker": "bpm",
+        "date": "2026-09-01T12:45:21.134Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        },
+        "isCashback": false
+      },
+      {
+        "id": "1788266721139",
+        "broker": "traderepublic",
+        "date": "2026-09-01T12:45:21.139Z",
+        "totalAmount": 15,
+        "split": {
+          "equity": {
+            "lots": 0.1,
+            "price": 150,
+            "amount": 15,
+            "commission": 0
+          }
+        },
+        "isCashback": true
+      },
+      {
+        "id": "1788268578938",
+        "broker": "bpm",
+        "date": "2026-09-01T13:16:18.938Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        },
+        "isCashback": false
+      },
+      {
+        "id": "1788268578942",
+        "broker": "traderepublic",
+        "date": "2026-09-01T13:16:18.942Z",
+        "totalAmount": 15,
+        "split": {
+          "equity": {
+            "lots": 0.1,
+            "price": 150,
+            "amount": 15,
+            "commission": 0
+          }
+        },
+        "isCashback": true
+      },
+      {
+        "id": "1788274163545",
+        "broker": "bpm",
+        "date": "2026-09-01T14:49:23.545Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        },
+        "isCashback": false
+      },
+      {
+        "id": "1788274163549",
+        "broker": "traderepublic",
+        "date": "2026-09-01T14:49:23.549Z",
+        "totalAmount": 15,
+        "split": {
+          "equity": {
+            "lots": 0.1,
+            "price": 150,
+            "amount": 15,
+            "commission": 0
+          }
+        },
+        "isCashback": true
+      },
+      {
+        "id": "1788274260274",
+        "broker": "bpm",
+        "date": "2026-09-01T14:51:00.274Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        },
+        "isCashback": false
+      },
+      {
+        "id": "1788274260280",
+        "broker": "traderepublic",
+        "date": "2026-09-01T14:51:00.280Z",
+        "totalAmount": 15,
+        "split": {
+          "equity": {
+            "lots": 0.1,
+            "price": 150,
+            "amount": 15,
+            "commission": 0
+          }
+        },
+        "isCashback": true
+      },
+      {
+        "id": "1788274745603",
+        "broker": "bpm",
+        "date": "2026-09-01T14:59:05.603Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        },
+        "isCashback": false
+      },
+      {
+        "id": "1788274745610",
+        "broker": "traderepublic",
+        "date": "2026-09-01T14:59:05.610Z",
+        "totalAmount": 15,
+        "split": {
+          "equity": {
+            "lots": 0.1,
+            "price": 150,
+            "amount": 15,
+            "commission": 0
+          }
+        },
+        "isCashback": true
+      },
+      {
+        "id": "1788275556702",
+        "broker": "bpm",
+        "date": "2026-09-01T15:12:36.702Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        },
+        "isCashback": false
+      },
+      {
+        "id": "1788275556708",
+        "broker": "traderepublic",
+        "date": "2026-09-01T15:12:36.708Z",
+        "totalAmount": 15,
+        "split": {
+          "equity": {
+            "lots": 0.1,
+            "price": 150,
+            "amount": 15,
+            "commission": 0
+          }
+        },
+        "isCashback": true
+      }
+    ],
+    "totalCommissions": 211
+  },
+  "market": {
+    "prices": {
+      "equity": 155,
+      "smallcap": 100,
+      "bond": 5,
+      "overnight": 100,
+      "gold": 77
+    },
+    "isinPrices": {
+      "IE00BK5BQT80": 155,
+      "IE00BMVB5R75": 100,
+      "IE00B4L5Y983": 103.5,
+      "IE00BDBRDM35": 5,
+      "IE00B4ND3602": 77,
+      "IE00BF4RFH31": 100,
+      "LU0290358497": 100,
+      "IE00B5BMR087": 100,
+      "IE00B53SZ296": 100,
+      "LU0292107645": 100,
+      "LU0380865021": 100,
+      "IE00BHZR8562": 100,
+      "IE00B66F4759": 100,
+      "JE00B1VS3333": 100,
+      "IE00BMC38744": 100
+    },
+    "signals": {
+      "equity": {
+        "trend": 1,
+        "vol": "low",
+        "dd": "shallow"
+      },
+      "bond": {
+        "trend": 1,
+        "vol": "low",
+        "dd": "shallow"
+      },
+      "gold": {
+        "trend": -1,
+        "vol": "med",
+        "dd": "shallow"
+      }
+    },
+    "lastUpdate": "2026-09-01T15:12:36.690Z",
+    "ai_status": "offline"
+  }
+}

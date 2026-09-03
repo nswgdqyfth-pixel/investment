@@ -1,0 +1,218 @@
+{
+  "accounts": [
+    {
+      "id": "acc_bpm",
+      "name": "BPM",
+      "institutionType": "BANK",
+      "icon": "fa-building-columns",
+      "color": "#10b981",
+      "wallets": [
+        {
+          "id": "w_bpm_main",
+          "accountId": "acc_bpm",
+          "name": "Conto Principale",
+          "type": "STANDARD",
+          "balance": 8922,
+          "interestRate": 0,
+          "isTaxDeductible": false
+        },
+        {
+          "id": "w_bpm_card",
+          "accountId": "acc_bpm",
+          "name": "Carta di Credito BPM",
+          "type": "CREDIT_CARD",
+          "balance": -2000,
+          "billingDay": 15,
+          "interestRate": 0,
+          "isTaxDeductible": false
+        }
+      ]
+    },
+    {
+      "id": "acc_revolut",
+      "name": "Revolut",
+      "institutionType": "BANK",
+      "icon": "fa-credit-card",
+      "color": "#3b82f6",
+      "wallets": [
+        {
+          "id": "w_revolut_main",
+          "accountId": "acc_revolut",
+          "name": "Conto Principale",
+          "type": "STANDARD",
+          "balance": 838,
+          "interestRate": 0,
+          "isTaxDeductible": false
+        },
+        {
+          "id": "w_revolut_savings",
+          "accountId": "acc_revolut",
+          "name": "Conto Deposito (2.25%)",
+          "type": "SAVINGS",
+          "balance": 31023.62,
+          "interestRate": 2.25,
+          "isTaxDeductible": false
+        }
+      ]
+    },
+    {
+      "id": "acc_traderepublic",
+      "name": "Trade Republic",
+      "institutionType": "BROKER",
+      "icon": "fa-chart-line",
+      "color": "#8b5cf6",
+      "wallets": [
+        {
+          "id": "w_tr_main",
+          "accountId": "acc_traderepublic",
+          "name": "Conto Remunerato",
+          "type": "STANDARD_SAVINGS",
+          "balance": 49253.29,
+          "interestRate": 3,
+          "isTaxDeductible": false
+        }
+      ]
+    },
+    {
+      "id": "acc_pension",
+      "name": "Fondo Pensione",
+      "institutionType": "PENSION",
+      "icon": "fa-piggy-bank",
+      "color": "#f59e0b",
+      "wallets": [
+        {
+          "id": "w_pension_main",
+          "accountId": "acc_pension",
+          "name": "Fondo Pensione Complementare",
+          "type": "PENSION_FUND",
+          "balance": 0,
+          "interestRate": 0,
+          "isTaxDeductible": true,
+          "annualTaxDeductionLimit": 5164.57
+        }
+      ]
+    }
+  ],
+  "transactions": [
+    {
+      "id": "tx_balance_adjustment_1788274324910",
+      "walletId": "w_bpm_main",
+      "amount": 9410,
+      "type": "BALANCE_ADJUSTMENT",
+      "date": "2026-09-01T14:52:04.910Z",
+      "note": "Rettifica saldo contabile"
+    },
+    {
+      "id": "tx_1788274344436_out",
+      "walletId": "w_bpm_card",
+      "destinationWalletId": "w_revolut_main",
+      "amount": -2000,
+      "type": "TRANSFER",
+      "date": "2026-08-01T10:00:00.000Z",
+      "note": "Trasferimento in uscita",
+      "linkedTransactionId": "tx_1788274344436_in"
+    },
+    {
+      "id": "tx_1788274344436_in",
+      "walletId": "w_revolut_main",
+      "sourceWalletId": "w_bpm_card",
+      "amount": 2000,
+      "type": "TRANSFER",
+      "date": "2026-08-01T10:00:00.000Z",
+      "note": "Trasferimento in entrata",
+      "linkedTransactionId": "tx_1788274344436_out"
+    },
+    {
+      "id": "tx_balance_adjustment_1788274358338",
+      "walletId": "w_revolut_main",
+      "amount": -2592,
+      "type": "BALANCE_ADJUSTMENT",
+      "date": "2026-09-01T14:52:38.338Z",
+      "note": "Rettifica saldo contabile"
+    },
+    {
+      "id": "tx_balance_adjustment_1788274379850",
+      "walletId": "w_revolut_savings",
+      "amount": 25000,
+      "type": "BALANCE_ADJUSTMENT",
+      "date": "2026-09-01T14:52:59.850Z",
+      "note": "Rettifica saldo contabile"
+    },
+    {
+      "id": "tx_1788274391925",
+      "walletId": "w_revolut_savings",
+      "amount": 23,
+      "type": "INTEREST",
+      "date": "2026-08-01T10:00:00.000Z",
+      "note": "Cedole BTP / Interessi"
+    },
+    {
+      "id": "tx_1788274418352",
+      "walletId": "w_bpm_main",
+      "amount": -2980,
+      "type": "EXPENSE",
+      "date": "2026-08-01T10:00:00.000Z",
+      "note": ""
+    },
+    {
+      "id": "tx_balance_adjustment_1788274474044",
+      "walletId": "w_tr_main",
+      "amount": 45742.72,
+      "type": "BALANCE_ADJUSTMENT",
+      "date": "2026-09-01T14:54:34.044Z",
+      "note": "Rettifica saldo contabile"
+    },
+    {
+      "id": "tx_1788274480776",
+      "walletId": "w_tr_main",
+      "amount": 16.4,
+      "type": "INTEREST",
+      "date": "2026-08-01T10:00:00.000Z",
+      "note": "Cedole BTP / Interessi"
+    },
+    {
+      "id": "tx_1788274579766",
+      "walletId": "w_bpm_main",
+      "amount": -8,
+      "type": "ACCOUNT_FEE",
+      "date": "2026-08-01T10:00:00.000Z",
+      "note": "Canone Mensile / Annuale Conto"
+    },
+    {
+      "id": "tx_balance_adjustment_1788277064582",
+      "walletId": "w_revolut_savings",
+      "amount": 10,
+      "type": "BALANCE_ADJUSTMENT",
+      "date": "2026-09-01T15:37:44.582Z",
+      "note": "Rettifica saldo contabile"
+    },
+    {
+      "id": "tx_1788290891616",
+      "walletId": "w_revolut_main",
+      "amount": 1230,
+      "type": "INCOME",
+      "date": "2026-09-01T10:00:00.000Z",
+      "note": ""
+    },
+    {
+      "id": "tx_1788290899994_out",
+      "walletId": "w_revolut_main",
+      "destinationWalletId": "w_revolut_savings",
+      "amount": -1000,
+      "type": "TRANSFER",
+      "date": "2026-09-01T10:00:00.000Z",
+      "note": "Trasferimento in uscita",
+      "linkedTransactionId": "tx_1788290899994_in"
+    },
+    {
+      "id": "tx_1788290899994_in",
+      "walletId": "w_revolut_savings",
+      "sourceWalletId": "w_revolut_main",
+      "amount": 1000,
+      "type": "TRANSFER",
+      "date": "2026-09-01T10:00:00.000Z",
+      "note": "Trasferimento in entrata",
+      "linkedTransactionId": "tx_1788290899994_out"
+    }
+  ]
+}

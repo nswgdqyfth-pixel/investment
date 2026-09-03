@@ -1,0 +1,199 @@
+{
+  "portfolio": {
+    "bpm": {
+      "equity": {
+        "lots": 93,
+        "isin": "IE00BK5BQT80",
+        "pmc": 151.25,
+        "commission": 0
+      },
+      "smallcap": {
+        "lots": 0,
+        "isin": "IE00BF4RFH31",
+        "pmc": 0,
+        "commission": 0
+      },
+      "bond": {
+        "lots": 2083,
+        "isin": "IE00BDBRDM35",
+        "pmc": 4.85,
+        "commission": 0
+      },
+      "overnight": {
+        "lots": 0,
+        "isin": "N/A",
+        "pmc": 0,
+        "commission": 0
+      },
+      "gold": {
+        "lots": 49,
+        "isin": "IE00B4ND3602",
+        "pmc": 74.5,
+        "commission": 0
+      },
+      "cash": 0,
+      "totalCommissions": 211
+    },
+    "traderepublic": {
+      "equity": {
+        "lots": 0.015007804058110216,
+        "isin": "IE00BK5BQT80",
+        "pmc": 166.58,
+        "commission": 0
+      },
+      "smallcap": {
+        "lots": 0,
+        "isin": "IE00BF4RFH31",
+        "pmc": 0,
+        "commission": 0
+      },
+      "bond": {
+        "lots": 0,
+        "isin": "IE00BDBRDM35",
+        "pmc": 0,
+        "commission": 0
+      },
+      "overnight": {
+        "lots": 0,
+        "isin": "N/A",
+        "pmc": 0,
+        "commission": 0
+      },
+      "gold": {
+        "lots": 0,
+        "isin": "N/A",
+        "pmc": 0,
+        "commission": 0
+      },
+      "cash": 0,
+      "totalCommissions": 0
+    },
+    "history": [
+      {
+        "id": "1779093612824",
+        "date": "2026-05-18T08:40:12.824Z",
+        "month": "Maggio",
+        "totalAmount": 3000,
+        "split": {
+          "cashBuffer": 0,
+          "equity": {
+            "purchaseWeight": 0.23104036337111325,
+            "targetWeight": 0.5619047619047619,
+            "weight": 0.23104036337111325,
+            "amount": 790.8499999999999,
+            "lots": 5,
+            "price": 158.17,
+            "priceFactor": 0.9560574952811622,
+            "paFactor": 0.9560574952811622,
+            "oeFactor": 1,
+            "priceVsPmc": 0.0457520661157024,
+            "priceInterpretation": "⚪ Prezzo neutro vs PMC",
+            "gapPct": 0.12084051856984501,
+            "urgencyScore": 0.1155304835123628,
+            "tilt": 0.03,
+            "commission": 21
+          },
+          "bond": {
+            "purchaseWeight": 0.03775298795696663,
+            "targetWeight": 0.35238095238095235,
+            "weight": 0.03775298795696663,
+            "amount": 414.375,
+            "lots": 85,
+            "price": 4.875,
+            "priceFactor": 0.9950387943600971,
+            "paFactor": 0.9950387943600971,
+            "oeFactor": 1,
+            "priceVsPmc": 0.005154639175257806,
+            "priceInterpretation": "⚪ Prezzo neutro vs PMC",
+            "gapPct": 0.018972302837078812,
+            "urgencyScore": 0.018878177341241552,
+            "tilt": 0.02,
+            "commission": 21
+          },
+          "gold": {
+            "purchaseWeight": 0.7312066486719202,
+            "targetWeight": 0.0857142857142857,
+            "weight": 0.7312066486719202,
+            "amount": 2199.07,
+            "lots": 29,
+            "price": 75.83,
+            "priceFactor": 0.9828227022968313,
+            "paFactor": 0.9828227022968313,
+            "oeFactor": 1,
+            "priceVsPmc": 0.017852348993288567,
+            "priceInterpretation": "⚪ Prezzo neutro vs PMC",
+            "gapPct": 0.3720263351198539,
+            "urgencyScore": 0.36563592800808137,
+            "tilt": 0,
+            "commission": 21
+          }
+        }
+      },
+      {
+        "id": "1788277198446",
+        "broker": "traderepublic",
+        "date": "2026-09-01T15:39:58.446Z",
+        "month": "Agosto",
+        "totalAmount": 2.5,
+        "split": {
+          "equity": {
+            "lots": 0.015007804058110216,
+            "price": 166.58,
+            "amount": 2.5,
+            "commission": 0
+          },
+          "cashBuffer": 0
+        },
+        "isCashback": true
+      }
+    ],
+    "totalCommissions": 211
+  },
+  "market": {
+    "prices": {
+      "equity": 166.58,
+      "smallcap": 9.098,
+      "bond": 4.8775,
+      "overnight": 149.9881,
+      "gold": 73.02
+    },
+    "signals": {
+      "equity": {
+        "trend": 1,
+        "vol": "medium",
+        "dd": "shallow"
+      },
+      "smallcap": {
+        "trend": 1,
+        "vol": "medium",
+        "dd": "shallow"
+      },
+      "bond": {
+        "trend": 1,
+        "vol": "low",
+        "dd": "shallow"
+      },
+      "overnight": {
+        "trend": 1,
+        "vol": "low",
+        "dd": "shallow"
+      },
+      "gold": {
+        "trend": 1,
+        "vol": "medium",
+        "dd": "shallow"
+      }
+    },
+    "lastUpdate": "2026-09-01T14:59:18.907Z",
+    "ai_status": "online",
+    "isinPrices": {
+      "IE00BK5BQT80": 166.58,
+      "IE00BMVB5R75": 43.85,
+      "IE00B4L5Y983": 100,
+      "IE00BDBRDM35": 4.8775,
+      "IE00B4ND3602": 73.02,
+      "LU0290358497": 149.9881,
+      "IE00BF4RFH31": 9.098
+    }
+  }
+}
