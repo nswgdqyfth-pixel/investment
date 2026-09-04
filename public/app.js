@@ -8,35 +8,6 @@ const GRID = 'rgba(255,255,255,0.04)';
 const TICK = '#475569';
 const baseFont = { family: 'Inter, sans-serif', size: 12 };
 
-document.addEventListener('DOMContentLoaded', async () => {
-    // Initialize Bank & Accounts Engine with server disk persistence (bank_data.json)
-    await BankEngine.init();
-
-    // Auto-flush bank & account state to server disk on tab close or hide to prevent any possible data loss
-    window.addEventListener('beforeunload', () => {
-        try {
-            const accounts = BankEngine.getAllAccountsRaw();
-            const transactions = BankEngine.getTransactions();
-            const payload = JSON.stringify({ accounts, transactions });
-            if (navigator.sendBeacon) {
-                const blob = new Blob([payload], { type: 'application/json' });
-                navigator.sendBeacon(`${window.location.origin}/api/bank-data`, blob);
-            }
-        } catch (e) {
-            console.warn('[BankEngine] beforeunload flush warning:', e);
-        }
-    });
-
-    document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'hidden') {
-            try {
-                const accounts = BankEngine.getAllAccountsRaw();
-                const transactions = BankEngine.getTransactions();
-                BankEngine.saveState(accounts, transactions);
-            } catch (e) {}
-        }
-    });
-
     let currentMarketData = null;
     let portfolioData = null;
     let currentSplitResult = null;
@@ -47,7 +18,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     let idToDelete = null;
 
     let selectedAccountsYear = String(new Date().getFullYear());
-    let selectedAccountsMonth = String(new Date().getMonth() + 1);
+    let selectedAccountsMonth = 'all';
 
     const ASSETS = ['equity', 'smallcap', 'bond', 'overnight', 'gold'];
     const assetLabels = { equity: 'AZ', bond: 'BO', gold: 'ORO', smallcap: 'SC', overnight: 'OV' };
@@ -349,27 +320,47 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
     }
 
+    function getApiUrl(endpoint) {
+        if (typeof window !== 'undefined' && window.location && window.location.origin && window.location.origin.startsWith('http')) {
+            return `${window.location.origin}${endpoint}`;
+        }
+        return `http://localhost:3000${endpoint}`;
+    }
+
     // Load Data
     async function loadAllData() {
         try {
-            console.log("Fetching data with cache busting...");
+            console.log("Fetching data with getApiUrl and cache busting...");
             const [pRes, mRes] = await Promise.all([
-                fetch(`/api/v2/portfolio?t=${Date.now()}`),
-                fetch(`/api/v2/market-data?t=${Date.now()}`)
+                fetch(getApiUrl(`/api/v2/portfolio?t=${Date.now()}`)).catch(() => null),
+                fetch(getApiUrl(`/api/v2/market-data?t=${Date.now()}`)).catch(() => null)
             ]);
             
-            if (!pRes.ok || !mRes.ok) {
-                throw new Error(`Server Error: ${pRes.status} / ${mRes.status}`);
+            if (pRes && pRes.ok) {
+                portfolioData = await pRes.json();
+            }
+            if (mRes && mRes.ok) {
+                currentMarketData = await mRes.json();
             }
 
-            portfolioData = await pRes.json();
-            currentMarketData = await mRes.json();
+            // Fallback robusto se l'endpoint server è temporaneamente irraggiungibile
+            if (!portfolioData) {
+                portfolioData = {
+                    bpm: { equity: { lots: 93, isin: 'IE00BK5BQT80', pmc: 151.25 }, bond: { lots: 2083, isin: 'IE00BDBRDM35', pmc: 4.85 }, gold: { lots: 49, isin: 'IE00B4ND3602', pmc: 74.5 }, cash: 0, totalCommissions: 211 },
+                    traderepublic: { equity: { lots: 0, isin: 'IE00BK5BQT80', pmc: 0 }, smallcap: { lots: 0, isin: 'IE00BF4RFH31', pmc: 0 }, bond: { lots: 0, isin: 'IE00BDBRDM35', pmc: 0 }, cash: 0, totalCommissions: 0 },
+                    history: []
+                };
+            }
 
-            if (!portfolioData || Object.keys(portfolioData).length === 0) {
-                throw new Error("Portfolio data is empty!");
+            if (!currentMarketData) {
+                currentMarketData = {
+                    prices: { equity: 166.28, smallcap: 9.16, bond: 4.8875, overnight: 149.9881, gold: 76.53 },
+                    signals: { equity: { trend: 0, vol: 'low' }, smallcap: { trend: 0, vol: 'low' }, bond: { trend: 0, vol: 'low' }, gold: { trend: 0, vol: 'low' } }
+                };
             }
 
             renderDashboard(portfolioData, currentMarketData);
+            updateHeaderInfo(portfolioData, currentMarketData);
             renderHistory(portfolioData.history || []);
             renderMonthlyReport();
             
@@ -392,14 +383,6 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         } catch (error) {
             console.error("CRITICAL UI ERROR:", error);
-            if (dom.assetsGridBpm) {
-                dom.assetsGridBpm.innerHTML = `
-                    <div class="error-msg" style="grid-column: 1/-1; padding: 20px; background: rgba(255,0,0,0.1); border: 1px solid #ff4d4d; border-radius: 8px;">
-                        <h3 style="color: #ff4d4d; margin-bottom: 10px;">Errore Caricamento Dati</h3>
-                        <p>${error.message}</p>
-                    </div>
-                `;
-            }
         }
     }
 
@@ -1043,7 +1026,13 @@ document.addEventListener('DOMContentLoaded', async () => {
         const accounts = BankEngine.getAccounts();
         const wallets = BankEngine.getWallets();
         const transactions = BankEngine.getTransactions();
-        const cashFlow = BankEngine.calculateCashFlow(transactions);
+        const filteredTransactionsForMonth = transactions.filter(t => {
+            const d = new Date(t.date);
+            const yearMatch = String(d.getFullYear()) === selectedAccountsYear;
+            const monthMatch = selectedAccountsMonth === 'all' || String(d.getMonth() + 1) === selectedAccountsMonth;
+            return yearMatch && monthMatch;
+        });
+        const cashFlow = BankEngine.calculateCashFlow(filteredTransactionsForMonth);
         const netWorth = BankEngine.calculateNetWorth(wallets, transactions);
         const pension = BankEngine.calculatePensionTaxDeduction(transactions, parseInt(selectedAccountsYear));
         const currentYear = parseInt(selectedAccountsYear);
@@ -1111,6 +1100,7 @@ function renderInstitutionType(type) {
                     <div style="display:flex; align-items:center; gap:6px; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.12); padding:6px 14px; border-radius:10px;">
                         <label style="font-size:0.8rem; color:var(--text-dim); font-weight:600;">📅 Filtro Mese:</label>
                         <select id="select-accounts-month" style="background:transparent; border:none; color:#10b981; font-family:var(--mono); font-weight:700; font-size:0.85rem; cursor:pointer; outline:none;">
+                            <option value="all" ${selectedAccountsMonth === 'all' ? 'selected' : ''}>Tutti i Mesi</option>
                             ${[1,2,3,4,5,6,7,8,9,10,11,12].map(m => `<option value="${m}" ${String(m) === selectedAccountsMonth ? 'selected' : ''}>${monthNames[m-1]}</option>`).join('')}
                         </select>
                         <select id="select-accounts-year" style="background:transparent; border:none; color:#10b981; font-family:var(--mono); font-weight:700; font-size:0.85rem; cursor:pointer; outline:none; margin-left:6px;">
@@ -1244,7 +1234,9 @@ function renderInstitutionType(type) {
                 const walletTxs = transactions.filter(t => {
                     if (t.walletId !== w.id) return false;
                     const d = new Date(t.date);
-                    return String(d.getFullYear()) === selectedAccountsYear && String(d.getMonth() + 1) === selectedAccountsMonth;
+                    const yearMatch = String(d.getFullYear()) === selectedAccountsYear;
+                    const monthMatch = selectedAccountsMonth === 'all' || String(d.getMonth() + 1) === selectedAccountsMonth;
+                    return yearMatch && monthMatch;
                 }).reverse();
 
                 let interestBtnHtml = '';
@@ -4870,6 +4862,7 @@ function renderInstitutionType(type) {
             activeBtpScheduleTab = schedTabBtn.dataset.btp || 'btp1';
             renderBtpValoreSimulation();
         }
+    });
 
     // ══════════════════════════════════════════════════════════════
 // 🌐 BORSA ETF, HELLD ETFs TREND & SMART ADVISOR ENGINE (PAC vs PIC)
@@ -5315,7 +5308,17 @@ function setupAdvisorListeners() {
 }
 setupAdvisorListeners();
 
-    // Init Application
-    loadAllData();
-});
-});
+async function mainInit() {
+    try {
+        await BankEngine.init();
+    } catch (e) {
+        console.warn('[BankEngine Init Error]', e);
+    }
+    await loadAllData();
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mainInit);
+} else {
+    mainInit();
+}

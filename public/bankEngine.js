@@ -278,33 +278,13 @@ export const BankEngine = {
             const res = await fetch(getApiUrl('/api/bank-data'));
             if (res.ok) {
                 const diskData = await res.json();
-                const localAccStr = localStorage.getItem(StorageKeys.ACCOUNTS);
-                const localTxStr = localStorage.getItem(StorageKeys.TRANSACTIONS);
-                
-                let localAccounts = localAccStr ? JSON.parse(localAccStr) : null;
-                let localTxs = localTxStr ? JSON.parse(localTxStr) : null;
 
-                let finalAccounts = diskData.accounts && diskData.accounts.length > 0 ? diskData.accounts : (localAccounts || DEFAULT_ACCOUNTS);
-                let finalTxs = [];
-
-                const diskTxs = Array.isArray(diskData.transactions) ? diskData.transactions : [];
-                const locTxs = Array.isArray(localTxs) ? localTxs : [];
-
-                const txMap = new Map();
-                diskTxs.forEach(t => { if (t && t.id) txMap.set(t.id, t); });
-                locTxs.forEach(t => { if (t && t.id) txMap.set(t.id, t); }); // Local data overrides/adds if present
-
-                finalTxs = Array.from(txMap.values());
-
-                localStorage.setItem(StorageKeys.ACCOUNTS, JSON.stringify(finalAccounts));
-                localStorage.setItem(StorageKeys.TRANSACTIONS, JSON.stringify(finalTxs));
-
-                // Push merged state back to server disk asynchronously to ensure server is in sync
-                fetch(getApiUrl('/api/bank-data'), {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ accounts: finalAccounts, transactions: finalTxs })
-                }).catch(err => console.warn('[BankEngine] Sync push error:', err));
+                if (diskData && diskData.accounts && Array.isArray(diskData.accounts) && diskData.accounts.length > 0) {
+                    localStorage.setItem(StorageKeys.ACCOUNTS, JSON.stringify(diskData.accounts));
+                }
+                if (diskData && diskData.transactions && Array.isArray(diskData.transactions)) {
+                    localStorage.setItem(StorageKeys.TRANSACTIONS, JSON.stringify(diskData.transactions));
+                }
             }
         } catch (err) {
             console.warn('[BankEngine] Could not sync with server bank_data.json:', err);
@@ -336,7 +316,7 @@ export const BankEngine = {
                 interestRate: 0,
                 isTaxDeductible: false
             });
-            this.saveAccounts(accounts);
+            localStorage.setItem(StorageKeys.ACCOUNTS, JSON.stringify(accounts));
         }
 
         // Migration: Ensure Trade Republic interestRate is 3.00%
@@ -353,7 +333,7 @@ export const BankEngine = {
             }
         });
         if (modified) {
-            this.saveAccounts(accounts);
+            localStorage.setItem(StorageKeys.ACCOUNTS, JSON.stringify(accounts));
         }
 
         return accounts;
