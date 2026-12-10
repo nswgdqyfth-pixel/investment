@@ -218,6 +218,94 @@ export function getDueBtpCoupons(currentDate = new Date(), minDate = new Date(BT
     return getScheduledBtpCoupons({ minDate, maxDate: new Date(currentDate) });
 }
 
+export function getBtpGrossRateForYear(btpId, year) {
+    if (btpId === 'btp1') return year <= 2026 ? 4.10 : 4.50;
+    if (btpId === 'btp2') return year >= 2031 ? 4.00 : (year >= 2029 ? 3.10 : 2.60);
+    if (btpId === 'btp3') return year >= 2031 ? 4.75 : (year >= 2029 ? 4.20 : 3.75);
+    return 0;
+}
+
+function toLocalIsoDate(date = new Date()) {
+    const d = date instanceof Date ? date : new Date(date);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+function isBtpCouponCredited(coupon, transactions = []) {
+    return Array.isArray(transactions) && transactions.some(t =>
+        t.btpCouponKey === coupon.couponKey ||
+        (t.note && t.note.includes(coupon.isin) && t.note.includes(coupon.formattedDate))
+    );
+}
+
+/**
+ * Restituisce il prossimo stacco cedolare BTP in calendario a partire dalla data corrente,
+ * escludendo gli stacchi già passati, già accreditati nelle transazioni o relativi a BTP liquidati (nominal <= 0).
+ */
+export function getNextBtpCoupon(currentDate = new Date(), transactions = [], btpPortfolio = null) {
+    const todayStr = toLocalIsoDate(currentDate);
+    const allScheduled = getScheduledBtpCoupons({ minDate: null });
+
+    const upcoming = allScheduled.filter(c => {
+        if (c.dateStr < todayStr) return false;
+        if (btpPortfolio && btpPortfolio[c.btpId] && Number(btpPortfolio[c.btpId].nominal) <= 0) return false;
+        if (isBtpCouponCredited(c, transactions)) return false;
+        return true;
+    });
+
+    if (upcoming.length === 0) return null;
+
+    const next = upcoming[0];
+    const btpSpec = BTP_COUPON_SCHEDULES.find(b => b.id === next.btpId);
+    const customNominal = btpPortfolio && btpPortfolio[next.btpId] && btpPortfolio[next.btpId].nominal !== undefined
+        ? Number(btpPortfolio[next.btpId].nominal)
+        : (btpSpec ? btpSpec.nominal : null);
+
+    if (btpSpec && customNominal !== null && customNominal !== btpSpec.nominal) {
+        const couponYear = Number(next.dateStr.slice(0, 4));
+        const grossRate = getBtpGrossRateForYear(next.btpId, couponYear);
+        const scaledAmount = Math.round((customNominal * (grossRate / 100) * 0.875 / 4) * 100) / 100;
+        return { ...next, amount: scaledAmount };
+    }
+
+    return next;
+}
+
+/**
+ * Restituisce il riepilogo dinamico dei BTP attivi alla data corrente usando il tasso
+ * della prossima cedola in maturazione per ciascun titolo.
+ */
+export function getActiveBtpSummary(currentDate = new Date(), btpPortfolio = null) {
+    const todayStr = toLocalIsoDate(currentDate);
+    const allScheduled = getScheduledBtpCoupons({ minDate: null });
+
+    const items = BTP_COUPON_SCHEDULES.map(btp => {
+        const nominal = btpPortfolio && btpPortfolio[btp.id] && btpPortfolio[btp.id].nominal !== undefined
+            ? Number(btpPortfolio[btp.id].nominal)
+            : btp.nominal;
+        const nextForBtp = allScheduled.find(c => c.btpId === btp.id && c.dateStr >= todayStr) || null;
+        const activeYear = nextForBtp ? Number(nextForBtp.dateStr.slice(0, 4)) : (currentDate instanceof Date ? currentDate.getFullYear() : new Date(currentDate).getFullYear());
+        const grossRate = getBtpGrossRateForYear(btp.id, activeYear);
+        const isActive = nominal > 0 && nextForBtp !== null;
+        const netQuarterly = isActive ? Math.round((nominal * (grossRate / 100) * 0.875 / 4) * 100) / 100 : 0;
+        const netAnnual = Math.round(netQuarterly * 4 * 100) / 100;
+
+        return {
+            id: btp.id,
+            name: btp.name,
+            isin: btp.isin,
+            nominal,
+            grossRate,
+            netQuarterly,
+            netAnnual,
+            nextCouponDate: nextForBtp ? nextForBtp.formattedDate : null,
+            isActive
+        };
+    });
+
+    const totalAnnualNet = Math.round(items.reduce((sum, item) => sum + item.netAnnual, 0) * 100) / 100;
+    return { items, totalAnnualNet };
+}
+
 // ── COSTI FISSI RICORRENTI (CANONE CONTO AUTOMATICO) ──
 export const RECURRING_FEES = Object.freeze([
     {
@@ -1504,6 +1592,14 @@ export const BankEngine = {
 
     getScheduledBtpCoupons(options) {
         return getScheduledBtpCoupons(options);
+    },
+
+    getNextBtpCoupon(currentDate, transactions, btpPortfolio) {
+        return getNextBtpCoupon(currentDate, transactions ?? this.getTransactions(), btpPortfolio);
+    },
+
+    getActiveBtpSummary(currentDate, btpPortfolio) {
+        return getActiveBtpSummary(currentDate, btpPortfolio);
     },
 
     getDueRecurringFees(currentDate) {

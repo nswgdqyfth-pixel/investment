@@ -2,7 +2,7 @@
  * ODUS-IA :: INVESTMENT AGENT — COMPLETE FINANCIAL & PORTFOLIO DASHBOARD
  */
 
-import { BankEngine, TransactionTypes, WalletTypes, EXPENSE_CATEGORIES, categorizeExpense, calculateInterestProjection, calculateRecordedInterest, calculateConsolidatedPassiveIncome, calculateCfoMetrics, calculateLiquidityAndCashflowTrend, getDueBtpCoupons, getScheduledBtpCoupons, BTP_COUPONS_START_DATE, calculateCreditCardStatements } from './bankEngine.js';
+import { BankEngine, TransactionTypes, WalletTypes, EXPENSE_CATEGORIES, categorizeExpense, calculateInterestProjection, calculateRecordedInterest, calculateConsolidatedPassiveIncome, calculateCfoMetrics, calculateLiquidityAndCashflowTrend, getDueBtpCoupons, getScheduledBtpCoupons, getNextBtpCoupon, getActiveBtpSummary, BTP_COUPONS_START_DATE, calculateCreditCardStatements } from './bankEngine.js';
 
 const GRID = 'rgba(255,255,255,0.04)';
 const TICK = '#475569';
@@ -1255,7 +1255,8 @@ const baseFont = { family: 'Inter, sans-serif', size: 12 };
         const revMain = wallets.find(w => w.id === 'w_revolut_main')?.balance || 0;
         const allianzMain = wallets.find(w => w.id === 'w_allianz_main')?.balance || 0;
 
-        const dueCoupons = getDueBtpCoupons(new Date());
+        const now = new Date();
+        const dueCoupons = getDueBtpCoupons(now);
         const uncreditedCoupons = dueCoupons.filter(c => 
             !transactions.some(t => t.btpCouponKey === c.couponKey || (t.note && t.note.includes(c.isin) && t.note.includes(c.formattedDate)))
         );
@@ -1265,6 +1266,8 @@ const baseFont = { family: 'Inter, sans-serif', size: 12 };
         const uncreditedUpcomingCoupons = allScheduledFromToday.filter(c => 
             !transactions.some(t => t.btpCouponKey === c.couponKey || (t.note && t.note.includes(c.isin) && t.note.includes(c.formattedDate)))
         );
+        const activeBtpSummary = getActiveBtpSummary(now, btpPort);
+        const nextBtpCoupon = getNextBtpCoupon(now, transactions, btpPort);
 
         container.innerHTML = `
             <div class="glass-panel" style="padding: 1.5rem; margin-bottom: 2rem; border-top: 4px solid #10b981; background: linear-gradient(135deg, rgba(16,185,129,0.03) 0%, rgba(99,102,241,0.04) 100%); border-radius: 16px; box-shadow: 0 8px 32px rgba(0,0,0,0.35);">
@@ -1366,26 +1369,25 @@ const baseFont = { family: 'Inter, sans-serif', size: 12 };
                             <strong style="font-size: 1.25rem; color: #10b981; font-family: var(--mono);">${formatEuro(btpNominalVal)}</strong>
                         </div>
                         <div style="font-size: 0.8rem; color: #cbd5e1; display: flex; flex-direction: column; gap: 5px; margin-bottom: 0.8rem; border-bottom: 1px solid rgba(255,255,255,0.06); padding-bottom: 0.8rem;">
+                            ${activeBtpSummary.items.map(b => `
                             <div style="display: flex; justify-content: space-between;">
-                                <span>BTP Valore 2028 (20k @ 4.10%):</span>
-                                <strong style="font-family: var(--mono); color: #fff;">+€ 179,38/trim</strong>
+                                <span>${b.name} (${Math.round(b.nominal / 1000)}k @ ${b.grossRate.toFixed(2)}%):</span>
+                                <strong style="font-family: var(--mono); color: #fff;">+${formatEuro(b.netQuarterly)}/trim</strong>
                             </div>
-                            <div style="display: flex; justify-content: space-between;">
-                                <span>BTP Valore 2032 (50k @ 2.60%):</span>
-                                <strong style="font-family: var(--mono); color: #fff;">+€ 284,38/trim</strong>
-                            </div>
-                            <div style="display: flex; justify-content: space-between;">
-                                <span>BTP Valore 2031 (30k @ 3.75%):</span>
-                                <strong style="font-family: var(--mono); color: #fff;">+€ 246,09/trim</strong>
-                            </div>
+                            `).join('')}
                             <div style="display: flex; justify-content: space-between; margin-top: 2px; color: #10b981; font-weight: 700;">
                                 <span>⚡ Flusso Cedolare Annuo:</span>
-                                <span style="font-family: var(--mono);">+€ 2.839,36 netti</span>
+                                <span style="font-family: var(--mono);">+${formatEuro(activeBtpSummary.totalAnnualNet)} netti</span>
                             </div>
                         </div>
                         <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.75rem;">
-                            <span style="color: #94a3b8;">Prossimo stacco: 28/10/2026</span>
-                            <span style="color: #10b981; font-weight: 700;">+€ 284,38</span>
+                            ${nextBtpCoupon ? `
+                            <span style="color: #94a3b8;" title="${nextBtpCoupon.btpName} (${nextBtpCoupon.isin})">Prossimo stacco: ${nextBtpCoupon.formattedDate} (${nextBtpCoupon.btpName.replace('BTP Valore ', 'BTP ')})</span>
+                            <span style="color: #10b981; font-weight: 700;">+${formatEuro(nextBtpCoupon.amount)}</span>
+                            ` : `
+                            <span style="color: #94a3b8;">Prossimo stacco: Nessuno in programma</span>
+                            <span style="color: #94a3b8; font-weight: 700;">—</span>
+                            `}
                         </div>
                     </div>
 
@@ -2036,7 +2038,7 @@ const baseFont = { family: 'Inter, sans-serif', size: 12 };
                     <div class="card-footer-signals" style="padding: 0.85rem 1.25rem; display: flex; justify-content: space-between; align-items: center; background: rgba(0,0,0,0.3);">
                         <div class="s-item" style="display:flex; align-items:center; gap:6px;">
                             <span class="s-label" style="font-size: 0.65rem; color: var(--text-dim); text-transform: uppercase;">STACCO:</span>
-                            <span style="font-size: 0.75rem; color: var(--gold); font-weight: 700;">20/Gen-Apr-Lug-Ott</span>
+                            <span style="font-size: 0.75rem; color: var(--gold); font-weight: 700;">27/Gen-Apr-Lug-Ott</span>
                         </div>
                         <div class="s-item" style="display:flex; align-items:center; gap:6px;">
                             <span class="s-label" style="font-size: 0.65rem; color: var(--text-dim); text-transform: uppercase;">TAX:</span>

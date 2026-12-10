@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { BankEngine, TransactionTypes, WalletTypes, DEFAULT_ACCOUNTS, calculateInterestProjection, calculateRecordedInterest, getDueBtpCoupons, getScheduledBtpCoupons, calculateConsolidatedPassiveIncome, calculateLiquidityAndCashflowTrend, RECURRING_FEES, getDueRecurringFees, calculateCreditCardStatements, getDueCreditCardStatements } from '../public/bankEngine.js';
+import { BankEngine, TransactionTypes, WalletTypes, DEFAULT_ACCOUNTS, calculateInterestProjection, calculateRecordedInterest, getDueBtpCoupons, getScheduledBtpCoupons, getNextBtpCoupon, getActiveBtpSummary, calculateConsolidatedPassiveIncome, calculateLiquidityAndCashflowTrend, RECURRING_FEES, getDueRecurringFees, calculateCreditCardStatements, getDueCreditCardStatements } from '../public/bankEngine.js';
 
 // Mock localStorage
 const localStorageMock = (() => {
@@ -632,6 +632,48 @@ describe('Investment Agent - BankEngine Unit Tests', () => {
         expect(summary.unpaidStatements.length).toBe(1);
         expect(summary.unpaidStatements[0].monthKey).toBe('2026-11');
         expect(summary.unpaidStatements[0].remainingDebt).toBe(3000);
+    });
+
+    it('should return the actual next upcoming BTP coupon dynamically (skipping past and already-credited coupons)', () => {
+        // Il 10/12/2026 lo stacco del 28/10/2026 è passato -> prossimo stacco è 10/01/2027 (BTP Valore 2028 @ 4.50% = 196.88€)
+        const dec2026 = new Date('2026-12-10T15:00:00');
+        const nextDec = getNextBtpCoupon(dec2026, []);
+        expect(nextDec).not.toBeNull();
+        expect(nextDec.btpId).toBe('btp1');
+        expect(nextDec.formattedDate).toBe('10/01/2027');
+        expect(nextDec.amount).toBe(196.88);
+
+        // Se la cedola del 10/01/2027 è già stata accreditata -> passa al 27/01/2027 (BTP Valore 2031 = 246.09€)
+        const nextAfterCredit = getNextBtpCoupon(dec2026, [
+            { btpCouponKey: 'btp1_2027-01-10', note: 'Cedola BTP Valore 2028 (IT0005565400) - Stacco 10/01/2027' }
+        ]);
+        expect(nextAfterCredit.btpId).toBe('btp3');
+        expect(nextAfterCredit.formattedDate).toBe('27/01/2027');
+        expect(nextAfterCredit.amount).toBe(246.09);
+
+        // Se btp1 è stato liquidato (nominal = 0) -> salta btp1 e passa a btp3 (27/01/2027)
+        const nextRedeemed = getNextBtpCoupon(dec2026, [], {
+            btp1: { nominal: 0 },
+            btp2: { nominal: 50000 },
+            btp3: { nominal: 30000 }
+        });
+        expect(nextRedeemed.btpId).toBe('btp3');
+        expect(nextRedeemed.formattedDate).toBe('27/01/2027');
+    });
+
+    it('should compute active BTP summary using the next accruing step-up coupon rate', () => {
+        const summary = getActiveBtpSummary(new Date('2026-12-10T15:00:00'));
+        expect(summary.items.length).toBe(3);
+        // BTP1 entra al 4.50% per lo stacco del 10/01/2027 -> 196.88/trim
+        expect(summary.items[0].grossRate).toBe(4.50);
+        expect(summary.items[0].netQuarterly).toBe(196.88);
+        // BTP2 al 2.60% -> 284.38/trim
+        expect(summary.items[1].grossRate).toBe(2.60);
+        expect(summary.items[1].netQuarterly).toBe(284.38);
+        // BTP3 al 3.75% -> 246.09/trim
+        expect(summary.items[2].grossRate).toBe(3.75);
+        expect(summary.items[2].netQuarterly).toBe(246.09);
+        expect(summary.totalAnnualNet).toBe(2909.40);
     });
 });
 
