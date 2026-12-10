@@ -43,17 +43,22 @@
 class AllocationEngine {
   constructor(customBaseWeights = null) {
     this.baseWeights = customBaseWeights || {
-      equity:   0.50,
-      smallcap: 0.10,
+      equity:   0.39,
+      dividend: 0.09,
+      scv_us:   0.06,
+      scv_eu:   0.06,
       bond:     0.35,
       gold:     0.05
     };
 
     this.limits = {
-      equity:   { min: 0.25, max: 0.75 },
+      equity:   { min: 0.25, max: 0.85 },
+      dividend: { min: 0.00, max: 0.25 },
+      scv_us:   { min: 0.00, max: 0.20 },
+      scv_eu:   { min: 0.00, max: 0.20 },
       smallcap: { min: 0.00, max: 0.25 },
       bond:     { min: 0.15, max: 0.55 },
-      gold:     { min: 0.00, max: 0.20 }
+      gold:     { min: 0.00, max: 0.15 }
     };
 
     this.assets = Object.keys(this.baseWeights);
@@ -135,21 +140,56 @@ class AllocationEngine {
     let tilts = {};
     this.assets.forEach(a => tilts[a] = 0);
 
-    const eqSignal = signals?.equity || { trend: 0, vol: 'medium', dd: 'shallow' };
-    const boSignal = signals?.bond   || { trend: 0, vol: 'medium', dd: 'shallow' };
-    const goSignal = signals?.gold   || { trend: 0, vol: 'medium', dd: 'shallow' };
+    const eqSignal   = signals?.equity   || { trend: 0, vol: 'medium', dd: 'shallow' };
+    const divSignal  = signals?.dividend || eqSignal;
+    const scvUsSig   = signals?.scv_us   || eqSignal;
+    const scvEuSig   = signals?.scv_eu   || eqSignal;
+    const scSignal   = signals?.smallcap || { trend: 0, vol: 'medium', dd: 'shallow' };
+    const boSignal   = signals?.bond     || { trend: 0, vol: 'medium', dd: 'shallow' };
+    const goSignal   = signals?.gold     || { trend: 0, vol: 'medium', dd: 'shallow' };
 
-    // EQUITY TILT
+    // EQUITY CORE TILT
     if (eqSignal.trend === 1) {
       if (eqSignal.vol === 'low')         tilts.equity += 0.03;
       else if (eqSignal.vol === 'medium') tilts.equity += 0.01;
     } else if (eqSignal.trend === -1) {
       tilts.equity -= 0.05;
-      tilts.gold   += 0.03;
+      tilts.gold   += 0.02;
+      if (this.assets.includes('dividend')) tilts.dividend = (tilts.dividend || 0) + 0.02;
       if (eqSignal.dd === 'deep') {
         tilts.equity -= 0.05;
-        tilts.gold   += 0.05;
-        tilts.bond   += 0.03;
+        tilts.gold   += 0.03;
+        tilts.bond   += 0.02;
+      }
+    }
+
+    // HIGH DIVIDEND / DEFENSIVE EQUITY TILT (VHYA)
+    if (this.assets.includes('dividend')) {
+      if (divSignal.trend === 1 && divSignal.vol === 'low') tilts.dividend = (tilts.dividend || 0) + 0.01;
+      else if (divSignal.trend === -1 && divSignal.dd === 'deep') tilts.dividend = (tilts.dividend || 0) - 0.01;
+    }
+
+    // USA SMALL CAP VALUE TILT (ZPRV)
+    if (this.assets.includes('scv_us')) {
+      if (scvUsSig.trend === 1 && scvUsSig.vol === 'low') tilts.scv_us = (tilts.scv_us || 0) + 0.01;
+      else if (scvUsSig.trend === -1) tilts.scv_us = (tilts.scv_us || 0) - 0.01;
+    }
+
+    // EUROPE SMALL CAP VALUE TILT (ZPRX)
+    if (this.assets.includes('scv_eu')) {
+      if (scvEuSig.trend === 1 && scvEuSig.vol === 'low') tilts.scv_eu = (tilts.scv_eu || 0) + 0.01;
+      else if (scvEuSig.trend === -1) tilts.scv_eu = (tilts.scv_eu || 0) - 0.01;
+    }
+
+    // SMALL CAP TILT
+    if (this.assets.includes('smallcap')) {
+      if (scSignal.trend === 1) {
+        if (scSignal.vol === 'low')         tilts.smallcap += 0.02;
+        else if (scSignal.vol === 'medium') tilts.smallcap += 0.01;
+      } else if (scSignal.trend === -1) {
+        tilts.smallcap -= 0.02;
+        tilts.bond     += 0.01;
+        tilts.gold     += 0.01;
       }
     }
 
@@ -162,14 +202,22 @@ class AllocationEngine {
 
     // Alta volatilità globale
     const highVol = this.assets.filter(a => signals?.[a]?.vol === 'high').length >= 2;
-    if (highVol) { tilts.equity -= 0.04; tilts.bond += 0.02; tilts.gold += 0.02; }
+    if (highVol) {
+      tilts.equity -= 0.04;
+      if (this.assets.includes('smallcap')) tilts.smallcap -= 0.02;
+      if (this.assets.includes('scv_us'))   tilts.scv_us   -= 0.01;
+      if (this.assets.includes('scv_eu'))   tilts.scv_eu   -= 0.01;
+      tilts.bond += 0.03;
+      tilts.gold += 0.03;
+    }
 
     // Applica tilt + normalizza ai limiti
     let rawWeights = {};
     let totalRaw = 0;
     this.assets.forEach(asset => {
-      let newW = targetWeights[asset] + tilts[asset];
-      newW = Math.max(this.limits[asset].min, Math.min(this.limits[asset].max, newW));
+      const lim = this.limits[asset] || { min: 0.00, max: 1.00 };
+      let newW = targetWeights[asset] + (tilts[asset] || 0);
+      newW = Math.max(lim.min, Math.min(lim.max, newW));
       rawWeights[asset] = newW;
       totalRaw += newW;
     });
@@ -182,13 +230,30 @@ class AllocationEngine {
     const pmc = {};
     let totalCurrentValue = 0;
 
+    // Regola di valutazione BTP: Capitale Nominale fisso (portati a scadenza: 100.000€ se presente BTP)
+    const btpVal = (typeof currentPortfolio?.btp === 'number')
+      ? currentPortfolio.btp
+      : (currentPortfolio?.btp?.totalNominal ?? (currentPortfolio?.totalBtpNominal ?? (currentPortfolio?.bpm ? 100000 : 0)));
+
     this.assets.forEach(asset => {
       const lots  = currentPortfolio?.[asset]?.lots || 0;
       const price = prices[asset] || 0;
-      currentValues[asset] = lots * price;
+      const hasOverrideVal = typeof currentPortfolio?.[asset]?.currentValue === 'number';
+      currentValues[asset] = hasOverrideVal ? currentPortfolio[asset].currentValue : (lots * price);
+      // La componente obbligazionaria assorbe i BTP a capitale nominale fisso (se non già incluso in currentValue)
+      if (asset === 'bond' && !hasOverrideVal) {
+        currentValues[asset] += btpVal;
+      }
       pmc[asset] = currentPortfolio?.[asset]?.pmc || price;
       totalCurrentValue += currentValues[asset];
     });
+
+    // Se esistono quote smallcap pregresse ma non sono un asset target attivo, contale nel valore azionario complessivo
+    if (!this.assets.includes('smallcap') && !currentPortfolio?.smallcapAlreadyIncluded && currentPortfolio?.smallcap?.lots > 0) {
+      const scVal = (currentPortfolio.smallcap.lots || 0) * (prices.smallcap || currentPortfolio.smallcap.pmc || 0);
+      currentValues['equity'] = (currentValues['equity'] || 0) + scVal;
+      totalCurrentValue += scVal;
+    }
 
     const extraCash = currentPortfolio?.cash || 0;
     totalCurrentValue += extraCash;
@@ -262,40 +327,82 @@ class AllocationEngine {
     });
 
     // ─────────────────────────────────────────────
-    // STEP 4: SELEZIONE ASSET (con gap reale positivo)
+    // STEP 4: SELEZIONE ASSET E REGOLA FORTE SOVRAPPESO
     // ─────────────────────────────────────────────
-    urgencyScores.sort((a, b) => b.urgencyScore - a.urgencyScore);
+    // Verifica forte sovrappeso obbligazionario (es. 100k BTP) con azionario sotto target
+    const equityGroupAssets = ['equity', 'dividend', 'scv_us', 'scv_eu'].filter(a => this.assets.includes(a));
+    const allowedEquityAssets = equityGroupAssets.filter(a => !allowedAssets || allowedAssets.includes(a));
+    const totalEquityCurrentVal = equityGroupAssets.reduce((s, a) => s + (currentValues[a] || 0), 0);
+    const totalEquityIdealVal   = equityGroupAssets.reduce((s, a) => s + (idealValues[a] || 0), 0);
+    const totalEquityTargetW    = equityGroupAssets.reduce((s, a) => s + (targetWeights[a] || 0), 0);
 
-    let selectedAssets = urgencyScores
-      .filter(s => s.gapAbsolute > 0 && (!allowedAssets || allowedAssets.includes(s.asset)))
-      .map(s => s.asset);
+    const currentBondWeight = totalCurrentValue > 0 ? (currentValues.bond || 0) / totalCurrentValue : 0;
+    const currentEquityWeight = totalCurrentValue > 0 ? totalEquityCurrentVal / totalCurrentValue : 0;
+    const isBondOverweight = (currentValues.bond || 0) > (idealValues.bond || 0) || currentBondWeight > (targetWeights.bond || 0);
+    const isEquityUnderweight = totalEquityCurrentVal < totalEquityIdealVal || currentEquityWeight < totalEquityTargetW;
+    const strongBondOverweightMode = isBondOverweight && isEquityUnderweight && allowedEquityAssets.length > 0;
 
-    if (selectedAssets.length === 0) {
-      selectedAssets = this.assets.filter(a => !allowedAssets || allowedAssets.includes(a)).slice(0, 2);
-    }
-
-    // ─────────────────────────────────────────────
-    // STEP 5: DISTRIBUZIONE CAPITALE (proporzionale a urgency)
-    // ─────────────────────────────────────────────
-    const urgencyMap = {};
-    urgencyScores.forEach(s => { urgencyMap[s.asset] = s.urgencyScore; });
-
-    let totalSelectedUrgency = selectedAssets.reduce(
-      (sum, a) => sum + (urgencyMap[a] || 0), 0
-    );
-
+    let selectedAssets = [];
     let purchaseWeights = {};
     this.assets.forEach(a => purchaseWeights[a] = 0);
 
-    if (totalSelectedUrgency > 0) {
-      selectedAssets.forEach(a => {
-        purchaseWeights[a] = (urgencyMap[a] || 0) / totalSelectedUrgency;
-      });
+    const urgencyMap = {};
+    urgencyScores.forEach(s => { urgencyMap[s.asset] = s.urgencyScore; });
+
+    if (strongBondOverweightMode) {
+      // Regola PAC Task 3: Indirizza l'intero importo della rata mensile del PAC
+      // esclusivamente sulla componente azionaria degli ETF (VALL + VHYA + ZPRV + ZPRX su TR, VWCE su BPM)
+      const activeEq = allowedEquityAssets.filter(a => (gaps[a] || 0) > 0);
+      selectedAssets = activeEq.length > 0 ? activeEq : allowedEquityAssets;
+
+      if (selectedAssets.length === 1) {
+        purchaseWeights[selectedAssets[0]] = 1.0;
+      } else {
+        // Distribuisce il 100% tra i pilastri azionari in base al gap assoluto (€) modulato da Price-Awareness
+        const eqScores = {};
+        let totalEqScore = 0;
+        selectedAssets.forEach(a => {
+          const sObj = urgencyScores.find(s => s.asset === a);
+          const pf = sObj ? sObj.priceFactor : 1.0;
+          const gapEur = gaps[a] > 0 ? gaps[a] : (targetWeights[a] * amount);
+          eqScores[a] = gapEur * pf;
+          totalEqScore += eqScores[a];
+        });
+        if (totalEqScore > 0) {
+          selectedAssets.forEach(a => { purchaseWeights[a] = eqScores[a] / totalEqScore; });
+        } else {
+          const sumW = selectedAssets.reduce((s, a) => s + (targetWeights[a] || 0), 0) || 1;
+          selectedAssets.forEach(a => { purchaseWeights[a] = (targetWeights[a] || 0) / sumW; });
+        }
+      }
     } else {
-      let totalW = selectedAssets.reduce((sum, a) => sum + targetWeights[a], 0);
-      selectedAssets.forEach(a => {
-        purchaseWeights[a] = targetWeights[a] / totalW;
-      });
+      urgencyScores.sort((a, b) => b.urgencyScore - a.urgencyScore);
+
+      selectedAssets = urgencyScores
+        .filter(s => s.gapAbsolute > 0 && (!allowedAssets || allowedAssets.includes(s.asset)))
+        .map(s => s.asset);
+
+      if (selectedAssets.length === 0) {
+        selectedAssets = this.assets.filter(a => !allowedAssets || allowedAssets.includes(a)).slice(0, 2);
+      }
+
+      // ─────────────────────────────────────────────
+      // STEP 5: DISTRIBUZIONE CAPITALE (proporzionale a urgency)
+      // ─────────────────────────────────────────────
+      let totalSelectedUrgency = selectedAssets.reduce(
+        (sum, a) => sum + (urgencyMap[a] || 0), 0
+      );
+
+      if (totalSelectedUrgency > 0) {
+        selectedAssets.forEach(a => {
+          purchaseWeights[a] = (urgencyMap[a] || 0) / totalSelectedUrgency;
+        });
+      } else {
+        let totalW = selectedAssets.reduce((sum, a) => sum + targetWeights[a], 0);
+        selectedAssets.forEach(a => {
+          purchaseWeights[a] = targetWeights[a] / totalW;
+        });
+      }
     }
 
     // ─────────────────────────────────────────────
@@ -386,16 +493,19 @@ class AllocationEngine {
     // OUTPUT
     // ─────────────────────────────────────────────
     const currentWeights = {};
+    const deltas = {};
     this.assets.forEach(asset => {
       currentWeights[asset] = totalCurrentValue > 0
         ? currentValues[asset] / totalCurrentValue
         : 0;
+      deltas[asset] = targetWeights[asset] - currentWeights[asset];
     });
 
     return {
       finalWeights:   targetWeights,
       purchaseWeights,
       currentWeights,
+      deltas,
       gaps,
       urgencyScores,
       priceMetrics,
@@ -403,7 +513,9 @@ class AllocationEngine {
       totalFutureValue,
       tilts,
       split,
-      selectedAssets
+      selectedAssets,
+      strongBondOverweightMode,
+      btpValue: btpVal
     };
   }
 }

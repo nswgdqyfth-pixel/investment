@@ -1,2 +1,8 @@
 node_modules/
 .env
+coverage/
+scratch/
+*.backup.json
+!bank_data.backup.json
+!portfolio.test.backup.json
+

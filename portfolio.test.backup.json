@@ -4,1304 +4,1668 @@
       "equity": {
         "lots": 51,
         "isin": "IE00BK5BQT80",
-        "pmc": 109.17,
+        "pmc": 116.04,
         "commission": 0
       },
       "smallcap": {
         "lots": 0,
-        "isin": "IE00BF4RFH31",
+        "isin": "IE000VAHT5T0",
         "pmc": 0,
         "commission": 0
       },
       "bond": {
-        "lots": 2175,
+        "lots": 2142,
         "isin": "IE00BDBRDM35",
-        "pmc": 6.59,
+        "pmc": 6.03,
         "commission": 0
       },
       "overnight": {
         "lots": 0,
-        "isin": "LU0290358497",
+        "isin": "N/A",
         "pmc": 0,
         "commission": 0
       },
       "gold": {
-        "lots": 141,
+        "lots": 108,
         "isin": "IE00B4ND3602",
-        "pmc": 47.05,
+        "pmc": 50.54,
         "commission": 0
       },
-      "cash": 920,
+      "cash": 590,
       "totalCommissions": 211
     },
     "traderepublic": {
       "equity": {
-        "lots": 4.200000000000001,
+        "lots": 0.015007804058110216,
         "isin": "IE00BK5BQT80",
-        "pmc": 150,
+        "pmc": 166.58,
         "commission": 0
       },
       "smallcap": {
-        "lots": 0,
-        "isin": "IE00BF4RFH31",
-        "pmc": 0,
+        "lots": 331.1740034340313,
+        "isin": "IE000VAHT5T0",
+        "pmc": 6.71,
         "commission": 0
       },
       "bond": {
-        "lots": 0,
+        "lots": 124.18505698289107,
         "isin": "IE00BDBRDM35",
-        "pmc": 0,
+        "pmc": 4.83,
         "commission": 0
       },
       "overnight": {
         "lots": 0,
-        "isin": "LU0290358497",
+        "isin": "N/A",
         "pmc": 0,
         "commission": 0
       },
       "gold": {
         "lots": 0,
-        "isin": "IE00B4ND3602",
+        "isin": "N/A",
         "pmc": 0,
         "commission": 0
       },
       "cash": 0,
-      "totalCommissions": 0
+      "totalCommissions": 0,
+      "dividend": {
+        "lots": 0,
+        "isin": "IE00BK5BR626",
+        "pmc": 0,
+        "commission": 0
+      },
+      "scv_us": {
+        "lots": 0,
+        "isin": "IE00BSPLC413",
+        "pmc": 0,
+        "commission": 0
+      },
+      "scv_eu": {
+        "lots": 0,
+        "isin": "IE00BSPLC298",
+        "pmc": 0,
+        "commission": 0
+      }
+    },
+    "btp": {
+      "btp1": {
+        "id": "btp1",
+        "name": "BTP Valore (Ottobre 2023)",
+        "isin": "IT0005565400",
+        "nominal": 20000,
+        "emissionDate": "2023-10-10",
+        "maturityDate": "2028-10-10",
+        "durationYears": 5,
+        "rates": [
+          0.041,
+          0.041,
+          0.041,
+          0.045,
+          0.045
+        ]
+      },
+      "btp2": {
+        "id": "btp2",
+        "name": "BTP Valore (Ottobre 2025)",
+        "isin": "IT0005672024",
+        "nominal": 50000,
+        "emissionDate": "2025-10-28",
+        "maturityDate": "2032-10-28",
+        "durationYears": 7,
+        "rates": [
+          0.026,
+          0.026,
+          0.026,
+          0.031,
+          0.031,
+          0.04,
+          0.04
+        ]
+      },
+      "btp3": {
+        "id": "btp3",
+        "name": "BTP Valore (Ottobre 2026)",
+        "isin": "IT0005735201",
+        "nominal": 30000,
+        "emissionDate": "2026-10-27",
+        "maturityDate": "2031-10-27",
+        "durationYears": 5,
+        "rates": [
+          0.0375,
+          0.0375,
+          0.042,
+          0.042,
+          0.0475
+        ]
+      },
+      "totalNominal": 100000
+    },
+    "allianz": {
+      "fidelity": {
+        "name": "561827 - FIDELITY (PIC)",
+        "tipologia": "PIC",
+        "investmentDate": "2022-05-09",
+        "initialNominal": 20000,
+        "totalValue": 32000,
+        "totalInvested": 20566.2,
+        "gain": 11433.8,
+        "gainPercent": 55.6,
+        "lastUpdate": "2026-12-09T20:16:23.229Z",
+        "reportUrl": "",
+        "assets": {
+          "LU0528228157": {
+            "id": "fid_demographics",
+            "name": "FID GLOBAL DEMOGRAPHICS FUND EURO HDG",
+            "isin": "LU0528228157",
+            "ticker": "0P0000XA12.F",
+            "category": "equity",
+            "assetClass": "Azionario Globale Tematico",
+            "investmentDate": "2022-05-09",
+            "initialNominal": 4000,
+            "value": 5645.57,
+            "plusMinusPct": 41.59,
+            "invested": 3987.4,
+            "lots": 187.55,
+            "price": 28.28,
+            "pmc": 21.26,
+            "reportUrl": "",
+            "notes": ""
+          },
+          "LU1366333174": {
+            "id": "fid_focus",
+            "name": "FID GLOBAL FOCUS FUND EUR HDG",
+            "isin": "LU1366333174",
+            "ticker": "0P00018088.F",
+            "category": "equity",
+            "assetClass": "Azionario Globale Focus",
+            "investmentDate": "2022-05-09",
+            "initialNominal": 4000,
+            "value": 6028.54,
+            "plusMinusPct": 51.19,
+            "invested": 3987.4,
+            "lots": 256.16,
+            "price": 22.11,
+            "pmc": 15.57,
+            "reportUrl": "",
+            "notes": ""
+          },
+          "LU0115773425": {
+            "id": "fid_technology",
+            "name": "FID GLOBAL TECHNOLOGY EUR",
+            "isin": "LU0115773425",
+            "ticker": "FPIF.F",
+            "category": "equity",
+            "assetClass": "Azionario Tecnologia",
+            "investmentDate": "2022-05-09",
+            "initialNominal": 4000,
+            "value": 8986.75,
+            "plusMinusPct": 125.37,
+            "invested": 3987.57,
+            "lots": 157.41,
+            "price": 53.64,
+            "pmc": 25.33,
+            "reportUrl": "https://fidelity.it/report-tech.pdf",
+            "notes": "Top performer 111%"
+          },
+          "LU0251129895": {
+            "id": "fid_thematic",
+            "name": "FID GLOBAL THEMATIC OPPORTUNITIES EUR",
+            "isin": "LU0251129895",
+            "ticker": "XC4M.F",
+            "category": "equity",
+            "assetClass": "Azionario Tematico",
+            "investmentDate": "2022-05-09",
+            "initialNominal": 4000,
+            "value": 6433.02,
+            "plusMinusPct": 61.33,
+            "invested": 3987.37,
+            "lots": 174.17,
+            "price": 34.7,
+            "pmc": 22.89,
+            "reportUrl": "",
+            "notes": ""
+          },
+          "LU1038895451": {
+            "id": "fid_dividend",
+            "name": "FID GLOBAL DIVIDEND",
+            "isin": "LU1038895451",
+            "ticker": "0P00012BR9.F",
+            "category": "equity",
+            "assetClass": "Azionario Globale Dividendi",
+            "investmentDate": "2026-12-07",
+            "initialNominal": 4616.46,
+            "value": 4906.12,
+            "plusMinusPct": 6.27,
+            "invested": 4616.46,
+            "lots": 146.65,
+            "price": 31.43,
+            "pmc": 31.48,
+            "reportUrl": "",
+            "notes": "Switch da FID WATER & WASTE (LU1915587072) il 07/12/2026 — Giroconto € 4.616,46"
+          }
+        },
+        "funds": {
+          "fid_demographics": {
+            "id": "fid_demographics",
+            "name": "FID GLOBAL DEMOGRAPHICS FUND EURO HDG",
+            "isin": "LU0528228157",
+            "ticker": "0P0000XA12.F",
+            "category": "equity",
+            "assetClass": "Azionario Globale Tematico",
+            "investmentDate": "2022-05-09",
+            "initialNominal": 4000,
+            "value": 5645.57,
+            "plusMinusPct": 41.59,
+            "invested": 3987.4,
+            "lots": 187.55,
+            "price": 28.28,
+            "pmc": 21.26,
+            "reportUrl": "",
+            "notes": "",
+            "units": 187.55,
+            "costNav": 21.26,
+            "currentNav": 28.28,
+            "marketValue": 5645.57,
+            "bookCost": 3987.4,
+            "performancePercent": 41.59
+          },
+          "fid_focus": {
+            "id": "fid_focus",
+            "name": "FID GLOBAL FOCUS FUND EUR HDG",
+            "isin": "LU1366333174",
+            "ticker": "0P00018088.F",
+            "category": "equity",
+            "assetClass": "Azionario Globale Focus",
+            "investmentDate": "2022-05-09",
+            "initialNominal": 4000,
+            "value": 6028.54,
+            "plusMinusPct": 51.19,
+            "invested": 3987.4,
+            "lots": 256.16,
+            "price": 22.11,
+            "pmc": 15.57,
+            "reportUrl": "",
+            "notes": "",
+            "units": 256.16,
+            "costNav": 15.57,
+            "currentNav": 22.11,
+            "marketValue": 6028.54,
+            "bookCost": 3987.4,
+            "performancePercent": 51.19
+          },
+          "fid_technology": {
+            "id": "fid_technology",
+            "name": "FID GLOBAL TECHNOLOGY EUR",
+            "isin": "LU0115773425",
+            "ticker": "FPIF.F",
+            "category": "equity",
+            "assetClass": "Azionario Tecnologia",
+            "investmentDate": "2022-05-09",
+            "initialNominal": 4000,
+            "value": 8986.75,
+            "plusMinusPct": 125.37,
+            "invested": 3987.57,
+            "lots": 157.41,
+            "price": 53.64,
+            "pmc": 25.33,
+            "reportUrl": "https://fidelity.it/report-tech.pdf",
+            "notes": "Top performer 111%",
+            "units": 157.41,
+            "costNav": 25.33,
+            "currentNav": 53.64,
+            "marketValue": 8986.75,
+            "bookCost": 3987.57,
+            "performancePercent": 125.37
+          },
+          "fid_thematic": {
+            "id": "fid_thematic",
+            "name": "FID GLOBAL THEMATIC OPPORTUNITIES EUR",
+            "isin": "LU0251129895",
+            "ticker": "XC4M.F",
+            "category": "equity",
+            "assetClass": "Azionario Tematico",
+            "investmentDate": "2022-05-09",
+            "initialNominal": 4000,
+            "value": 6433.02,
+            "plusMinusPct": 61.33,
+            "invested": 3987.37,
+            "lots": 174.17,
+            "price": 34.7,
+            "pmc": 22.89,
+            "reportUrl": "",
+            "notes": "",
+            "units": 174.17,
+            "costNav": 22.89,
+            "currentNav": 34.7,
+            "marketValue": 6433.02,
+            "bookCost": 3987.37,
+            "performancePercent": 61.33
+          },
+          "fid_dividend": {
+            "id": "fid_dividend",
+            "name": "FID GLOBAL DIVIDEND",
+            "isin": "LU1038895451",
+            "ticker": "0P00012BR9.F",
+            "category": "equity",
+            "assetClass": "Azionario Globale Dividendi",
+            "investmentDate": "2026-12-07",
+            "initialNominal": 4616.46,
+            "value": 4906.12,
+            "plusMinusPct": 6.27,
+            "invested": 4616.46,
+            "lots": 146.65,
+            "price": 31.43,
+            "pmc": 31.48,
+            "reportUrl": "",
+            "notes": "Switch da FID WATER & WASTE (LU1915587072) il 07/12/2026 — Giroconto € 4.616,46",
+            "units": 146.65,
+            "costNav": 31.48,
+            "currentNav": 31.43,
+            "marketValue": 4906.12,
+            "bookCost": 4616.46,
+            "performancePercent": 6.27
+          }
+        }
+      },
+      "challenge_pro": {
+        "name": "DARTA CHALLENGE PRO (CHP)",
+        "tipologia": "Unit-Linked Multiramo",
+        "investmentDate": "2024-11-25",
+        "initialNominal": 30000,
+        "totalValue": 38000,
+        "totalInvested": 29893.08,
+        "gain": 8106.92,
+        "gainPercent": 27.12,
+        "nominalGainPercent": 22.75,
+        "cagr": 11.4,
+        "lastUpdate": "2026-12-09T20:16:23.244Z",
+        "reportUrl": "",
+        "allocation": {
+          "equity": {
+            "value": 26704.07,
+            "invested": 19935.06,
+            "gain": 6769.01,
+            "gainPercent": 33.96,
+            "percent": 70.27
+          },
+          "bond": {
+            "value": 11295.93,
+            "invested": 9958.02,
+            "gain": 1337.91,
+            "gainPercent": 13.44,
+            "percent": 29.73
+          }
+        },
+        "assets": {
+          "chp_algebris": {
+            "id": "chp_algebris",
+            "name": "CHP XC ALGEBRIS FIN INCOME",
+            "isin": "N/A",
+            "category": "bond",
+            "assetClass": "Obbligazionario Credito",
+            "macro": "Obbligazionario",
+            "investmentDate": "2024-11-25",
+            "initialNominal": 5000,
+            "value": 6153.38,
+            "invested": 4979.09,
+            "plusMinusPct": 23.58,
+            "cagr": 9.9,
+            "weight": 16.19,
+            "lots": 1,
+            "price": 5962.96,
+            "pmc": 4979.09,
+            "reportUrl": "",
+            "notes": "Fondo interno assicurativo Darta - Credito Finanziario"
+          },
+          "chp_mg_hy": {
+            "id": "chp_mg_hy",
+            "name": "CHP XC M&G GLB FLOAT RATE HY",
+            "isin": "N/A",
+            "category": "bond",
+            "assetClass": "Obbligazionario High Yield",
+            "macro": "Obbligazionario",
+            "investmentDate": "2024-11-25",
+            "initialNominal": 5000,
+            "value": 5142.55,
+            "invested": 4978.93,
+            "plusMinusPct": 3.29,
+            "cagr": 0.05,
+            "weight": 13.53,
+            "lots": 1,
+            "price": 4983.41,
+            "pmc": 4978.93,
+            "reportUrl": "",
+            "notes": "Fondo interno assicurativo Darta - High Yield Tasso Variabile"
+          },
+          "chp_metaverso": {
+            "id": "chp_metaverso",
+            "name": "CHP XT INVESCO METAVERSO E AI",
+            "isin": "N/A",
+            "category": "equity",
+            "assetClass": "Azionario Tematico Tech/AI",
+            "macro": "Azionario",
+            "investmentDate": "2024-11-25",
+            "initialNominal": 5000,
+            "value": 6638.58,
+            "invested": 4980.37,
+            "plusMinusPct": 33.29,
+            "cagr": 14.2,
+            "weight": 17.47,
+            "lots": 1,
+            "price": 6433.15,
+            "pmc": 4980.37,
+            "reportUrl": "",
+            "notes": "Fondo interno assicurativo Darta - Metaverso & Intelligenza Artificiale"
+          },
+          "chp_space": {
+            "id": "chp_space",
+            "name": "CHP XT NB SPACE ECONOMY",
+            "isin": "N/A",
+            "category": "equity",
+            "assetClass": "Azionario Spazio & Tech",
+            "macro": "Azionario",
+            "investmentDate": "2024-11-25",
+            "initialNominal": 5000,
+            "value": 6733.58,
+            "invested": 4990.6,
+            "plusMinusPct": 34.93,
+            "cagr": 14.9,
+            "weight": 17.72,
+            "lots": 1,
+            "price": 6525.21,
+            "pmc": 4990.6,
+            "reportUrl": "",
+            "notes": "Fondo interno assicurativo Darta - Space Economy"
+          },
+          "chp_robotics": {
+            "id": "chp_robotics",
+            "name": "CHP XT PICTET ROBOTICS",
+            "isin": "N/A",
+            "category": "equity",
+            "assetClass": "Azionario Robotica",
+            "macro": "Azionario",
+            "investmentDate": "2024-11-25",
+            "initialNominal": 5000,
+            "value": 7443.89,
+            "invested": 4983.45,
+            "plusMinusPct": 49.37,
+            "cagr": 21.1,
+            "weight": 19.59,
+            "lots": 1,
+            "price": 7213.54,
+            "pmc": 4983.45,
+            "reportUrl": "",
+            "notes": "Fondo interno assicurativo Darta - Robotica & Automazione"
+          },
+          "chp_energy": {
+            "id": "chp_energy",
+            "name": "CHP XT PIMCO MLP ENERGY INFR",
+            "isin": "N/A",
+            "category": "equity",
+            "assetClass": "Azionario Real Asset / Energia",
+            "macro": "Azionario",
+            "investmentDate": "2024-11-25",
+            "initialNominal": 5000,
+            "value": 5888.02,
+            "invested": 4980.64,
+            "plusMinusPct": 18.22,
+            "cagr": 7.4,
+            "weight": 15.5,
+            "lots": 1,
+            "price": 5705.82,
+            "pmc": 4980.64,
+            "reportUrl": "",
+            "notes": "Fondo interno assicurativo Darta - Infrastrutture Energetiche & MLP"
+          }
+        },
+        "funds": {
+          "chp_algebris": {
+            "id": "chp_algebris",
+            "name": "CHP XC ALGEBRIS FIN INCOME",
+            "isin": "N/A",
+            "category": "bond",
+            "assetClass": "Obbligazionario Credito",
+            "macro": "Obbligazionario",
+            "investmentDate": "2024-11-25",
+            "initialNominal": 5000,
+            "value": 6153.38,
+            "invested": 4979.09,
+            "plusMinusPct": 23.58,
+            "cagr": 9.9,
+            "weight": 16.19,
+            "lots": 1,
+            "price": 5962.96,
+            "pmc": 4979.09,
+            "reportUrl": "",
+            "notes": "Fondo interno assicurativo Darta - Credito Finanziario",
+            "units": 1,
+            "costNav": 4979.09,
+            "currentNav": 5962.96,
+            "marketValue": 6153.38,
+            "bookCost": 4979.09,
+            "performancePercent": 23.58
+          },
+          "chp_mg_hy": {
+            "id": "chp_mg_hy",
+            "name": "CHP XC M&G GLB FLOAT RATE HY",
+            "isin": "N/A",
+            "category": "bond",
+            "assetClass": "Obbligazionario High Yield",
+            "macro": "Obbligazionario",
+            "investmentDate": "2024-11-25",
+            "initialNominal": 5000,
+            "value": 5142.55,
+            "invested": 4978.93,
+            "plusMinusPct": 3.29,
+            "cagr": 0.05,
+            "weight": 13.53,
+            "lots": 1,
+            "price": 4983.41,
+            "pmc": 4978.93,
+            "reportUrl": "",
+            "notes": "Fondo interno assicurativo Darta - High Yield Tasso Variabile",
+            "units": 1,
+            "costNav": 4978.93,
+            "currentNav": 4983.41,
+            "marketValue": 5142.55,
+            "bookCost": 4978.93,
+            "performancePercent": 3.29
+          },
+          "chp_metaverso": {
+            "id": "chp_metaverso",
+            "name": "CHP XT INVESCO METAVERSO E AI",
+            "isin": "N/A",
+            "category": "equity",
+            "assetClass": "Azionario Tematico Tech/AI",
+            "macro": "Azionario",
+            "investmentDate": "2024-11-25",
+            "initialNominal": 5000,
+            "value": 6638.58,
+            "invested": 4980.37,
+            "plusMinusPct": 33.29,
+            "cagr": 14.2,
+            "weight": 17.47,
+            "lots": 1,
+            "price": 6433.15,
+            "pmc": 4980.37,
+            "reportUrl": "",
+            "notes": "Fondo interno assicurativo Darta - Metaverso & Intelligenza Artificiale",
+            "units": 1,
+            "costNav": 4980.37,
+            "currentNav": 6433.15,
+            "marketValue": 6638.58,
+            "bookCost": 4980.37,
+            "performancePercent": 33.29
+          },
+          "chp_space": {
+            "id": "chp_space",
+            "name": "CHP XT NB SPACE ECONOMY",
+            "isin": "N/A",
+            "category": "equity",
+            "assetClass": "Azionario Spazio & Tech",
+            "macro": "Azionario",
+            "investmentDate": "2024-11-25",
+            "initialNominal": 5000,
+            "value": 6733.58,
+            "invested": 4990.6,
+            "plusMinusPct": 34.93,
+            "cagr": 14.9,
+            "weight": 17.72,
+            "lots": 1,
+            "price": 6525.21,
+            "pmc": 4990.6,
+            "reportUrl": "",
+            "notes": "Fondo interno assicurativo Darta - Space Economy",
+            "units": 1,
+            "costNav": 4990.6,
+            "currentNav": 6525.21,
+            "marketValue": 6733.58,
+            "bookCost": 4990.6,
+            "performancePercent": 34.93
+          },
+          "chp_robotics": {
+            "id": "chp_robotics",
+            "name": "CHP XT PICTET ROBOTICS",
+            "isin": "N/A",
+            "category": "equity",
+            "assetClass": "Azionario Robotica",
+            "macro": "Azionario",
+            "investmentDate": "2024-11-25",
+            "initialNominal": 5000,
+            "value": 7443.89,
+            "invested": 4983.45,
+            "plusMinusPct": 49.37,
+            "cagr": 21.1,
+            "weight": 19.59,
+            "lots": 1,
+            "price": 7213.54,
+            "pmc": 4983.45,
+            "reportUrl": "",
+            "notes": "Fondo interno assicurativo Darta - Robotica & Automazione",
+            "units": 1,
+            "costNav": 4983.45,
+            "currentNav": 7213.54,
+            "marketValue": 7443.89,
+            "bookCost": 4983.45,
+            "performancePercent": 49.37
+          },
+          "chp_energy": {
+            "id": "chp_energy",
+            "name": "CHP XT PIMCO MLP ENERGY INFR",
+            "isin": "N/A",
+            "category": "equity",
+            "assetClass": "Azionario Real Asset / Energia",
+            "macro": "Azionario",
+            "investmentDate": "2024-11-25",
+            "initialNominal": 5000,
+            "value": 5888.02,
+            "invested": 4980.64,
+            "plusMinusPct": 18.22,
+            "cagr": 7.4,
+            "weight": 15.5,
+            "lots": 1,
+            "price": 5705.82,
+            "pmc": 4980.64,
+            "reportUrl": "",
+            "notes": "Fondo interno assicurativo Darta - Infrastrutture Energetiche & MLP",
+            "units": 1,
+            "costNav": 4980.64,
+            "currentNav": 5705.82,
+            "marketValue": 5888.02,
+            "bookCost": 4980.64,
+            "performancePercent": 18.22
+          }
+        },
+        "history": [
+          {
+            "date": "2024-11-25",
+            "value": 30000,
+            "invested": 29893.08,
+            "notes": "Sottoscrizione Iniziale Polizza"
+          },
+          {
+            "date": "2025-06-30",
+            "value": 32450,
+            "invested": 29893.08,
+            "notes": "Rivalutazione Semestrale 2025"
+          },
+          {
+            "date": "2025-12-31",
+            "value": 34680,
+            "invested": 29893.08,
+            "notes": "Rendiconto Annuale 2025"
+          },
+          {
+            "date": "2026-06-30",
+            "value": 35900,
+            "invested": 29893.08,
+            "notes": "Rivalutazione Giugno 2026"
+          },
+          {
+            "date": "2026-10-25",
+            "value": 38000,
+            "invested": 29893.08,
+            "notes": "Estratto Conto Aggiornato"
+          },
+          {
+            "date": "2026-10-27",
+            "value": 38000,
+            "invested": 29893.08,
+            "gain": 8106.92,
+            "gainPercent": 27.12,
+            "notes": "Aggiornamento manuale valore"
+          },
+          {
+            "date": "2026-11-16",
+            "value": 38000,
+            "invested": 29893.08,
+            "gain": 8106.92,
+            "gainPercent": 27.12,
+            "notes": "Aggiornamento manuale valore"
+          },
+          {
+            "date": "2026-11-21",
+            "value": 38000,
+            "invested": 29893.08,
+            "gain": 8106.92,
+            "gainPercent": 27.12,
+            "notes": "Aggiornamento manuale valore"
+          },
+          {
+            "date": "2026-11-28",
+            "value": 38000,
+            "invested": 29893.08,
+            "gain": 8106.92,
+            "gainPercent": 27.12,
+            "notes": "Aggiornamento manuale valore"
+          },
+          {
+            "date": "2026-11-30",
+            "value": 38000,
+            "invested": 29893.08,
+            "gain": 8106.92,
+            "gainPercent": 27.12,
+            "notes": "Aggiornamento manuale valore"
+          },
+          {
+            "date": "2026-12-03",
+            "value": 38000,
+            "invested": 29893.08,
+            "gain": 8106.92,
+            "gainPercent": 27.12,
+            "notes": "Aggiornamento manuale valore"
+          },
+          {
+            "date": "2026-12-09",
+            "value": 38000,
+            "invested": 29893.08,
+            "gain": 8106.92,
+            "gainPercent": 27.12,
+            "notes": "Aggiornamento manuale valore"
+          }
+        ]
+      },
+      "pension_fund": {
+        "id": "allianz_insieme",
+        "name": "FONDO PENSIONE APERTO ALLIANZ INSIEME",
+        "tipologia": "Previdenza Complementare (Fondo Pensione Aperto)",
+        "linea": "Linea Azionaria (100% Azionario)",
+        "category": "equity",
+        "totalValue": 48000,
+        "personalContributions": 70500,
+        "tfrContributions": 89000,
+        "accruedInterest": -111500,
+        "totalInvested": 159500,
+        "gain": -111500,
+        "gainPercent": -69.91,
+        "annualTaxLimit": 5300,
+        "deductibleTaxShieldPct": 43,
+        "lastUpdate": "2026-12-09T20:16:23.288Z",
+        "notes": "Fondo pensione aperto Allianz Insieme: contribuzione volontaria deducibile IRPEF al 43%, TFR e rivalutazione linea azionaria.",
+        "contributionsHistory": [
+          {
+            "id": "tfr_1796847383288",
+            "date": "2026-12-09T20:16:23.288Z",
+            "type": "tfr",
+            "amount": 1500,
+            "note": "Quota TFR Test 2026"
+          },
+          {
+            "id": "vol_1796847383275",
+            "date": "2026-12-09T20:16:23.275Z",
+            "type": "voluntary",
+            "amount": 1000,
+            "note": "Versamento volontario deducibile IRPEF"
+          },
+          {
+            "id": "tfr_1796847351832",
+            "date": "2026-12-09T20:15:51.832Z",
+            "type": "tfr",
+            "amount": 1500,
+            "note": "Quota TFR Test 2026"
+          },
+          {
+            "id": "vol_1796847351823",
+            "date": "2026-12-09T20:15:51.823Z",
+            "type": "voluntary",
+            "amount": 1000,
+            "note": "Versamento volontario deducibile IRPEF"
+          },
+          {
+            "id": "tfr_1796319244087",
+            "date": "2026-12-03T17:34:04.087Z",
+            "type": "tfr",
+            "amount": 1500,
+            "note": "Quota TFR Test 2026"
+          },
+          {
+            "id": "vol_1796319244069",
+            "date": "2026-12-03T17:34:04.069Z",
+            "type": "voluntary",
+            "amount": 1000,
+            "note": "Versamento volontario deducibile IRPEF"
+          },
+          {
+            "id": "tfr_1796024539966",
+            "date": "2026-11-30T07:42:19.966Z",
+            "type": "tfr",
+            "amount": 1500,
+            "note": "Quota TFR Test 2026"
+          },
+          {
+            "id": "vol_1796024539957",
+            "date": "2026-11-30T07:42:19.957Z",
+            "type": "voluntary",
+            "amount": 1000,
+            "note": "Versamento volontario deducibile IRPEF"
+          },
+          {
+            "id": "tfr_1795887812794",
+            "date": "2026-11-28T17:43:32.794Z",
+            "type": "tfr",
+            "amount": 1500,
+            "note": "Quota TFR Test 2026"
+          },
+          {
+            "id": "vol_1795887812785",
+            "date": "2026-11-28T17:43:32.785Z",
+            "type": "voluntary",
+            "amount": 1000,
+            "note": "Versamento volontario deducibile IRPEF"
+          },
+          {
+            "id": "tfr_1795886432545",
+            "date": "2026-11-28T17:20:32.545Z",
+            "type": "tfr",
+            "amount": 1500,
+            "note": "Quota TFR Test 2026"
+          },
+          {
+            "id": "vol_1795886432537",
+            "date": "2026-11-28T17:20:32.537Z",
+            "type": "voluntary",
+            "amount": 1000,
+            "note": "Versamento volontario deducibile IRPEF"
+          },
+          {
+            "id": "tfr_1795886380138",
+            "date": "2026-11-28T17:19:40.138Z",
+            "type": "tfr",
+            "amount": 1500,
+            "note": "Quota TFR Test 2026"
+          },
+          {
+            "id": "vol_1795886380129",
+            "date": "2026-11-28T17:19:40.129Z",
+            "type": "voluntary",
+            "amount": 1000,
+            "note": "Versamento volontario deducibile IRPEF"
+          },
+          {
+            "id": "tfr_1795278482731",
+            "date": "2026-11-21T16:28:02.731Z",
+            "type": "tfr",
+            "amount": 1500,
+            "note": "Quota TFR Test 2026"
+          },
+          {
+            "id": "vol_1795278482722",
+            "date": "2026-11-21T16:28:02.722Z",
+            "type": "voluntary",
+            "amount": 1000,
+            "note": "Versamento volontario deducibile IRPEF"
+          },
+          {
+            "id": "tfr_1794843723612",
+            "date": "2026-11-16T15:42:03.612Z",
+            "type": "tfr",
+            "amount": 1500,
+            "note": "Quota TFR Test 2026"
+          },
+          {
+            "id": "vol_1794843723585",
+            "date": "2026-11-16T15:42:03.585Z",
+            "type": "voluntary",
+            "amount": 1000,
+            "note": "Versamento volontario deducibile IRPEF"
+          },
+          {
+            "id": "tfr_1794838214468",
+            "date": "2026-11-16T14:10:14.468Z",
+            "type": "tfr",
+            "amount": 1500,
+            "note": "Quota TFR Test 2026"
+          },
+          {
+            "id": "vol_1794838214444",
+            "date": "2026-11-16T14:10:14.444Z",
+            "type": "voluntary",
+            "amount": 1000,
+            "note": "Versamento volontario deducibile IRPEF"
+          },
+          {
+            "id": "tfr_1793127850549",
+            "date": "2026-10-27T19:04:10.549Z",
+            "type": "tfr",
+            "amount": 1500,
+            "note": "Quota TFR Test 2026"
+          },
+          {
+            "id": "vol_1793127850537",
+            "date": "2026-10-27T19:04:10.537Z",
+            "type": "voluntary",
+            "amount": 1000,
+            "note": "Versamento volontario deducibile IRPEF"
+          },
+          {
+            "id": "tfr_1793125552871",
+            "date": "2026-10-27T18:25:52.871Z",
+            "type": "tfr",
+            "amount": 1500,
+            "note": "Quota TFR Test 2026"
+          },
+          {
+            "id": "vol_1793125552860",
+            "date": "2026-10-27T18:25:52.860Z",
+            "type": "voluntary",
+            "amount": 1000,
+            "note": "Versamento volontario deducibile IRPEF"
+          },
+          {
+            "id": "tfr_1793116979079",
+            "date": "2026-10-27T16:02:59.079Z",
+            "type": "tfr",
+            "amount": 1500,
+            "note": "Quota TFR Test 2026"
+          },
+          {
+            "id": "vol_1793116979069",
+            "date": "2026-10-27T16:02:59.069Z",
+            "type": "voluntary",
+            "amount": 1000,
+            "note": "Versamento volontario deducibile IRPEF"
+          },
+          {
+            "id": "tfr_1793095161953",
+            "date": "2026-10-27T09:59:21.953Z",
+            "type": "tfr",
+            "amount": 1500,
+            "note": "Quota TFR Test 2026"
+          },
+          {
+            "id": "vol_1793095161943",
+            "date": "2026-10-27T09:59:21.943Z",
+            "type": "voluntary",
+            "amount": 1000,
+            "note": "Versamento volontario deducibile IRPEF"
+          },
+          {
+            "id": "tfr_1793094760534",
+            "date": "2026-10-27T09:52:40.534Z",
+            "type": "tfr",
+            "amount": 1500,
+            "note": "Quota TFR Test 2026"
+          },
+          {
+            "id": "vol_1793094760524",
+            "date": "2026-10-27T09:52:40.524Z",
+            "type": "voluntary",
+            "amount": 1000,
+            "note": "Versamento volontario deducibile IRPEF"
+          },
+          {
+            "id": "tfr_1793094558361",
+            "date": "2026-10-27T09:49:18.361Z",
+            "type": "tfr",
+            "amount": 1500,
+            "note": "Quota TFR Test 2026"
+          },
+          {
+            "id": "vol_1793094558353",
+            "date": "2026-10-27T09:49:18.353Z",
+            "type": "voluntary",
+            "amount": 1000,
+            "note": "Versamento volontario deducibile IRPEF"
+          },
+          {
+            "id": "tfr_1793094521759",
+            "date": "2026-10-27T09:48:41.759Z",
+            "type": "tfr",
+            "amount": 1500,
+            "note": "Quota TFR Test 2026"
+          },
+          {
+            "id": "vol_1793094521750",
+            "date": "2026-10-27T09:48:41.750Z",
+            "type": "voluntary",
+            "amount": 1000,
+            "note": "Versamento volontario deducibile IRPEF"
+          },
+          {
+            "id": "tfr_1793093942604",
+            "date": "2026-10-27T09:39:02.604Z",
+            "type": "tfr",
+            "amount": 1500,
+            "note": "Quota TFR Test 2026"
+          },
+          {
+            "id": "vol_1793093942596",
+            "date": "2026-10-27T09:39:02.596Z",
+            "type": "voluntary",
+            "amount": 1000,
+            "note": "Versamento volontario deducibile IRPEF"
+          },
+          {
+            "id": "tfr_1793093315441",
+            "date": "2026-10-27T09:28:35.441Z",
+            "type": "tfr",
+            "amount": 1500,
+            "note": "Quota TFR Test 2026"
+          },
+          {
+            "id": "vol_1793093315433",
+            "date": "2026-10-27T09:28:35.433Z",
+            "type": "voluntary",
+            "amount": 1000,
+            "note": "Versamento volontario deducibile IRPEF"
+          },
+          {
+            "id": "tfr_1793089376793",
+            "date": "2026-10-27T08:22:56.793Z",
+            "type": "tfr",
+            "amount": 1500,
+            "note": "Quota TFR Test 2026"
+          },
+          {
+            "id": "vol_1793089376785",
+            "date": "2026-10-27T08:22:56.785Z",
+            "type": "voluntary",
+            "amount": 1000,
+            "note": "Versamento volontario deducibile IRPEF"
+          },
+          {
+            "id": "tfr_1793088974546",
+            "date": "2026-10-27T08:16:14.546Z",
+            "type": "tfr",
+            "amount": 1500,
+            "note": "Quota TFR Test 2026"
+          },
+          {
+            "id": "vol_1793088974537",
+            "date": "2026-10-27T08:16:14.537Z",
+            "type": "voluntary",
+            "amount": 1000,
+            "note": "Versamento volontario deducibile IRPEF"
+          },
+          {
+            "id": "tfr_1793014407258",
+            "date": "2026-10-26T11:33:27.258Z",
+            "type": "tfr",
+            "amount": 1500,
+            "note": "Quota TFR Test 2026"
+          },
+          {
+            "id": "vol_1793014407250",
+            "date": "2026-10-26T11:33:27.250Z",
+            "type": "voluntary",
+            "amount": 1000,
+            "note": "Versamento volontario deducibile IRPEF"
+          },
+          {
+            "id": "tfr_1793014335584",
+            "date": "2026-10-26T11:32:15.584Z",
+            "type": "tfr",
+            "amount": 1500,
+            "note": "Quota TFR Test 2026"
+          },
+          {
+            "id": "vol_1793014335577",
+            "date": "2026-10-26T11:32:15.577Z",
+            "type": "voluntary",
+            "amount": 1000,
+            "note": "Versamento volontario deducibile IRPEF"
+          },
+          {
+            "id": "tfr_1793011315939",
+            "date": "2026-10-26T10:41:55.939Z",
+            "type": "tfr",
+            "amount": 1500,
+            "note": "Quota TFR Test 2026"
+          },
+          {
+            "id": "vol_1793011315916",
+            "date": "2026-10-26T10:41:55.916Z",
+            "type": "voluntary",
+            "amount": 1000,
+            "note": "Versamento volontario deducibile IRPEF"
+          },
+          {
+            "id": "tfr_1793010382315",
+            "date": "2026-10-26T10:26:22.315Z",
+            "type": "tfr",
+            "amount": 1500,
+            "note": "Quota TFR Test 2026"
+          },
+          {
+            "id": "vol_1793010382275",
+            "date": "2026-10-26T10:26:22.275Z",
+            "type": "voluntary",
+            "amount": 1000,
+            "note": "Versamento volontario deducibile IRPEF"
+          },
+          {
+            "id": "tfr_1793010278544",
+            "date": "2026-10-26T10:24:38.544Z",
+            "type": "tfr",
+            "amount": 1500,
+            "note": "Quota TFR Test 2026"
+          },
+          {
+            "id": "vol_1793010278531",
+            "date": "2026-10-26T10:24:38.531Z",
+            "type": "voluntary",
+            "amount": 1000,
+            "note": "Versamento volontario deducibile IRPEF"
+          },
+          {
+            "id": "tfr_1793009815470",
+            "date": "2026-10-26T10:16:55.470Z",
+            "type": "tfr",
+            "amount": 1500,
+            "note": "Quota TFR Test 2026"
+          },
+          {
+            "id": "vol_1793009815461",
+            "date": "2026-10-26T10:16:55.461Z",
+            "type": "voluntary",
+            "amount": 1000,
+            "note": "Versamento volontario deducibile IRPEF"
+          },
+          {
+            "id": "tfr_1793008585084",
+            "date": "2026-10-26T09:56:25.084Z",
+            "type": "tfr",
+            "amount": 1500,
+            "note": "Quota TFR Test 2026"
+          },
+          {
+            "id": "vol_1793008585064",
+            "date": "2026-10-26T09:56:25.064Z",
+            "type": "voluntary",
+            "amount": 1000,
+            "note": "Versamento volontario deducibile IRPEF"
+          },
+          {
+            "id": "tfr_1793008322036",
+            "date": "2026-10-26T09:52:02.036Z",
+            "type": "tfr",
+            "amount": 1500,
+            "note": "Quota TFR Test 2026"
+          },
+          {
+            "id": "vol_1793008321960",
+            "date": "2026-10-26T09:52:01.960Z",
+            "type": "voluntary",
+            "amount": 1000,
+            "note": "Versamento volontario deducibile IRPEF"
+          },
+          {
+            "id": "tfr_1793008310904",
+            "date": "2026-10-26T09:51:50.904Z",
+            "type": "tfr",
+            "amount": 1500,
+            "note": "Quota TFR Test 2026"
+          },
+          {
+            "id": "vol_1793008310872",
+            "date": "2026-10-26T09:51:50.872Z",
+            "type": "voluntary",
+            "amount": 1000,
+            "note": "Versamento volontario deducibile IRPEF"
+          },
+          {
+            "id": "tfr_1793008219486",
+            "date": "2026-10-26T09:50:19.486Z",
+            "type": "tfr",
+            "amount": 1500,
+            "note": "Quota TFR Test 2026"
+          },
+          {
+            "id": "vol_1793008219467",
+            "date": "2026-10-26T09:50:19.467Z",
+            "type": "voluntary",
+            "amount": 1000,
+            "note": "Versamento volontario deducibile IRPEF"
+          },
+          {
+            "id": "tfr_1793007094125",
+            "date": "2026-10-26T09:31:34.125Z",
+            "type": "tfr",
+            "amount": 1500,
+            "note": "Quota TFR Test 2026"
+          },
+          {
+            "id": "vol_1793007094112",
+            "date": "2026-10-26T09:31:34.112Z",
+            "type": "voluntary",
+            "amount": 1000,
+            "note": "Versamento volontario deducibile IRPEF"
+          },
+          {
+            "id": "tfr_1793006875207",
+            "date": "2026-10-26T09:27:55.207Z",
+            "type": "tfr",
+            "amount": 1500,
+            "note": "Quota TFR Test 2026"
+          },
+          {
+            "id": "vol_1793006875196",
+            "date": "2026-10-26T09:27:55.196Z",
+            "type": "voluntary",
+            "amount": 1000,
+            "note": "Versamento volontario deducibile IRPEF"
+          },
+          {
+            "id": "tfr_1793006295230",
+            "date": "2026-10-26T09:18:15.230Z",
+            "type": "tfr",
+            "amount": 1500,
+            "note": "Quota TFR Test 2026"
+          },
+          {
+            "id": "vol_1793006295223",
+            "date": "2026-10-26T09:18:15.223Z",
+            "type": "voluntary",
+            "amount": 1000,
+            "note": "Versamento volontario deducibile IRPEF"
+          },
+          {
+            "id": "tfr_1792956108757",
+            "date": "2026-10-25T19:21:48.757Z",
+            "type": "tfr",
+            "amount": 1500,
+            "note": "Quota TFR Test 2026"
+          },
+          {
+            "id": "vol_1792956108749",
+            "date": "2026-10-25T19:21:48.749Z",
+            "type": "voluntary",
+            "amount": 1000,
+            "note": "Versamento volontario deducibile IRPEF"
+          },
+          {
+            "id": "tfr_1792955037303",
+            "date": "2026-10-25T19:03:57.303Z",
+            "type": "tfr",
+            "amount": 1500,
+            "note": "Quota TFR Test 2026"
+          },
+          {
+            "id": "vol_1792955037293",
+            "date": "2026-10-25T19:03:57.293Z",
+            "type": "voluntary",
+            "amount": 1000,
+            "note": "Versamento volontario deducibile IRPEF"
+          },
+          {
+            "id": "tfr_1792954464773",
+            "date": "2026-10-25T18:54:24.773Z",
+            "type": "tfr",
+            "amount": 1500,
+            "note": "Quota TFR Test 2026"
+          },
+          {
+            "id": "vol_1792954464764",
+            "date": "2026-10-25T18:54:24.764Z",
+            "type": "voluntary",
+            "amount": 1000,
+            "note": "Versamento volontario deducibile IRPEF"
+          },
+          {
+            "id": "tfr_1792954426150",
+            "date": "2026-10-25T18:53:46.150Z",
+            "type": "tfr",
+            "amount": 1500,
+            "note": "Quota TFR Test 2026"
+          },
+          {
+            "id": "vol_1792954426141",
+            "date": "2026-10-25T18:53:46.141Z",
+            "type": "voluntary",
+            "amount": 1000,
+            "note": "Versamento volontario deducibile IRPEF"
+          },
+          {
+            "id": "tfr_1792954100299",
+            "date": "2026-10-25T18:48:20.299Z",
+            "type": "tfr",
+            "amount": 1500,
+            "note": "Quota TFR Test 2026"
+          },
+          {
+            "id": "vol_1792954100290",
+            "date": "2026-10-25T18:48:20.290Z",
+            "type": "voluntary",
+            "amount": 1000,
+            "note": "Versamento volontario deducibile IRPEF"
+          },
+          {
+            "id": "tfr_1792953819835",
+            "date": "2026-10-25T18:43:39.835Z",
+            "type": "tfr",
+            "amount": 1500,
+            "note": "Quota TFR Test 2026"
+          },
+          {
+            "id": "vol_1792953819827",
+            "date": "2026-10-25T18:43:39.827Z",
+            "type": "voluntary",
+            "amount": 1000,
+            "note": "Versamento volontario deducibile IRPEF"
+          },
+          {
+            "id": "tfr_1792952277442",
+            "date": "2026-10-25T18:17:57.442Z",
+            "type": "tfr",
+            "amount": 1500,
+            "note": "Quota TFR Test 2026"
+          },
+          {
+            "id": "vol_1792952277432",
+            "date": "2026-10-25T18:17:57.432Z",
+            "type": "voluntary",
+            "amount": 1000,
+            "note": "Versamento volontario deducibile IRPEF"
+          },
+          {
+            "id": "tfr_1792952019918",
+            "date": "2026-10-25T18:13:39.918Z",
+            "type": "tfr",
+            "amount": 1500,
+            "note": "Quota TFR Test 2026"
+          },
+          {
+            "id": "vol_1792952019908",
+            "date": "2026-10-25T18:13:39.908Z",
+            "type": "voluntary",
+            "amount": 1000,
+            "note": "Versamento volontario deducibile IRPEF"
+          },
+          {
+            "id": "tfr_1792950920914",
+            "date": "2026-10-25T17:55:20.914Z",
+            "type": "tfr",
+            "amount": 1500,
+            "note": "Quota TFR Test 2026"
+          },
+          {
+            "id": "vol_1792950920905",
+            "date": "2026-10-25T17:55:20.905Z",
+            "type": "voluntary",
+            "amount": 1000,
+            "note": "Versamento volontario deducibile IRPEF"
+          },
+          {
+            "id": "tfr_1792939829880",
+            "date": "2026-10-25T14:50:29.880Z",
+            "type": "tfr",
+            "amount": 1500,
+            "note": "Quota TFR Test 2026"
+          },
+          {
+            "id": "vol_1792939829874",
+            "date": "2026-10-25T14:50:29.874Z",
+            "type": "voluntary",
+            "amount": 1000,
+            "note": "Versamento volontario deducibile IRPEF"
+          },
+          {
+            "id": "tfr_1792928413749",
+            "date": "2026-10-25T11:40:13.749Z",
+            "type": "tfr",
+            "amount": 1500,
+            "note": "Quota TFR Test 2026"
+          },
+          {
+            "id": "vol_1792928413742",
+            "date": "2026-10-25T11:40:13.742Z",
+            "type": "voluntary",
+            "amount": 1000,
+            "note": "Versamento volontario deducibile IRPEF"
+          }
+        ]
+      }
     },
     "history": [
       {
-        "id": "1787393367672",
-        "broker": "bpm",
-        "date": "2026-08-22T10:09:27.672Z",
-        "totalAmount": 190,
+        "id": "1779093612824",
+        "date": "2026-05-18T08:40:12.824Z",
+        "month": "Maggio",
+        "totalAmount": 3000,
         "split": {
+          "cashBuffer": 0,
           "equity": {
-            "lots": 1,
-            "price": 100,
-            "commission": 0
+            "purchaseWeight": 0.23104036337111325,
+            "targetWeight": 0.5619047619047619,
+            "weight": 0.23104036337111325,
+            "amount": 790.8499999999999,
+            "lots": 5,
+            "price": 158.17,
+            "priceFactor": 0.9560574952811622,
+            "paFactor": 0.9560574952811622,
+            "oeFactor": 1,
+            "priceVsPmc": 0.0457520661157024,
+            "priceInterpretation": "⚪ Prezzo neutro vs PMC",
+            "gapPct": 0.12084051856984501,
+            "urgencyScore": 0.1155304835123628,
+            "tilt": 0.03,
+            "commission": 21
           },
           "bond": {
-            "lots": 1,
-            "price": 50,
-            "commission": 0
+            "purchaseWeight": 0.03775298795696663,
+            "targetWeight": 0.35238095238095235,
+            "weight": 0.03775298795696663,
+            "amount": 414.375,
+            "lots": 85,
+            "price": 4.875,
+            "priceFactor": 0.9950387943600971,
+            "paFactor": 0.9950387943600971,
+            "oeFactor": 1,
+            "priceVsPmc": 0.005154639175257806,
+            "priceInterpretation": "⚪ Prezzo neutro vs PMC",
+            "gapPct": 0.018972302837078812,
+            "urgencyScore": 0.018878177341241552,
+            "tilt": 0.02,
+            "commission": 21
           },
           "gold": {
-            "lots": 1,
-            "price": 30,
-            "commission": 0
-          },
-          "cashBuffer": 10
+            "purchaseWeight": 0.7312066486719202,
+            "targetWeight": 0.0857142857142857,
+            "weight": 0.7312066486719202,
+            "amount": 2199.07,
+            "lots": 29,
+            "price": 75.83,
+            "priceFactor": 0.9828227022968313,
+            "paFactor": 0.9828227022968313,
+            "oeFactor": 1,
+            "priceVsPmc": 0.017852348993288567,
+            "priceInterpretation": "⚪ Prezzo neutro vs PMC",
+            "gapPct": 0.3720263351198539,
+            "urgencyScore": 0.36563592800808137,
+            "tilt": 0,
+            "commission": 21
+          }
         }
       },
       {
-        "id": "1787393595538",
-        "broker": "bpm",
-        "date": "2026-08-22T10:13:15.538Z",
-        "totalAmount": 190,
-        "split": {
-          "equity": {
-            "lots": 1,
-            "price": 100,
-            "commission": 0
-          },
-          "bond": {
-            "lots": 1,
-            "price": 50,
-            "commission": 0
-          },
-          "gold": {
-            "lots": 1,
-            "price": 30,
-            "commission": 0
-          },
-          "cashBuffer": 10
-        }
-      },
-      {
-        "id": "1787393902494",
-        "broker": "bpm",
-        "date": "2026-08-22T10:18:22.494Z",
-        "totalAmount": 190,
-        "split": {
-          "equity": {
-            "lots": 1,
-            "price": 100,
-            "commission": 0
-          },
-          "bond": {
-            "lots": 1,
-            "price": 50,
-            "commission": 0
-          },
-          "gold": {
-            "lots": 1,
-            "price": 30,
-            "commission": 0
-          },
-          "cashBuffer": 10
-        }
-      },
-      {
-        "id": "1787393955032",
-        "broker": "bpm",
-        "date": "2026-08-22T10:19:15.032Z",
-        "totalAmount": 190,
-        "split": {
-          "equity": {
-            "lots": 1,
-            "price": 100,
-            "commission": 0
-          },
-          "bond": {
-            "lots": 1,
-            "price": 50,
-            "commission": 0
-          },
-          "gold": {
-            "lots": 1,
-            "price": 30,
-            "commission": 0
-          },
-          "cashBuffer": 10
-        }
-      },
-      {
-        "id": "1787394051097",
-        "broker": "bpm",
-        "date": "2026-08-22T10:20:51.097Z",
-        "totalAmount": 190,
-        "split": {
-          "equity": {
-            "lots": 1,
-            "price": 100,
-            "commission": 0
-          },
-          "bond": {
-            "lots": 1,
-            "price": 50,
-            "commission": 0
-          },
-          "gold": {
-            "lots": 1,
-            "price": 30,
-            "commission": 0
-          },
-          "cashBuffer": 10
-        }
-      },
-      {
-        "id": "1787394188699",
-        "broker": "bpm",
-        "date": "2026-08-22T10:23:08.699Z",
-        "totalAmount": 190,
-        "split": {
-          "equity": {
-            "lots": 1,
-            "price": 100,
-            "commission": 0
-          },
-          "bond": {
-            "lots": 1,
-            "price": 50,
-            "commission": 0
-          },
-          "gold": {
-            "lots": 1,
-            "price": 30,
-            "commission": 0
-          },
-          "cashBuffer": 10
-        }
-      },
-      {
-        "id": "1787394565211",
-        "broker": "bpm",
-        "date": "2026-08-22T10:29:25.211Z",
-        "totalAmount": 190,
-        "split": {
-          "equity": {
-            "lots": 1,
-            "price": 100,
-            "commission": 0
-          },
-          "bond": {
-            "lots": 1,
-            "price": 50,
-            "commission": 0
-          },
-          "gold": {
-            "lots": 1,
-            "price": 30,
-            "commission": 0
-          },
-          "cashBuffer": 10
-        }
-      },
-      {
-        "id": "1787403506024",
-        "broker": "bpm",
-        "date": "2026-08-22T12:58:26.024Z",
-        "totalAmount": 190,
-        "split": {
-          "equity": {
-            "lots": 1,
-            "price": 100,
-            "commission": 0
-          },
-          "bond": {
-            "lots": 1,
-            "price": 50,
-            "commission": 0
-          },
-          "gold": {
-            "lots": 1,
-            "price": 30,
-            "commission": 0
-          },
-          "cashBuffer": 10
-        }
-      },
-      {
-        "id": "1787403604643",
-        "broker": "bpm",
-        "date": "2026-08-22T13:00:04.643Z",
-        "totalAmount": 190,
-        "split": {
-          "equity": {
-            "lots": 1,
-            "price": 100,
-            "commission": 0
-          },
-          "bond": {
-            "lots": 1,
-            "price": 50,
-            "commission": 0
-          },
-          "gold": {
-            "lots": 1,
-            "price": 30,
-            "commission": 0
-          },
-          "cashBuffer": 10
-        }
-      },
-      {
-        "id": "1787406701148",
-        "broker": "bpm",
-        "date": "2026-08-22T13:51:41.148Z",
-        "totalAmount": 190,
-        "split": {
-          "equity": {
-            "lots": 1,
-            "price": 100,
-            "commission": 0
-          },
-          "bond": {
-            "lots": 1,
-            "price": 50,
-            "commission": 0
-          },
-          "gold": {
-            "lots": 1,
-            "price": 30,
-            "commission": 0
-          },
-          "cashBuffer": 10
-        }
-      },
-      {
-        "id": "1787411319674",
-        "broker": "bpm",
-        "date": "2026-08-22T15:08:39.674Z",
-        "totalAmount": 190,
-        "split": {
-          "equity": {
-            "lots": 1,
-            "price": 100,
-            "commission": 0
-          },
-          "bond": {
-            "lots": 1,
-            "price": 50,
-            "commission": 0
-          },
-          "gold": {
-            "lots": 1,
-            "price": 30,
-            "commission": 0
-          },
-          "cashBuffer": 10
-        }
-      },
-      {
-        "id": "1787411606943",
-        "broker": "bpm",
-        "date": "2026-08-22T15:13:26.943Z",
-        "totalAmount": 190,
-        "split": {
-          "equity": {
-            "lots": 1,
-            "price": 100,
-            "commission": 0
-          },
-          "bond": {
-            "lots": 1,
-            "price": 50,
-            "commission": 0
-          },
-          "gold": {
-            "lots": 1,
-            "price": 30,
-            "commission": 0
-          },
-          "cashBuffer": 10
-        }
-      },
-      {
-        "id": "1787413490939",
-        "broker": "bpm",
-        "date": "2026-08-22T15:44:50.939Z",
-        "totalAmount": 190,
-        "split": {
-          "equity": {
-            "lots": 1,
-            "price": 100,
-            "commission": 0
-          },
-          "bond": {
-            "lots": 1,
-            "price": 50,
-            "commission": 0
-          },
-          "gold": {
-            "lots": 1,
-            "price": 30,
-            "commission": 0
-          },
-          "cashBuffer": 10
-        }
-      },
-      {
-        "id": "1787413659061",
-        "broker": "bpm",
-        "date": "2026-08-22T15:47:39.061Z",
-        "totalAmount": 190,
-        "split": {
-          "equity": {
-            "lots": 1,
-            "price": 100,
-            "commission": 0
-          },
-          "bond": {
-            "lots": 1,
-            "price": 50,
-            "commission": 0
-          },
-          "gold": {
-            "lots": 1,
-            "price": 30,
-            "commission": 0
-          },
-          "cashBuffer": 10
-        }
-      },
-      {
-        "id": "1787413750556",
-        "broker": "bpm",
-        "date": "2026-08-22T15:49:10.556Z",
-        "totalAmount": 190,
-        "split": {
-          "equity": {
-            "lots": 1,
-            "price": 100,
-            "commission": 0
-          },
-          "bond": {
-            "lots": 1,
-            "price": 50,
-            "commission": 0
-          },
-          "gold": {
-            "lots": 1,
-            "price": 30,
-            "commission": 0
-          },
-          "cashBuffer": 10
-        }
-      },
-      {
-        "id": "1787565955115",
-        "broker": "bpm",
-        "date": "2026-08-24T10:05:55.115Z",
-        "totalAmount": 190,
-        "split": {
-          "equity": {
-            "lots": 1,
-            "price": 100,
-            "commission": 0
-          },
-          "bond": {
-            "lots": 1,
-            "price": 50,
-            "commission": 0
-          },
-          "gold": {
-            "lots": 1,
-            "price": 30,
-            "commission": 0
-          },
-          "cashBuffer": 10
-        }
-      },
-      {
-        "id": "1787566849402",
-        "broker": "bpm",
-        "date": "2026-08-24T10:20:49.402Z",
-        "totalAmount": 190,
-        "split": {
-          "equity": {
-            "lots": 1,
-            "price": 100,
-            "commission": 0
-          },
-          "bond": {
-            "lots": 1,
-            "price": 50,
-            "commission": 0
-          },
-          "gold": {
-            "lots": 1,
-            "price": 30,
-            "commission": 0
-          },
-          "cashBuffer": 10
-        }
-      },
-      {
-        "id": "1787567092441",
-        "broker": "bpm",
-        "date": "2026-08-24T10:24:52.441Z",
-        "totalAmount": 190,
-        "split": {
-          "equity": {
-            "lots": 1,
-            "price": 100,
-            "commission": 0
-          },
-          "bond": {
-            "lots": 1,
-            "price": 50,
-            "commission": 0
-          },
-          "gold": {
-            "lots": 1,
-            "price": 30,
-            "commission": 0
-          },
-          "cashBuffer": 10
-        }
-      },
-      {
-        "id": "1787567815624",
-        "broker": "bpm",
-        "date": "2026-08-24T10:36:55.624Z",
-        "totalAmount": 190,
-        "split": {
-          "equity": {
-            "lots": 1,
-            "price": 100,
-            "commission": 0
-          },
-          "bond": {
-            "lots": 1,
-            "price": 50,
-            "commission": 0
-          },
-          "gold": {
-            "lots": 1,
-            "price": 30,
-            "commission": 0
-          },
-          "cashBuffer": 10
-        }
-      },
-      {
-        "id": "1787567886645",
-        "broker": "bpm",
-        "date": "2026-08-24T10:38:06.645Z",
-        "totalAmount": 190,
-        "split": {
-          "equity": {
-            "lots": 1,
-            "price": 100,
-            "commission": 0
-          },
-          "bond": {
-            "lots": 1,
-            "price": 50,
-            "commission": 0
-          },
-          "gold": {
-            "lots": 1,
-            "price": 30,
-            "commission": 0
-          },
-          "cashBuffer": 10
-        }
-      },
-      {
-        "id": "1787568102209",
-        "broker": "bpm",
-        "date": "2026-08-24T10:41:42.209Z",
-        "totalAmount": 190,
-        "split": {
-          "equity": {
-            "lots": 1,
-            "price": 100,
-            "commission": 0
-          },
-          "bond": {
-            "lots": 1,
-            "price": 50,
-            "commission": 0
-          },
-          "gold": {
-            "lots": 1,
-            "price": 30,
-            "commission": 0
-          },
-          "cashBuffer": 10
-        }
-      },
-      {
-        "id": "1787568368664",
-        "broker": "bpm",
-        "date": "2026-08-24T10:46:08.664Z",
-        "totalAmount": 190,
-        "split": {
-          "equity": {
-            "lots": 1,
-            "price": 100,
-            "commission": 0
-          },
-          "bond": {
-            "lots": 1,
-            "price": 50,
-            "commission": 0
-          },
-          "gold": {
-            "lots": 1,
-            "price": 30,
-            "commission": 0
-          },
-          "cashBuffer": 10
-        }
-      },
-      {
-        "id": "1787568567545",
-        "broker": "bpm",
-        "date": "2026-08-24T10:49:27.545Z",
-        "totalAmount": 190,
-        "split": {
-          "equity": {
-            "lots": 1,
-            "price": 100,
-            "commission": 0
-          },
-          "bond": {
-            "lots": 1,
-            "price": 50,
-            "commission": 0
-          },
-          "gold": {
-            "lots": 1,
-            "price": 30,
-            "commission": 0
-          },
-          "cashBuffer": 10
-        }
-      },
-      {
-        "id": "1787568688594",
-        "broker": "bpm",
-        "date": "2026-08-24T10:51:28.594Z",
-        "totalAmount": 190,
-        "split": {
-          "equity": {
-            "lots": 1,
-            "price": 100,
-            "commission": 0
-          },
-          "bond": {
-            "lots": 1,
-            "price": 50,
-            "commission": 0
-          },
-          "gold": {
-            "lots": 1,
-            "price": 30,
-            "commission": 0
-          },
-          "cashBuffer": 10
-        }
-      },
-      {
-        "id": "1787568766135",
-        "broker": "bpm",
-        "date": "2026-08-24T10:52:46.135Z",
-        "totalAmount": 190,
-        "split": {
-          "equity": {
-            "lots": 1,
-            "price": 100,
-            "commission": 0
-          },
-          "bond": {
-            "lots": 1,
-            "price": 50,
-            "commission": 0
-          },
-          "gold": {
-            "lots": 1,
-            "price": 30,
-            "commission": 0
-          },
-          "cashBuffer": 10
-        }
-      },
-      {
-        "id": "1787568950947",
-        "broker": "bpm",
-        "date": "2026-08-24T10:55:50.947Z",
-        "totalAmount": 190,
-        "split": {
-          "equity": {
-            "lots": 1,
-            "price": 100,
-            "commission": 0
-          },
-          "bond": {
-            "lots": 1,
-            "price": 50,
-            "commission": 0
-          },
-          "gold": {
-            "lots": 1,
-            "price": 30,
-            "commission": 0
-          },
-          "cashBuffer": 10
-        }
-      },
-      {
-        "id": "1787640515730",
-        "broker": "bpm",
-        "date": "2026-08-25T06:48:35.730Z",
-        "totalAmount": 190,
-        "split": {
-          "equity": {
-            "lots": 1,
-            "price": 100,
-            "commission": 0
-          },
-          "bond": {
-            "lots": 1,
-            "price": 50,
-            "commission": 0
-          },
-          "gold": {
-            "lots": 1,
-            "price": 30,
-            "commission": 0
-          },
-          "cashBuffer": 10
-        }
-      },
-      {
-        "id": "1787640841785",
-        "broker": "bpm",
-        "date": "2026-08-25T06:54:01.785Z",
-        "totalAmount": 190,
-        "split": {
-          "equity": {
-            "lots": 1,
-            "price": 100,
-            "commission": 0
-          },
-          "bond": {
-            "lots": 1,
-            "price": 50,
-            "commission": 0
-          },
-          "gold": {
-            "lots": 1,
-            "price": 30,
-            "commission": 0
-          },
-          "cashBuffer": 10
-        }
-      },
-      {
-        "id": "1787640985209",
-        "broker": "bpm",
-        "date": "2026-08-25T06:56:25.209Z",
-        "totalAmount": 190,
-        "split": {
-          "equity": {
-            "lots": 1,
-            "price": 100,
-            "commission": 0
-          },
-          "bond": {
-            "lots": 1,
-            "price": 50,
-            "commission": 0
-          },
-          "gold": {
-            "lots": 1,
-            "price": 30,
-            "commission": 0
-          },
-          "cashBuffer": 10
-        }
-      },
-      {
-        "id": "1787641094843",
-        "broker": "bpm",
-        "date": "2026-08-25T06:58:14.843Z",
-        "totalAmount": 190,
-        "split": {
-          "equity": {
-            "lots": 1,
-            "price": 100,
-            "commission": 0
-          },
-          "bond": {
-            "lots": 1,
-            "price": 50,
-            "commission": 0
-          },
-          "gold": {
-            "lots": 1,
-            "price": 30,
-            "commission": 0
-          },
-          "cashBuffer": 10
-        }
-      },
-      {
-        "id": "1787642569251",
-        "broker": "bpm",
-        "date": "2026-08-25T07:22:49.251Z",
-        "totalAmount": 190,
-        "split": {
-          "equity": {
-            "lots": 1,
-            "price": 100,
-            "commission": 0
-          },
-          "bond": {
-            "lots": 1,
-            "price": 50,
-            "commission": 0
-          },
-          "gold": {
-            "lots": 1,
-            "price": 30,
-            "commission": 0
-          },
-          "cashBuffer": 10
-        }
-      },
-      {
-        "id": "1787642671302",
-        "broker": "bpm",
-        "date": "2026-08-25T07:24:31.302Z",
-        "totalAmount": 190,
-        "split": {
-          "equity": {
-            "lots": 1,
-            "price": 100,
-            "commission": 0
-          },
-          "bond": {
-            "lots": 1,
-            "price": 50,
-            "commission": 0
-          },
-          "gold": {
-            "lots": 1,
-            "price": 30,
-            "commission": 0
-          },
-          "cashBuffer": 10
-        }
-      },
-      {
-        "id": "1787642815543",
-        "broker": "bpm",
-        "date": "2026-08-25T07:26:55.543Z",
-        "totalAmount": 190,
-        "split": {
-          "equity": {
-            "lots": 1,
-            "price": 100,
-            "commission": 0
-          },
-          "bond": {
-            "lots": 1,
-            "price": 50,
-            "commission": 0
-          },
-          "gold": {
-            "lots": 1,
-            "price": 30,
-            "commission": 0
-          },
-          "cashBuffer": 10
-        }
-      },
-      {
-        "id": "1787643672745",
-        "broker": "bpm",
-        "date": "2026-08-25T07:41:12.745Z",
-        "totalAmount": 190,
-        "split": {
-          "equity": {
-            "lots": 1,
-            "price": 100,
-            "commission": 0
-          },
-          "bond": {
-            "lots": 1,
-            "price": 50,
-            "commission": 0
-          },
-          "gold": {
-            "lots": 1,
-            "price": 30,
-            "commission": 0
-          },
-          "cashBuffer": 10
-        }
-      },
-      {
-        "id": "1787643799496",
-        "broker": "bpm",
-        "date": "2026-08-25T07:43:19.496Z",
-        "totalAmount": 190,
-        "split": {
-          "equity": {
-            "lots": 1,
-            "price": 100,
-            "commission": 0
-          },
-          "bond": {
-            "lots": 1,
-            "price": 50,
-            "commission": 0
-          },
-          "gold": {
-            "lots": 1,
-            "price": 30,
-            "commission": 0
-          },
-          "cashBuffer": 10
-        }
-      },
-      {
-        "id": "1787643948429",
-        "broker": "bpm",
-        "date": "2026-08-25T07:45:48.429Z",
-        "totalAmount": 190,
-        "split": {
-          "equity": {
-            "lots": 1,
-            "price": 100,
-            "commission": 0
-          },
-          "bond": {
-            "lots": 1,
-            "price": 50,
-            "commission": 0
-          },
-          "gold": {
-            "lots": 1,
-            "price": 30,
-            "commission": 0
-          },
-          "cashBuffer": 10
-        }
-      },
-      {
-        "id": "1787645230900",
-        "broker": "bpm",
-        "date": "2026-08-25T08:07:10.900Z",
-        "totalAmount": 190,
-        "split": {
-          "equity": {
-            "lots": 1,
-            "price": 100,
-            "commission": 0
-          },
-          "bond": {
-            "lots": 1,
-            "price": 50,
-            "commission": 0
-          },
-          "gold": {
-            "lots": 1,
-            "price": 30,
-            "commission": 0
-          },
-          "cashBuffer": 10
-        }
-      },
-      {
-        "id": "1787645686273",
-        "broker": "bpm",
-        "date": "2026-08-25T08:14:46.273Z",
-        "totalAmount": 190,
-        "split": {
-          "equity": {
-            "lots": 1,
-            "price": 100,
-            "commission": 0
-          },
-          "bond": {
-            "lots": 1,
-            "price": 50,
-            "commission": 0
-          },
-          "gold": {
-            "lots": 1,
-            "price": 30,
-            "commission": 0
-          },
-          "cashBuffer": 10
-        }
-      },
-      {
-        "id": "1787646132642",
-        "broker": "bpm",
-        "date": "2026-08-25T08:22:12.642Z",
-        "totalAmount": 190,
-        "split": {
-          "equity": {
-            "lots": 1,
-            "price": 100,
-            "commission": 0
-          },
-          "bond": {
-            "lots": 1,
-            "price": 50,
-            "commission": 0
-          },
-          "gold": {
-            "lots": 1,
-            "price": 30,
-            "commission": 0
-          },
-          "cashBuffer": 10
-        }
-      },
-      {
-        "id": "1787899925080",
-        "broker": "bpm",
-        "date": "2026-08-28T06:52:05.080Z",
-        "totalAmount": 190,
-        "split": {
-          "equity": {
-            "lots": 1,
-            "price": 100,
-            "commission": 0
-          },
-          "bond": {
-            "lots": 1,
-            "price": 50,
-            "commission": 0
-          },
-          "gold": {
-            "lots": 1,
-            "price": 30,
-            "commission": 0
-          },
-          "cashBuffer": 10
-        }
-      },
-      {
-        "id": "1787899971101",
-        "broker": "bpm",
-        "date": "2026-08-28T06:52:51.101Z",
-        "totalAmount": 190,
-        "split": {
-          "equity": {
-            "lots": 1,
-            "price": 100,
-            "commission": 0
-          },
-          "bond": {
-            "lots": 1,
-            "price": 50,
-            "commission": 0
-          },
-          "gold": {
-            "lots": 1,
-            "price": 30,
-            "commission": 0
-          },
-          "cashBuffer": 10
-        }
-      },
-      {
-        "id": "1787900252400",
-        "broker": "bpm",
-        "date": "2026-08-28T06:57:32.400Z",
-        "totalAmount": 190,
-        "split": {
-          "equity": {
-            "lots": 1,
-            "price": 100,
-            "commission": 0
-          },
-          "bond": {
-            "lots": 1,
-            "price": 50,
-            "commission": 0
-          },
-          "gold": {
-            "lots": 1,
-            "price": 30,
-            "commission": 0
-          },
-          "cashBuffer": 10
-        }
-      },
-      {
-        "id": "1787900341250",
-        "broker": "bpm",
-        "date": "2026-08-28T06:59:01.250Z",
-        "totalAmount": 190,
-        "split": {
-          "equity": {
-            "lots": 1,
-            "price": 100,
-            "commission": 0
-          },
-          "bond": {
-            "lots": 1,
-            "price": 50,
-            "commission": 0
-          },
-          "gold": {
-            "lots": 1,
-            "price": 30,
-            "commission": 0
-          },
-          "cashBuffer": 10
-        }
-      },
-      {
-        "id": "1787900832108",
-        "broker": "bpm",
-        "date": "2026-08-28T07:07:12.108Z",
-        "totalAmount": 190,
-        "split": {
-          "equity": {
-            "lots": 1,
-            "price": 100,
-            "commission": 0
-          },
-          "bond": {
-            "lots": 1,
-            "price": 50,
-            "commission": 0
-          },
-          "gold": {
-            "lots": 1,
-            "price": 30,
-            "commission": 0
-          },
-          "cashBuffer": 10
-        }
-      },
-      {
-        "id": "1787900849447",
-        "broker": "bpm",
-        "date": "2026-08-28T07:07:29.447Z",
-        "totalAmount": 190,
-        "split": {
-          "equity": {
-            "lots": 1,
-            "price": 100,
-            "commission": 0
-          },
-          "bond": {
-            "lots": 1,
-            "price": 50,
-            "commission": 0
-          },
-          "gold": {
-            "lots": 1,
-            "price": 30,
-            "commission": 0
-          },
-          "cashBuffer": 10
-        }
-      },
-      {
-        "id": "1787903155420",
-        "broker": "bpm",
-        "date": "2026-08-28T07:45:55.420Z",
-        "totalAmount": 190,
-        "split": {
-          "equity": {
-            "lots": 1,
-            "price": 100,
-            "commission": 0
-          },
-          "bond": {
-            "lots": 1,
-            "price": 50,
-            "commission": 0
-          },
-          "gold": {
-            "lots": 1,
-            "price": 30,
-            "commission": 0
-          },
-          "cashBuffer": 10
-        }
-      },
-      {
-        "id": "1787903175376",
-        "broker": "bpm",
-        "date": "2026-08-28T07:46:15.376Z",
-        "totalAmount": 190,
-        "split": {
-          "equity": {
-            "lots": 1,
-            "price": 100,
-            "commission": 0
-          },
-          "bond": {
-            "lots": 1,
-            "price": 50,
-            "commission": 0
-          },
-          "gold": {
-            "lots": 1,
-            "price": 30,
-            "commission": 0
-          },
-          "cashBuffer": 10
-        }
-      },
-      {
-        "id": "1787903323868",
-        "broker": "bpm",
-        "date": "2026-08-28T07:48:43.868Z",
-        "totalAmount": 190,
-        "split": {
-          "equity": {
-            "lots": 1,
-            "price": 100,
-            "commission": 0
-          },
-          "bond": {
-            "lots": 1,
-            "price": 50,
-            "commission": 0
-          },
-          "gold": {
-            "lots": 1,
-            "price": 30,
-            "commission": 0
-          },
-          "cashBuffer": 10
-        }
-      },
-      {
-        "id": "1787903348908",
-        "broker": "bpm",
-        "date": "2026-08-28T07:49:08.908Z",
-        "totalAmount": 190,
-        "split": {
-          "equity": {
-            "lots": 1,
-            "price": 100,
-            "commission": 0
-          },
-          "bond": {
-            "lots": 1,
-            "price": 50,
-            "commission": 0
-          },
-          "gold": {
-            "lots": 1,
-            "price": 30,
-            "commission": 0
-          },
-          "cashBuffer": 10
-        }
-      },
-      {
-        "id": "1788009461516",
-        "broker": "bpm",
-        "date": "2026-08-29T13:17:41.516Z",
-        "totalAmount": 190,
-        "split": {
-          "equity": {
-            "lots": 1,
-            "price": 100,
-            "commission": 0
-          },
-          "bond": {
-            "lots": 1,
-            "price": 50,
-            "commission": 0
-          },
-          "gold": {
-            "lots": 1,
-            "price": 30,
-            "commission": 0
-          },
-          "cashBuffer": 10
-        },
-        "isCashback": false
-      },
-      {
-        "id": "1788009470618",
-        "broker": "bpm",
-        "date": "2026-08-29T13:17:50.618Z",
-        "totalAmount": 190,
-        "split": {
-          "equity": {
-            "lots": 1,
-            "price": 100,
-            "commission": 0
-          },
-          "bond": {
-            "lots": 1,
-            "price": 50,
-            "commission": 0
-          },
-          "gold": {
-            "lots": 1,
-            "price": 30,
-            "commission": 0
-          },
-          "cashBuffer": 10
-        },
-        "isCashback": false
-      },
-      {
-        "id": "1788009470622",
+        "id": "1788277198446",
         "broker": "traderepublic",
-        "date": "2026-08-29T13:17:50.622Z",
+        "date": "2026-09-01T15:39:58.446Z",
+        "month": "Agosto",
+        "totalAmount": 2.5,
+        "split": {
+          "equity": {
+            "lots": 0.015007804058110216,
+            "price": 166.58,
+            "amount": 2.5,
+            "commission": 0
+          },
+          "cashBuffer": 0
+        },
+        "isCashback": true
+      },
+      {
+        "id": "1789579939718",
+        "broker": "traderepublic",
+        "date": "2026-09-16T17:32:19.718Z",
+        "month": "Settembre",
+        "totalAmount": 1000,
+        "split": {
+          "cashBuffer": 0,
+          "smallcap": {
+            "purchaseWeight": 1,
+            "targetWeight": 0.5631067961165048,
+            "weight": 1,
+            "amount": 700,
+            "lots": 163.36056009334888,
+            "price": 4.285,
+            "priceFactor": 1,
+            "paFactor": 1,
+            "oeFactor": 1,
+            "priceVsPmc": -0.0011655011655011423,
+            "priceInterpretation": "⚪ Prezzo neutro vs PMC",
+            "gapPct": 0.9527545397934446,
+            "urgencyScore": 0.9527545397934446,
+            "tilt": 0.01,
+            "commission": 0
+          },
+          "bond": {
+            "purchaseWeight": 0,
+            "targetWeight": 0.36893203883495146,
+            "weight": 0,
+            "amount": 300,
+            "lots": 62.11823170100424,
+            "price": 4.8295,
+            "priceFactor": 1.0046784584886495,
+            "paFactor": 1.0046784584886495,
+            "oeFactor": 1,
+            "priceVsPmc": -0.004226804123711196,
+            "priceInterpretation": "⚪ Prezzo neutro vs PMC",
+            "gapPct": 0,
+            "urgencyScore": 0,
+            "tilt": 0.02,
+            "commission": 0
+          },
+          "gold": {
+            "purchaseWeight": 0,
+            "targetWeight": 0.0679611650485437,
+            "weight": 0,
+            "amount": 0,
+            "lots": 0,
+            "price": 71.85,
+            "priceFactor": 1.0504656174700122,
+            "paFactor": 1.0504656174700122,
+            "oeFactor": 1,
+            "priceVsPmc": -0.04568999867180252,
+            "priceInterpretation": "🟢 Leggero sconto — bonus acquisto",
+            "gapPct": 0,
+            "urgencyScore": 0,
+            "tilt": 0,
+            "commission": 0
+          }
+        },
+        "isCashback": false
+      },
+      {
+        "id": "1790861507399",
+        "broker": "traderepublic",
+        "date": "2026-10-01T13:31:47.399Z",
+        "month": "Ottobre",
+        "totalAmount": 13,
+        "split": {
+          "smallcap": {
+            "lots": 2.9850746268656714,
+            "price": 4.355,
+            "amount": 13,
+            "commission": 0
+          },
+          "cashBuffer": 0
+        },
+        "isCashback": true
+      },
+      {
+        "id": "1792134752497",
+        "broker": "traderepublic",
+        "date": "2026-10-16T07:12:32.497Z",
+        "month": "Ottobre",
+        "totalAmount": 1000,
+        "split": {
+          "cashBuffer": 0,
+          "bond": {
+            "purchaseWeight": 0,
+            "targetWeight": 0.35514018691588783,
+            "weight": 0,
+            "amount": 300,
+            "lots": 62.066825281886835,
+            "price": 4.8335,
+            "priceFactor": 1.0037656127253192,
+            "paFactor": 1.0037656127253192,
+            "oeFactor": 1,
+            "priceVsPmc": -0.003402061855670049,
+            "priceInterpretation": "⚪ Prezzo neutro vs PMC",
+            "gapPct": 0,
+            "urgencyScore": 0,
+            "tilt": 0.02,
+            "commission": 0
+          },
+          "gold": {
+            "purchaseWeight": 0,
+            "targetWeight": 0.08411214953271029,
+            "weight": 0,
+            "amount": 0,
+            "lots": 0,
+            "price": 71.91,
+            "priceFactor": 1.0495890466706792,
+            "paFactor": 1.0495890466706792,
+            "oeFactor": 1,
+            "priceVsPmc": -0.04489308009031756,
+            "priceInterpretation": "🟢 Leggero sconto — bonus acquisto",
+            "gapPct": 0,
+            "urgencyScore": 0,
+            "tilt": 0.02,
+            "commission": 0
+          },
+          "smallcap": {
+            "purchaseWeight": 1,
+            "targetWeight": 0.5607476635514018,
+            "weight": 1,
+            "amount": 700,
+            "lots": 158.92836871381542,
+            "price": 4.4045,
+            "priceFactor": 0.9743295621504761,
+            "paFactor": 0.9743295621504761,
+            "oeFactor": 1,
+            "priceVsPmc": 0.026689976689976597,
+            "priceInterpretation": "⚪ Prezzo neutro vs PMC",
+            "gapPct": 0.872948079273867,
+            "urgencyScore": 0.8505391198590059,
+            "tilt": 0.03,
+            "commission": 0
+          }
+        },
+        "isCashback": false
+      },
+      {
+        "id": "1792921366222",
+        "broker": "bpm",
+        "date": "2026-10-25T09:42:46.222Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        },
+        "isCashback": false
+      },
+      {
+        "id": "1792921366228",
+        "broker": "traderepublic",
+        "date": "2026-10-25T09:42:46.228Z",
         "totalAmount": 15,
         "split": {
-          "equity": {
+          "smallcap": {
             "lots": 0.1,
             "price": 150,
             "amount": 15,
@@ -1311,9 +1675,9 @@
         "isCashback": true
       },
       {
-        "id": "1788009598015",
+        "id": "1792921776823",
         "broker": "bpm",
-        "date": "2026-08-29T13:19:58.015Z",
+        "date": "2026-10-25T09:49:36.823Z",
         "totalAmount": 190,
         "split": {
           "equity": {
@@ -1336,12 +1700,12 @@
         "isCashback": false
       },
       {
-        "id": "1788009598018",
+        "id": "1792921776828",
         "broker": "traderepublic",
-        "date": "2026-08-29T13:19:58.018Z",
+        "date": "2026-10-25T09:49:36.828Z",
         "totalAmount": 15,
         "split": {
-          "equity": {
+          "smallcap": {
             "lots": 0.1,
             "price": 150,
             "amount": 15,
@@ -1351,9 +1715,9 @@
         "isCashback": true
       },
       {
-        "id": "1788009611913",
+        "id": "1792922322331",
         "broker": "bpm",
-        "date": "2026-08-29T13:20:11.913Z",
+        "date": "2026-10-25T09:58:42.331Z",
         "totalAmount": 190,
         "split": {
           "equity": {
@@ -1376,12 +1740,12 @@
         "isCashback": false
       },
       {
-        "id": "1788009611917",
+        "id": "1792922322337",
         "broker": "traderepublic",
-        "date": "2026-08-29T13:20:11.917Z",
+        "date": "2026-10-25T09:58:42.337Z",
         "totalAmount": 15,
         "split": {
-          "equity": {
+          "smallcap": {
             "lots": 0.1,
             "price": 150,
             "amount": 15,
@@ -1391,9 +1755,9 @@
         "isCashback": true
       },
       {
-        "id": "1788009683538",
+        "id": "1792922785281",
         "broker": "bpm",
-        "date": "2026-08-29T13:21:23.538Z",
+        "date": "2026-10-25T10:06:25.281Z",
         "totalAmount": 190,
         "split": {
           "equity": {
@@ -1416,12 +1780,12 @@
         "isCashback": false
       },
       {
-        "id": "1788009683542",
+        "id": "1792922785287",
         "broker": "traderepublic",
-        "date": "2026-08-29T13:21:23.542Z",
+        "date": "2026-10-25T10:06:25.287Z",
         "totalAmount": 15,
         "split": {
-          "equity": {
+          "smallcap": {
             "lots": 0.1,
             "price": 150,
             "amount": 15,
@@ -1431,9 +1795,9 @@
         "isCashback": true
       },
       {
-        "id": "1788009775798",
+        "id": "1792923512478",
         "broker": "bpm",
-        "date": "2026-08-29T13:22:55.798Z",
+        "date": "2026-10-25T10:18:32.478Z",
         "totalAmount": 190,
         "split": {
           "equity": {
@@ -1456,12 +1820,12 @@
         "isCashback": false
       },
       {
-        "id": "1788009775802",
+        "id": "1792923512484",
         "broker": "traderepublic",
-        "date": "2026-08-29T13:22:55.802Z",
+        "date": "2026-10-25T10:18:32.484Z",
         "totalAmount": 15,
         "split": {
-          "equity": {
+          "smallcap": {
             "lots": 0.1,
             "price": 150,
             "amount": 15,
@@ -1471,9 +1835,9 @@
         "isCashback": true
       },
       {
-        "id": "1788009879358",
+        "id": "1792923562366",
         "broker": "bpm",
-        "date": "2026-08-29T13:24:39.358Z",
+        "date": "2026-10-25T10:19:22.366Z",
         "totalAmount": 190,
         "split": {
           "equity": {
@@ -1496,12 +1860,12 @@
         "isCashback": false
       },
       {
-        "id": "1788009879362",
+        "id": "1792923562372",
         "broker": "traderepublic",
-        "date": "2026-08-29T13:24:39.362Z",
+        "date": "2026-10-25T10:19:22.372Z",
         "totalAmount": 15,
         "split": {
-          "equity": {
+          "smallcap": {
             "lots": 0.1,
             "price": 150,
             "amount": 15,
@@ -1511,9 +1875,9 @@
         "isCashback": true
       },
       {
-        "id": "1788010480740",
+        "id": "1792924083502",
         "broker": "bpm",
-        "date": "2026-08-29T13:34:40.740Z",
+        "date": "2026-10-25T10:28:03.502Z",
         "totalAmount": 190,
         "split": {
           "equity": {
@@ -1536,12 +1900,12 @@
         "isCashback": false
       },
       {
-        "id": "1788010480745",
+        "id": "1792924083508",
         "broker": "traderepublic",
-        "date": "2026-08-29T13:34:40.745Z",
+        "date": "2026-10-25T10:28:03.508Z",
         "totalAmount": 15,
         "split": {
-          "equity": {
+          "smallcap": {
             "lots": 0.1,
             "price": 150,
             "amount": 15,
@@ -1551,9 +1915,9 @@
         "isCashback": true
       },
       {
-        "id": "1788093265739",
+        "id": "1792925421627",
         "broker": "bpm",
-        "date": "2026-08-30T12:34:25.739Z",
+        "date": "2026-10-25T10:50:21.627Z",
         "totalAmount": 190,
         "split": {
           "equity": {
@@ -1576,12 +1940,12 @@
         "isCashback": false
       },
       {
-        "id": "1788093265744",
+        "id": "1792925421632",
         "broker": "traderepublic",
-        "date": "2026-08-30T12:34:25.744Z",
+        "date": "2026-10-25T10:50:21.632Z",
         "totalAmount": 15,
         "split": {
-          "equity": {
+          "smallcap": {
             "lots": 0.1,
             "price": 150,
             "amount": 15,
@@ -1591,9 +1955,9 @@
         "isCashback": true
       },
       {
-        "id": "1788093279341",
+        "id": "1792925649401",
         "broker": "bpm",
-        "date": "2026-08-30T12:34:39.341Z",
+        "date": "2026-10-25T10:54:09.401Z",
         "totalAmount": 190,
         "split": {
           "equity": {
@@ -1616,12 +1980,12 @@
         "isCashback": false
       },
       {
-        "id": "1788093279345",
+        "id": "1792925649406",
         "broker": "traderepublic",
-        "date": "2026-08-30T12:34:39.345Z",
+        "date": "2026-10-25T10:54:09.406Z",
         "totalAmount": 15,
         "split": {
-          "equity": {
+          "smallcap": {
             "lots": 0.1,
             "price": 150,
             "amount": 15,
@@ -1631,9 +1995,9 @@
         "isCashback": true
       },
       {
-        "id": "1788160990786",
+        "id": "1792926371668",
         "broker": "bpm",
-        "date": "2026-08-31T07:23:10.786Z",
+        "date": "2026-10-25T11:06:11.668Z",
         "totalAmount": 190,
         "split": {
           "equity": {
@@ -1656,12 +2020,12 @@
         "isCashback": false
       },
       {
-        "id": "1788160990789",
+        "id": "1792926371672",
         "broker": "traderepublic",
-        "date": "2026-08-31T07:23:10.789Z",
+        "date": "2026-10-25T11:06:11.672Z",
         "totalAmount": 15,
         "split": {
-          "equity": {
+          "smallcap": {
             "lots": 0.1,
             "price": 150,
             "amount": 15,
@@ -1671,9 +2035,9 @@
         "isCashback": true
       },
       {
-        "id": "1788161053481",
+        "id": "1792926502169",
         "broker": "bpm",
-        "date": "2026-08-31T07:24:13.481Z",
+        "date": "2026-10-25T11:08:22.169Z",
         "totalAmount": 190,
         "split": {
           "equity": {
@@ -1696,12 +2060,12 @@
         "isCashback": false
       },
       {
-        "id": "1788161053485",
+        "id": "1792926502174",
         "broker": "traderepublic",
-        "date": "2026-08-31T07:24:13.485Z",
+        "date": "2026-10-25T11:08:22.174Z",
         "totalAmount": 15,
         "split": {
-          "equity": {
+          "smallcap": {
             "lots": 0.1,
             "price": 150,
             "amount": 15,
@@ -1711,9 +2075,9 @@
         "isCashback": true
       },
       {
-        "id": "1788161426285",
+        "id": "1792926547002",
         "broker": "bpm",
-        "date": "2026-08-31T07:30:26.285Z",
+        "date": "2026-10-25T11:09:07.002Z",
         "totalAmount": 190,
         "split": {
           "equity": {
@@ -1736,12 +2100,12 @@
         "isCashback": false
       },
       {
-        "id": "1788161426288",
+        "id": "1792926547009",
         "broker": "traderepublic",
-        "date": "2026-08-31T07:30:26.288Z",
+        "date": "2026-10-25T11:09:07.009Z",
         "totalAmount": 15,
         "split": {
-          "equity": {
+          "smallcap": {
             "lots": 0.1,
             "price": 150,
             "amount": 15,
@@ -1751,9 +2115,9 @@
         "isCashback": true
       },
       {
-        "id": "1788161717281",
+        "id": "1792926871992",
         "broker": "bpm",
-        "date": "2026-08-31T07:35:17.281Z",
+        "date": "2026-10-25T11:14:31.992Z",
         "totalAmount": 190,
         "split": {
           "equity": {
@@ -1776,12 +2140,12 @@
         "isCashback": false
       },
       {
-        "id": "1788161717287",
+        "id": "1792926871997",
         "broker": "traderepublic",
-        "date": "2026-08-31T07:35:17.287Z",
+        "date": "2026-10-25T11:14:31.997Z",
         "totalAmount": 15,
         "split": {
-          "equity": {
+          "smallcap": {
             "lots": 0.1,
             "price": 150,
             "amount": 15,
@@ -1791,9 +2155,9 @@
         "isCashback": true
       },
       {
-        "id": "1788161751715",
+        "id": "1792927623030",
         "broker": "bpm",
-        "date": "2026-08-31T07:35:51.715Z",
+        "date": "2026-10-25T11:27:03.030Z",
         "totalAmount": 190,
         "split": {
           "equity": {
@@ -1816,12 +2180,12 @@
         "isCashback": false
       },
       {
-        "id": "1788161751719",
+        "id": "1792927623035",
         "broker": "traderepublic",
-        "date": "2026-08-31T07:35:51.719Z",
+        "date": "2026-10-25T11:27:03.035Z",
         "totalAmount": 15,
         "split": {
-          "equity": {
+          "smallcap": {
             "lots": 0.1,
             "price": 150,
             "amount": 15,
@@ -1831,9 +2195,9 @@
         "isCashback": true
       },
       {
-        "id": "1788161823259",
+        "id": "1792928413669",
         "broker": "bpm",
-        "date": "2026-08-31T07:37:03.259Z",
+        "date": "2026-10-25T11:40:13.669Z",
         "totalAmount": 190,
         "split": {
           "equity": {
@@ -1856,12 +2220,12 @@
         "isCashback": false
       },
       {
-        "id": "1788161823264",
+        "id": "1792928413674",
         "broker": "traderepublic",
-        "date": "2026-08-31T07:37:03.264Z",
+        "date": "2026-10-25T11:40:13.674Z",
         "totalAmount": 15,
         "split": {
-          "equity": {
+          "smallcap": {
             "lots": 0.1,
             "price": 150,
             "amount": 15,
@@ -1871,9 +2235,9 @@
         "isCashback": true
       },
       {
-        "id": "1788162059997",
+        "id": "1792939829804",
         "broker": "bpm",
-        "date": "2026-08-31T07:40:59.997Z",
+        "date": "2026-10-25T14:50:29.804Z",
         "totalAmount": 190,
         "split": {
           "equity": {
@@ -1896,12 +2260,12 @@
         "isCashback": false
       },
       {
-        "id": "1788162060005",
+        "id": "1792939829809",
         "broker": "traderepublic",
-        "date": "2026-08-31T07:41:00.005Z",
+        "date": "2026-10-25T14:50:29.809Z",
         "totalAmount": 15,
         "split": {
-          "equity": {
+          "smallcap": {
             "lots": 0.1,
             "price": 150,
             "amount": 15,
@@ -1911,9 +2275,9 @@
         "isCashback": true
       },
       {
-        "id": "1788162131562",
+        "id": "1792950920817",
         "broker": "bpm",
-        "date": "2026-08-31T07:42:11.562Z",
+        "date": "2026-10-25T17:55:20.817Z",
         "totalAmount": 190,
         "split": {
           "equity": {
@@ -1936,12 +2300,12 @@
         "isCashback": false
       },
       {
-        "id": "1788162131565",
+        "id": "1792950920823",
         "broker": "traderepublic",
-        "date": "2026-08-31T07:42:11.565Z",
+        "date": "2026-10-25T17:55:20.823Z",
         "totalAmount": 15,
         "split": {
-          "equity": {
+          "smallcap": {
             "lots": 0.1,
             "price": 150,
             "amount": 15,
@@ -1951,9 +2315,9 @@
         "isCashback": true
       },
       {
-        "id": "1788162151042",
+        "id": "1792952019822",
         "broker": "bpm",
-        "date": "2026-08-31T07:42:31.042Z",
+        "date": "2026-10-25T18:13:39.822Z",
         "totalAmount": 190,
         "split": {
           "equity": {
@@ -1976,12 +2340,12 @@
         "isCashback": false
       },
       {
-        "id": "1788162151045",
+        "id": "1792952019828",
         "broker": "traderepublic",
-        "date": "2026-08-31T07:42:31.045Z",
+        "date": "2026-10-25T18:13:39.828Z",
         "totalAmount": 15,
         "split": {
-          "equity": {
+          "smallcap": {
             "lots": 0.1,
             "price": 150,
             "amount": 15,
@@ -1991,9 +2355,9 @@
         "isCashback": true
       },
       {
-        "id": "1788162294204",
+        "id": "1792952277341",
         "broker": "bpm",
-        "date": "2026-08-31T07:44:54.204Z",
+        "date": "2026-10-25T18:17:57.341Z",
         "totalAmount": 190,
         "split": {
           "equity": {
@@ -2016,12 +2380,12 @@
         "isCashback": false
       },
       {
-        "id": "1788162294208",
+        "id": "1792952277347",
         "broker": "traderepublic",
-        "date": "2026-08-31T07:44:54.208Z",
+        "date": "2026-10-25T18:17:57.347Z",
         "totalAmount": 15,
         "split": {
-          "equity": {
+          "smallcap": {
             "lots": 0.1,
             "price": 150,
             "amount": 15,
@@ -2031,9 +2395,9 @@
         "isCashback": true
       },
       {
-        "id": "1788163089201",
+        "id": "1792953819751",
         "broker": "bpm",
-        "date": "2026-08-31T07:58:09.201Z",
+        "date": "2026-10-25T18:43:39.751Z",
         "totalAmount": 190,
         "split": {
           "equity": {
@@ -2056,12 +2420,12 @@
         "isCashback": false
       },
       {
-        "id": "1788163089206",
+        "id": "1792953819757",
         "broker": "traderepublic",
-        "date": "2026-08-31T07:58:09.206Z",
+        "date": "2026-10-25T18:43:39.757Z",
         "totalAmount": 15,
         "split": {
-          "equity": {
+          "smallcap": {
             "lots": 0.1,
             "price": 150,
             "amount": 15,
@@ -2071,9 +2435,9 @@
         "isCashback": true
       },
       {
-        "id": "1788163670419",
+        "id": "1792954100212",
         "broker": "bpm",
-        "date": "2026-08-31T08:07:50.419Z",
+        "date": "2026-10-25T18:48:20.212Z",
         "totalAmount": 190,
         "split": {
           "equity": {
@@ -2096,12 +2460,12 @@
         "isCashback": false
       },
       {
-        "id": "1788163670422",
+        "id": "1792954100217",
         "broker": "traderepublic",
-        "date": "2026-08-31T08:07:50.422Z",
+        "date": "2026-10-25T18:48:20.217Z",
         "totalAmount": 15,
         "split": {
-          "equity": {
+          "smallcap": {
             "lots": 0.1,
             "price": 150,
             "amount": 15,
@@ -2111,9 +2475,9 @@
         "isCashback": true
       },
       {
-        "id": "1788164422528",
+        "id": "1792954426054",
         "broker": "bpm",
-        "date": "2026-08-31T08:20:22.528Z",
+        "date": "2026-10-25T18:53:46.054Z",
         "totalAmount": 190,
         "split": {
           "equity": {
@@ -2136,12 +2500,12 @@
         "isCashback": false
       },
       {
-        "id": "1788164422531",
+        "id": "1792954426060",
         "broker": "traderepublic",
-        "date": "2026-08-31T08:20:22.531Z",
+        "date": "2026-10-25T18:53:46.060Z",
         "totalAmount": 15,
         "split": {
-          "equity": {
+          "smallcap": {
             "lots": 0.1,
             "price": 150,
             "amount": 15,
@@ -2151,9 +2515,9 @@
         "isCashback": true
       },
       {
-        "id": "1788170284322",
+        "id": "1792954464682",
         "broker": "bpm",
-        "date": "2026-08-31T09:58:04.322Z",
+        "date": "2026-10-25T18:54:24.682Z",
         "totalAmount": 190,
         "split": {
           "equity": {
@@ -2176,12 +2540,12 @@
         "isCashback": false
       },
       {
-        "id": "1788170284327",
+        "id": "1792954464688",
         "broker": "traderepublic",
-        "date": "2026-08-31T09:58:04.327Z",
+        "date": "2026-10-25T18:54:24.688Z",
         "totalAmount": 15,
         "split": {
-          "equity": {
+          "smallcap": {
             "lots": 0.1,
             "price": 150,
             "amount": 15,
@@ -2191,9 +2555,9 @@
         "isCashback": true
       },
       {
-        "id": "1788172095515",
+        "id": "1792955037207",
         "broker": "bpm",
-        "date": "2026-08-31T10:28:15.515Z",
+        "date": "2026-10-25T19:03:57.207Z",
         "totalAmount": 190,
         "split": {
           "equity": {
@@ -2216,12 +2580,12 @@
         "isCashback": false
       },
       {
-        "id": "1788172095520",
+        "id": "1792955037212",
         "broker": "traderepublic",
-        "date": "2026-08-31T10:28:15.520Z",
+        "date": "2026-10-25T19:03:57.212Z",
         "totalAmount": 15,
         "split": {
-          "equity": {
+          "smallcap": {
             "lots": 0.1,
             "price": 150,
             "amount": 15,
@@ -2231,9 +2595,9 @@
         "isCashback": true
       },
       {
-        "id": "1788174693148",
+        "id": "1792956108675",
         "broker": "bpm",
-        "date": "2026-08-31T11:11:33.148Z",
+        "date": "2026-10-25T19:21:48.675Z",
         "totalAmount": 190,
         "split": {
           "equity": {
@@ -2256,12 +2620,12 @@
         "isCashback": false
       },
       {
-        "id": "1788174693153",
+        "id": "1792956108680",
         "broker": "traderepublic",
-        "date": "2026-08-31T11:11:33.153Z",
+        "date": "2026-10-25T19:21:48.680Z",
         "totalAmount": 15,
         "split": {
-          "equity": {
+          "smallcap": {
             "lots": 0.1,
             "price": 150,
             "amount": 15,
@@ -2271,9 +2635,9 @@
         "isCashback": true
       },
       {
-        "id": "1788174830337",
+        "id": "1793006295144",
         "broker": "bpm",
-        "date": "2026-08-31T11:13:50.338Z",
+        "date": "2026-10-26T09:18:15.144Z",
         "totalAmount": 190,
         "split": {
           "equity": {
@@ -2296,12 +2660,12 @@
         "isCashback": false
       },
       {
-        "id": "1788174830341",
+        "id": "1793006295149",
         "broker": "traderepublic",
-        "date": "2026-08-31T11:13:50.341Z",
+        "date": "2026-10-26T09:18:15.149Z",
         "totalAmount": 15,
         "split": {
-          "equity": {
+          "smallcap": {
             "lots": 0.1,
             "price": 150,
             "amount": 15,
@@ -2311,9 +2675,9 @@
         "isCashback": true
       },
       {
-        "id": "1788252793157",
+        "id": "1793006874928",
         "broker": "bpm",
-        "date": "2026-09-01T08:53:13.157Z",
+        "date": "2026-10-26T09:27:54.928Z",
         "totalAmount": 190,
         "split": {
           "equity": {
@@ -2336,12 +2700,12 @@
         "isCashback": false
       },
       {
-        "id": "1788252793162",
+        "id": "1793006874950",
         "broker": "traderepublic",
-        "date": "2026-09-01T08:53:13.162Z",
+        "date": "2026-10-26T09:27:54.950Z",
         "totalAmount": 15,
         "split": {
-          "equity": {
+          "smallcap": {
             "lots": 0.1,
             "price": 150,
             "amount": 15,
@@ -2351,9 +2715,9 @@
         "isCashback": true
       },
       {
-        "id": "1788253054451",
+        "id": "1793007093906",
         "broker": "bpm",
-        "date": "2026-09-01T08:57:34.451Z",
+        "date": "2026-10-26T09:31:33.906Z",
         "totalAmount": 190,
         "split": {
           "equity": {
@@ -2376,12 +2740,12 @@
         "isCashback": false
       },
       {
-        "id": "1788253054457",
+        "id": "1793007093920",
         "broker": "traderepublic",
-        "date": "2026-09-01T08:57:34.457Z",
+        "date": "2026-10-26T09:31:33.920Z",
         "totalAmount": 15,
         "split": {
-          "equity": {
+          "smallcap": {
             "lots": 0.1,
             "price": 150,
             "amount": 15,
@@ -2391,9 +2755,9 @@
         "isCashback": true
       },
       {
-        "id": "1788253100462",
+        "id": "1793008219171",
         "broker": "bpm",
-        "date": "2026-09-01T08:58:20.462Z",
+        "date": "2026-10-26T09:50:19.171Z",
         "totalAmount": 190,
         "split": {
           "equity": {
@@ -2416,12 +2780,12 @@
         "isCashback": false
       },
       {
-        "id": "1788253100466",
+        "id": "1793008219186",
         "broker": "traderepublic",
-        "date": "2026-09-01T08:58:20.466Z",
+        "date": "2026-10-26T09:50:19.186Z",
         "totalAmount": 15,
         "split": {
-          "equity": {
+          "smallcap": {
             "lots": 0.1,
             "price": 150,
             "amount": 15,
@@ -2431,9 +2795,9 @@
         "isCashback": true
       },
       {
-        "id": "1788253137585",
+        "id": "1793008310480",
         "broker": "bpm",
-        "date": "2026-09-01T08:58:57.585Z",
+        "date": "2026-10-26T09:51:50.480Z",
         "totalAmount": 190,
         "split": {
           "equity": {
@@ -2456,12 +2820,12 @@
         "isCashback": false
       },
       {
-        "id": "1788253137588",
+        "id": "1793008310506",
         "broker": "traderepublic",
-        "date": "2026-09-01T08:58:57.588Z",
+        "date": "2026-10-26T09:51:50.506Z",
         "totalAmount": 15,
         "split": {
-          "equity": {
+          "smallcap": {
             "lots": 0.1,
             "price": 150,
             "amount": 15,
@@ -2471,9 +2835,9 @@
         "isCashback": true
       },
       {
-        "id": "1788253557393",
+        "id": "1793008321336",
         "broker": "bpm",
-        "date": "2026-09-01T09:05:57.393Z",
+        "date": "2026-10-26T09:52:01.336Z",
         "totalAmount": 190,
         "split": {
           "equity": {
@@ -2496,12 +2860,12 @@
         "isCashback": false
       },
       {
-        "id": "1788253557396",
+        "id": "1793008321363",
         "broker": "traderepublic",
-        "date": "2026-09-01T09:05:57.396Z",
+        "date": "2026-10-26T09:52:01.363Z",
         "totalAmount": 15,
         "split": {
-          "equity": {
+          "smallcap": {
             "lots": 0.1,
             "price": 150,
             "amount": 15,
@@ -2511,9 +2875,9 @@
         "isCashback": true
       },
       {
-        "id": "1788262237165",
+        "id": "1793008584766",
         "broker": "bpm",
-        "date": "2026-09-01T11:30:37.165Z",
+        "date": "2026-10-26T09:56:24.766Z",
         "totalAmount": 190,
         "split": {
           "equity": {
@@ -2536,12 +2900,12 @@
         "isCashback": false
       },
       {
-        "id": "1788262237168",
+        "id": "1793008584783",
         "broker": "traderepublic",
-        "date": "2026-09-01T11:30:37.168Z",
+        "date": "2026-10-26T09:56:24.783Z",
         "totalAmount": 15,
         "split": {
-          "equity": {
+          "smallcap": {
             "lots": 0.1,
             "price": 150,
             "amount": 15,
@@ -2551,9 +2915,9 @@
         "isCashback": true
       },
       {
-        "id": "1788265022931",
+        "id": "1793009815330",
         "broker": "bpm",
-        "date": "2026-09-01T12:17:02.931Z",
+        "date": "2026-10-26T10:16:55.330Z",
         "totalAmount": 190,
         "split": {
           "equity": {
@@ -2576,12 +2940,12 @@
         "isCashback": false
       },
       {
-        "id": "1788265022935",
+        "id": "1793009815338",
         "broker": "traderepublic",
-        "date": "2026-09-01T12:17:02.935Z",
+        "date": "2026-10-26T10:16:55.338Z",
         "totalAmount": 15,
         "split": {
-          "equity": {
+          "smallcap": {
             "lots": 0.1,
             "price": 150,
             "amount": 15,
@@ -2591,9 +2955,9 @@
         "isCashback": true
       },
       {
-        "id": "1788265157667",
+        "id": "1793010278244",
         "broker": "bpm",
-        "date": "2026-09-01T12:19:17.667Z",
+        "date": "2026-10-26T10:24:38.244Z",
         "totalAmount": 190,
         "split": {
           "equity": {
@@ -2616,12 +2980,12 @@
         "isCashback": false
       },
       {
-        "id": "1788265157671",
+        "id": "1793010278298",
         "broker": "traderepublic",
-        "date": "2026-09-01T12:19:17.671Z",
+        "date": "2026-10-26T10:24:38.298Z",
         "totalAmount": 15,
         "split": {
-          "equity": {
+          "smallcap": {
             "lots": 0.1,
             "price": 150,
             "amount": 15,
@@ -2631,9 +2995,9 @@
         "isCashback": true
       },
       {
-        "id": "1788265264078",
+        "id": "1793010382074",
         "broker": "bpm",
-        "date": "2026-09-01T12:21:04.078Z",
+        "date": "2026-10-26T10:26:22.074Z",
         "totalAmount": 190,
         "split": {
           "equity": {
@@ -2656,12 +3020,12 @@
         "isCashback": false
       },
       {
-        "id": "1788265264081",
+        "id": "1793010382083",
         "broker": "traderepublic",
-        "date": "2026-09-01T12:21:04.081Z",
+        "date": "2026-10-26T10:26:22.083Z",
         "totalAmount": 15,
         "split": {
-          "equity": {
+          "smallcap": {
             "lots": 0.1,
             "price": 150,
             "amount": 15,
@@ -2671,9 +3035,9 @@
         "isCashback": true
       },
       {
-        "id": "1788265476860",
+        "id": "1793011315529",
         "broker": "bpm",
-        "date": "2026-09-01T12:24:36.860Z",
+        "date": "2026-10-26T10:41:55.529Z",
         "totalAmount": 190,
         "split": {
           "equity": {
@@ -2696,12 +3060,12 @@
         "isCashback": false
       },
       {
-        "id": "1788265476864",
+        "id": "1793011315619",
         "broker": "traderepublic",
-        "date": "2026-09-01T12:24:36.864Z",
+        "date": "2026-10-26T10:41:55.619Z",
         "totalAmount": 15,
         "split": {
-          "equity": {
+          "smallcap": {
             "lots": 0.1,
             "price": 150,
             "amount": 15,
@@ -2711,9 +3075,9 @@
         "isCashback": true
       },
       {
-        "id": "1788266721134",
+        "id": "1793014335505",
         "broker": "bpm",
-        "date": "2026-09-01T12:45:21.134Z",
+        "date": "2026-10-26T11:32:15.505Z",
         "totalAmount": 190,
         "split": {
           "equity": {
@@ -2736,12 +3100,12 @@
         "isCashback": false
       },
       {
-        "id": "1788266721139",
+        "id": "1793014335510",
         "broker": "traderepublic",
-        "date": "2026-09-01T12:45:21.139Z",
+        "date": "2026-10-26T11:32:15.510Z",
         "totalAmount": 15,
         "split": {
-          "equity": {
+          "smallcap": {
             "lots": 0.1,
             "price": 150,
             "amount": 15,
@@ -2751,9 +3115,9 @@
         "isCashback": true
       },
       {
-        "id": "1788268578938",
+        "id": "1793014407177",
         "broker": "bpm",
-        "date": "2026-09-01T13:16:18.938Z",
+        "date": "2026-10-26T11:33:27.177Z",
         "totalAmount": 190,
         "split": {
           "equity": {
@@ -2776,12 +3140,12 @@
         "isCashback": false
       },
       {
-        "id": "1788268578942",
+        "id": "1793014407182",
         "broker": "traderepublic",
-        "date": "2026-09-01T13:16:18.942Z",
+        "date": "2026-10-26T11:33:27.182Z",
         "totalAmount": 15,
         "split": {
-          "equity": {
+          "smallcap": {
             "lots": 0.1,
             "price": 150,
             "amount": 15,
@@ -2791,9 +3155,9 @@
         "isCashback": true
       },
       {
-        "id": "1788274163545",
+        "id": "1793088974457",
         "broker": "bpm",
-        "date": "2026-09-01T14:49:23.545Z",
+        "date": "2026-10-27T08:16:14.457Z",
         "totalAmount": 190,
         "split": {
           "equity": {
@@ -2816,12 +3180,12 @@
         "isCashback": false
       },
       {
-        "id": "1788274163549",
+        "id": "1793088974463",
         "broker": "traderepublic",
-        "date": "2026-09-01T14:49:23.549Z",
+        "date": "2026-10-27T08:16:14.463Z",
         "totalAmount": 15,
         "split": {
-          "equity": {
+          "smallcap": {
             "lots": 0.1,
             "price": 150,
             "amount": 15,
@@ -2831,9 +3195,9 @@
         "isCashback": true
       },
       {
-        "id": "1788274260274",
+        "id": "1793089376709",
         "broker": "bpm",
-        "date": "2026-09-01T14:51:00.274Z",
+        "date": "2026-10-27T08:22:56.709Z",
         "totalAmount": 190,
         "split": {
           "equity": {
@@ -2856,12 +3220,12 @@
         "isCashback": false
       },
       {
-        "id": "1788274260280",
+        "id": "1793089376714",
         "broker": "traderepublic",
-        "date": "2026-09-01T14:51:00.280Z",
+        "date": "2026-10-27T08:22:56.714Z",
         "totalAmount": 15,
         "split": {
-          "equity": {
+          "smallcap": {
             "lots": 0.1,
             "price": 150,
             "amount": 15,
@@ -2871,9 +3235,9 @@
         "isCashback": true
       },
       {
-        "id": "1788274745603",
+        "id": "1793093315352",
         "broker": "bpm",
-        "date": "2026-09-01T14:59:05.603Z",
+        "date": "2026-10-27T09:28:35.352Z",
         "totalAmount": 190,
         "split": {
           "equity": {
@@ -2896,12 +3260,12 @@
         "isCashback": false
       },
       {
-        "id": "1788274745610",
+        "id": "1793093315357",
         "broker": "traderepublic",
-        "date": "2026-09-01T14:59:05.610Z",
+        "date": "2026-10-27T09:28:35.357Z",
         "totalAmount": 15,
         "split": {
-          "equity": {
+          "smallcap": {
             "lots": 0.1,
             "price": 150,
             "amount": 15,
@@ -2911,9 +3275,9 @@
         "isCashback": true
       },
       {
-        "id": "1788275556702",
+        "id": "1793093942522",
         "broker": "bpm",
-        "date": "2026-09-01T15:12:36.702Z",
+        "date": "2026-10-27T09:39:02.522Z",
         "totalAmount": 190,
         "split": {
           "equity": {
@@ -2936,12 +3300,692 @@
         "isCashback": false
       },
       {
-        "id": "1788275556708",
+        "id": "1793093942527",
         "broker": "traderepublic",
-        "date": "2026-09-01T15:12:36.708Z",
+        "date": "2026-10-27T09:39:02.527Z",
         "totalAmount": 15,
         "split": {
+          "smallcap": {
+            "lots": 0.1,
+            "price": 150,
+            "amount": 15,
+            "commission": 0
+          }
+        },
+        "isCashback": true
+      },
+      {
+        "id": "1793094521672",
+        "broker": "bpm",
+        "date": "2026-10-27T09:48:41.672Z",
+        "totalAmount": 190,
+        "split": {
           "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        },
+        "isCashback": false
+      },
+      {
+        "id": "1793094521677",
+        "broker": "traderepublic",
+        "date": "2026-10-27T09:48:41.677Z",
+        "totalAmount": 15,
+        "split": {
+          "smallcap": {
+            "lots": 0.1,
+            "price": 150,
+            "amount": 15,
+            "commission": 0
+          }
+        },
+        "isCashback": true
+      },
+      {
+        "id": "1793094558278",
+        "broker": "bpm",
+        "date": "2026-10-27T09:49:18.278Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        },
+        "isCashback": false
+      },
+      {
+        "id": "1793094558284",
+        "broker": "traderepublic",
+        "date": "2026-10-27T09:49:18.284Z",
+        "totalAmount": 15,
+        "split": {
+          "smallcap": {
+            "lots": 0.1,
+            "price": 150,
+            "amount": 15,
+            "commission": 0
+          }
+        },
+        "isCashback": true
+      },
+      {
+        "id": "1793094760442",
+        "broker": "bpm",
+        "date": "2026-10-27T09:52:40.442Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        },
+        "isCashback": false
+      },
+      {
+        "id": "1793094760448",
+        "broker": "traderepublic",
+        "date": "2026-10-27T09:52:40.448Z",
+        "totalAmount": 15,
+        "split": {
+          "smallcap": {
+            "lots": 0.1,
+            "price": 150,
+            "amount": 15,
+            "commission": 0
+          }
+        },
+        "isCashback": true
+      },
+      {
+        "id": "1793095161864",
+        "broker": "bpm",
+        "date": "2026-10-27T09:59:21.864Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        },
+        "isCashback": false
+      },
+      {
+        "id": "1793095161869",
+        "broker": "traderepublic",
+        "date": "2026-10-27T09:59:21.869Z",
+        "totalAmount": 15,
+        "split": {
+          "smallcap": {
+            "lots": 0.1,
+            "price": 150,
+            "amount": 15,
+            "commission": 0
+          }
+        },
+        "isCashback": true
+      },
+      {
+        "id": "1793116978987",
+        "broker": "bpm",
+        "date": "2026-10-27T16:02:58.987Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        },
+        "isCashback": false
+      },
+      {
+        "id": "1793116978993",
+        "broker": "traderepublic",
+        "date": "2026-10-27T16:02:58.993Z",
+        "totalAmount": 15,
+        "split": {
+          "smallcap": {
+            "lots": 0.1,
+            "price": 150,
+            "amount": 15,
+            "commission": 0
+          }
+        },
+        "isCashback": true
+      },
+      {
+        "id": "1793125552764",
+        "broker": "bpm",
+        "date": "2026-10-27T18:25:52.764Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        },
+        "isCashback": false
+      },
+      {
+        "id": "1793125552770",
+        "broker": "traderepublic",
+        "date": "2026-10-27T18:25:52.770Z",
+        "totalAmount": 15,
+        "split": {
+          "smallcap": {
+            "lots": 0.1,
+            "price": 150,
+            "amount": 15,
+            "commission": 0
+          }
+        },
+        "isCashback": true
+      },
+      {
+        "id": "1793127850427",
+        "broker": "bpm",
+        "date": "2026-10-27T19:04:10.427Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        },
+        "isCashback": false
+      },
+      {
+        "id": "1793127850434",
+        "broker": "traderepublic",
+        "date": "2026-10-27T19:04:10.434Z",
+        "totalAmount": 15,
+        "split": {
+          "smallcap": {
+            "lots": 0.1,
+            "price": 150,
+            "amount": 15,
+            "commission": 0
+          }
+        },
+        "isCashback": true
+      },
+      {
+        "id": "1794838214200",
+        "broker": "bpm",
+        "date": "2026-11-16T14:10:14.200Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        },
+        "isCashback": false
+      },
+      {
+        "id": "1794838214217",
+        "broker": "traderepublic",
+        "date": "2026-11-16T14:10:14.217Z",
+        "totalAmount": 15,
+        "split": {
+          "smallcap": {
+            "lots": 0.1,
+            "price": 150,
+            "amount": 15,
+            "commission": 0
+          }
+        },
+        "isCashback": true
+      },
+      {
+        "id": "1794843723340",
+        "broker": "bpm",
+        "date": "2026-11-16T15:42:03.340Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        },
+        "isCashback": false
+      },
+      {
+        "id": "1794843723355",
+        "broker": "traderepublic",
+        "date": "2026-11-16T15:42:03.355Z",
+        "totalAmount": 15,
+        "split": {
+          "smallcap": {
+            "lots": 0.1,
+            "price": 150,
+            "amount": 15,
+            "commission": 0
+          }
+        },
+        "isCashback": true
+      },
+      {
+        "id": "1795278482618",
+        "broker": "bpm",
+        "date": "2026-11-21T16:28:02.618Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        },
+        "isCashback": false
+      },
+      {
+        "id": "1795278482624",
+        "broker": "traderepublic",
+        "date": "2026-11-21T16:28:02.624Z",
+        "totalAmount": 15,
+        "split": {
+          "smallcap": {
+            "lots": 0.1,
+            "price": 150,
+            "amount": 15,
+            "commission": 0
+          }
+        },
+        "isCashback": true
+      },
+      {
+        "id": "1795886380043",
+        "broker": "bpm",
+        "date": "2026-11-28T17:19:40.043Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        },
+        "isCashback": false
+      },
+      {
+        "id": "1795886380048",
+        "broker": "traderepublic",
+        "date": "2026-11-28T17:19:40.048Z",
+        "totalAmount": 15,
+        "split": {
+          "smallcap": {
+            "lots": 0.1,
+            "price": 150,
+            "amount": 15,
+            "commission": 0
+          }
+        },
+        "isCashback": true
+      },
+      {
+        "id": "1795886432452",
+        "broker": "bpm",
+        "date": "2026-11-28T17:20:32.452Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        },
+        "isCashback": false
+      },
+      {
+        "id": "1795886432458",
+        "broker": "traderepublic",
+        "date": "2026-11-28T17:20:32.458Z",
+        "totalAmount": 15,
+        "split": {
+          "smallcap": {
+            "lots": 0.1,
+            "price": 150,
+            "amount": 15,
+            "commission": 0
+          }
+        },
+        "isCashback": true
+      },
+      {
+        "id": "1795887812694",
+        "broker": "bpm",
+        "date": "2026-11-28T17:43:32.694Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        },
+        "isCashback": false
+      },
+      {
+        "id": "1795887812700",
+        "broker": "traderepublic",
+        "date": "2026-11-28T17:43:32.700Z",
+        "totalAmount": 15,
+        "split": {
+          "smallcap": {
+            "lots": 0.1,
+            "price": 150,
+            "amount": 15,
+            "commission": 0
+          }
+        },
+        "isCashback": true
+      },
+      {
+        "id": "1796024539866",
+        "broker": "bpm",
+        "date": "2026-11-30T07:42:19.866Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        },
+        "isCashback": false
+      },
+      {
+        "id": "1796024539872",
+        "broker": "traderepublic",
+        "date": "2026-11-30T07:42:19.872Z",
+        "totalAmount": 15,
+        "split": {
+          "smallcap": {
+            "lots": 0.1,
+            "price": 150,
+            "amount": 15,
+            "commission": 0
+          }
+        },
+        "isCashback": true
+      },
+      {
+        "id": "1796319243887",
+        "broker": "bpm",
+        "date": "2026-12-03T17:34:03.887Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        },
+        "isCashback": false
+      },
+      {
+        "id": "1796319243899",
+        "broker": "traderepublic",
+        "date": "2026-12-03T17:34:03.899Z",
+        "totalAmount": 15,
+        "split": {
+          "smallcap": {
+            "lots": 0.1,
+            "price": 150,
+            "amount": 15,
+            "commission": 0
+          }
+        },
+        "isCashback": true
+      },
+      {
+        "id": "1796847351714",
+        "broker": "bpm",
+        "date": "2026-12-09T20:15:51.714Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        },
+        "isCashback": false
+      },
+      {
+        "id": "1796847351721",
+        "broker": "traderepublic",
+        "date": "2026-12-09T20:15:51.721Z",
+        "totalAmount": 15,
+        "split": {
+          "smallcap": {
+            "lots": 0.1,
+            "price": 150,
+            "amount": 15,
+            "commission": 0
+          }
+        },
+        "isCashback": true
+      },
+      {
+        "id": "1796847383124",
+        "broker": "bpm",
+        "date": "2026-12-09T20:16:23.124Z",
+        "totalAmount": 190,
+        "split": {
+          "equity": {
+            "lots": 1,
+            "price": 100,
+            "commission": 0
+          },
+          "bond": {
+            "lots": 1,
+            "price": 50,
+            "commission": 0
+          },
+          "gold": {
+            "lots": 1,
+            "price": 30,
+            "commission": 0
+          },
+          "cashBuffer": 10
+        },
+        "isCashback": false
+      },
+      {
+        "id": "1796847383134",
+        "broker": "traderepublic",
+        "date": "2026-12-09T20:16:23.134Z",
+        "totalAmount": 15,
+        "split": {
+          "smallcap": {
             "lots": 0.1,
             "price": 150,
             "amount": 15,
@@ -2951,32 +3995,1091 @@
         "isCashback": true
       }
     ],
-    "totalCommissions": 211
+    "totalCommissions": 211,
+    "snapshots": [
+      {
+        "date": "2026-10-25",
+        "timestamp": "2026-10-25T09:42:46.233Z",
+        "prices": {
+          "IE00BK5BQT80": 155,
+          "IE000VAHT5T0": 100,
+          "IE00BDBRDM35": 5,
+          "N/A": 100,
+          "IE00B4ND3602": 100,
+          "LU2951555403": 100
+        },
+        "positions": {
+          "bpm": {
+            "equity": {
+              "isin": "IE00BK5BQT80",
+              "lots": 49,
+              "pmc": 150.61,
+              "price": 155,
+              "marketValue": 7595,
+              "capitalDeployed": 7379.89
+            },
+            "smallcap": {
+              "isin": "IE000VAHT5T0",
+              "lots": 0,
+              "pmc": 0,
+              "price": 100,
+              "marketValue": 0,
+              "capitalDeployed": 0
+            },
+            "bond": {
+              "isin": "IE00BDBRDM35",
+              "lots": 2084,
+              "pmc": 4.87,
+              "price": 5,
+              "marketValue": 10420,
+              "capitalDeployed": 10149.08
+            },
+            "overnight": {
+              "isin": "N/A",
+              "lots": 0,
+              "pmc": 0,
+              "price": 149.9881,
+              "marketValue": 0,
+              "capitalDeployed": 0
+            },
+            "gold": {
+              "isin": "IE00B4ND3602",
+              "lots": 50,
+              "pmc": 74.38,
+              "price": 100,
+              "marketValue": 5000,
+              "capitalDeployed": 3719
+            }
+          },
+          "traderepublic": {
+            "equity": {
+              "isin": "IE00BK5BQT80",
+              "lots": 0.015007804058110216,
+              "pmc": 166.58,
+              "price": 155,
+              "marketValue": 2.33,
+              "capitalDeployed": 2.5
+            },
+            "smallcap": {
+              "isin": "IE000VAHT5T0",
+              "lots": 325.37400343403,
+              "pmc": 4.39,
+              "price": 100,
+              "marketValue": 32537.4,
+              "capitalDeployed": 1428.39
+            },
+            "bond": {
+              "isin": "IE00BDBRDM35",
+              "lots": 124.18505698289107,
+              "pmc": 4.83,
+              "price": 5,
+              "marketValue": 620.93,
+              "capitalDeployed": 599.81
+            },
+            "managedfutures": {
+              "isin": "LU2951555403",
+              "lots": 0,
+              "pmc": 135.5,
+              "price": 100,
+              "marketValue": 0,
+              "capitalDeployed": 0
+            },
+            "overnight": {
+              "isin": "N/A",
+              "lots": 0,
+              "pmc": 0,
+              "price": 149.9881,
+              "marketValue": 0,
+              "capitalDeployed": 0
+            },
+            "gold": {
+              "isin": "N/A",
+              "lots": 0,
+              "pmc": 0,
+              "price": 100,
+              "marketValue": 0,
+              "capitalDeployed": 0
+            }
+          }
+        },
+        "totals": {
+          "marketValue": 56175.65,
+          "capitalDeployed": 23278.68,
+          "pnl": 32896.98,
+          "pnlPct": 141.32,
+          "totalPacContributed": 5220.5
+        }
+      },
+      {
+        "date": "2026-10-26",
+        "timestamp": "2026-10-26T09:18:15.154Z",
+        "prices": {
+          "IE00BK5BQT80": 155,
+          "IE000VAHT5T0": 100,
+          "IE00BDBRDM35": 5,
+          "N/A": 100,
+          "IE00B4ND3602": 100,
+          "LU2951555403": 100
+        },
+        "positions": {
+          "bpm": {
+            "equity": {
+              "isin": "IE00BK5BQT80",
+              "lots": 49,
+              "pmc": 130.86,
+              "price": 155,
+              "marketValue": 7595,
+              "capitalDeployed": 6412.14
+            },
+            "smallcap": {
+              "isin": "IE000VAHT5T0",
+              "lots": 0,
+              "pmc": 0,
+              "price": 100,
+              "marketValue": 0,
+              "capitalDeployed": 0
+            },
+            "bond": {
+              "isin": "IE00BDBRDM35",
+              "lots": 2109,
+              "pmc": 5.37,
+              "price": 5,
+              "marketValue": 10545,
+              "capitalDeployed": 11325.33
+            },
+            "overnight": {
+              "isin": "N/A",
+              "lots": 0,
+              "pmc": 0,
+              "price": 149.9881,
+              "marketValue": 0,
+              "capitalDeployed": 0
+            },
+            "gold": {
+              "isin": "IE00B4ND3602",
+              "lots": 75,
+              "pmc": 59.57,
+              "price": 100,
+              "marketValue": 7500,
+              "capitalDeployed": 4467.75
+            }
+          },
+          "traderepublic": {
+            "equity": {
+              "isin": "IE00BK5BQT80",
+              "lots": 0.015007804058110216,
+              "pmc": 166.58,
+              "price": 155,
+              "marketValue": 2.33,
+              "capitalDeployed": 2.5
+            },
+            "smallcap": {
+              "isin": "IE000VAHT5T0",
+              "lots": 327.87400343403056,
+              "pmc": 5.39,
+              "price": 100,
+              "marketValue": 32787.4,
+              "capitalDeployed": 1767.24
+            },
+            "bond": {
+              "isin": "IE00BDBRDM35",
+              "lots": 124.18505698289107,
+              "pmc": 4.83,
+              "price": 5,
+              "marketValue": 620.93,
+              "capitalDeployed": 599.81
+            },
+            "managedfutures": {
+              "isin": "LU2951555403",
+              "lots": 0,
+              "pmc": 135.5,
+              "price": 100,
+              "marketValue": 0,
+              "capitalDeployed": 0
+            },
+            "overnight": {
+              "isin": "N/A",
+              "lots": 0,
+              "pmc": 0,
+              "price": 149.9881,
+              "marketValue": 0,
+              "capitalDeployed": 0
+            },
+            "gold": {
+              "isin": "N/A",
+              "lots": 0,
+              "pmc": 0,
+              "price": 100,
+              "marketValue": 0,
+              "capitalDeployed": 0
+            }
+          }
+        },
+        "totals": {
+          "marketValue": 59050.65,
+          "capitalDeployed": 24574.77,
+          "pnl": 34475.88,
+          "pnlPct": 140.29,
+          "totalPacContributed": 10345.5
+        }
+      },
+      {
+        "date": "2026-10-27",
+        "timestamp": "2026-10-27T08:16:14.468Z",
+        "prices": {
+          "IE00BK5BQT80": 155,
+          "IE000VAHT5T0": 100,
+          "IE00BDBRDM35": 5,
+          "N/A": 100,
+          "IE00B4ND3602": 100,
+          "LU2951555403": 100
+        },
+        "positions": {
+          "bpm": {
+            "equity": {
+              "isin": "IE00BK5BQT80",
+              "lots": 49,
+              "pmc": 123.83,
+              "price": 155,
+              "marketValue": 7595,
+              "capitalDeployed": 6067.67
+            },
+            "smallcap": {
+              "isin": "IE000VAHT5T0",
+              "lots": 0,
+              "pmc": 0,
+              "price": 100,
+              "marketValue": 0,
+              "capitalDeployed": 0
+            },
+            "bond": {
+              "isin": "IE00BDBRDM35",
+              "lots": 2122,
+              "pmc": 5.63,
+              "price": 5,
+              "marketValue": 10610,
+              "capitalDeployed": 11946.86
+            },
+            "overnight": {
+              "isin": "N/A",
+              "lots": 0,
+              "pmc": 0,
+              "price": 149.9881,
+              "marketValue": 0,
+              "capitalDeployed": 0
+            },
+            "gold": {
+              "isin": "IE00B4ND3602",
+              "lots": 88,
+              "pmc": 55.2,
+              "price": 100,
+              "marketValue": 8800,
+              "capitalDeployed": 4857.6
+            }
+          },
+          "traderepublic": {
+            "equity": {
+              "isin": "IE00BK5BQT80",
+              "lots": 0.015007804058110216,
+              "pmc": 166.58,
+              "price": 155,
+              "marketValue": 2.33,
+              "capitalDeployed": 2.5
+            },
+            "smallcap": {
+              "isin": "IE000VAHT5T0",
+              "lots": 329.17400343403085,
+              "pmc": 5.91,
+              "price": 100,
+              "marketValue": 32917.4,
+              "capitalDeployed": 1945.42
+            },
+            "bond": {
+              "isin": "IE00BDBRDM35",
+              "lots": 124.18505698289107,
+              "pmc": 4.83,
+              "price": 5,
+              "marketValue": 620.93,
+              "capitalDeployed": 599.81
+            },
+            "managedfutures": {
+              "isin": "LU2951555403",
+              "lots": 0,
+              "pmc": 135.5,
+              "price": 100,
+              "marketValue": 0,
+              "capitalDeployed": 0
+            },
+            "overnight": {
+              "isin": "N/A",
+              "lots": 0,
+              "pmc": 0,
+              "price": 149.9881,
+              "marketValue": 0,
+              "capitalDeployed": 0
+            },
+            "gold": {
+              "isin": "N/A",
+              "lots": 0,
+              "pmc": 0,
+              "price": 100,
+              "marketValue": 0,
+              "capitalDeployed": 0
+            }
+          }
+        },
+        "totals": {
+          "marketValue": 60545.65,
+          "capitalDeployed": 25419.86,
+          "pnl": 35125.79,
+          "pnlPct": 138.18,
+          "totalPacContributed": 13010.5
+        }
+      },
+      {
+        "date": "2026-11-16",
+        "timestamp": "2026-11-16T14:10:14.233Z",
+        "prices": {
+          "IE00BK5BQT80": 155,
+          "IE000VAHT5T0": 100,
+          "IE00BDBRDM35": 5,
+          "N/A": 100,
+          "IE00B4ND3602": 100,
+          "LU2951555403": 100
+        },
+        "positions": {
+          "bpm": {
+            "equity": {
+              "isin": "IE00BK5BQT80",
+              "lots": 49,
+              "pmc": 119.17,
+              "price": 155,
+              "marketValue": 7595,
+              "capitalDeployed": 5839.33
+            },
+            "smallcap": {
+              "isin": "IE000VAHT5T0",
+              "lots": 0,
+              "pmc": 0,
+              "price": 100,
+              "marketValue": 0,
+              "capitalDeployed": 0
+            },
+            "bond": {
+              "isin": "IE00BDBRDM35",
+              "lots": 2133,
+              "pmc": 5.85,
+              "price": 5,
+              "marketValue": 10665,
+              "capitalDeployed": 12478.05
+            },
+            "overnight": {
+              "isin": "N/A",
+              "lots": 0,
+              "pmc": 0,
+              "price": 149.9881,
+              "marketValue": 0,
+              "capitalDeployed": 0
+            },
+            "gold": {
+              "isin": "IE00B4ND3602",
+              "lots": 99,
+              "pmc": 52.41,
+              "price": 100,
+              "marketValue": 9900,
+              "capitalDeployed": 5188.59
+            }
+          },
+          "traderepublic": {
+            "equity": {
+              "isin": "IE00BK5BQT80",
+              "lots": 0.015007804058110216,
+              "pmc": 166.58,
+              "price": 155,
+              "marketValue": 2.33,
+              "capitalDeployed": 2.5
+            },
+            "smallcap": {
+              "isin": "IE000VAHT5T0",
+              "lots": 330.2740034340311,
+              "pmc": 6.35,
+              "price": 100,
+              "marketValue": 33027.4,
+              "capitalDeployed": 2097.24
+            },
+            "bond": {
+              "isin": "IE00BDBRDM35",
+              "lots": 124.18505698289107,
+              "pmc": 4.83,
+              "price": 5,
+              "marketValue": 620.93,
+              "capitalDeployed": 599.81
+            },
+            "managedfutures": {
+              "isin": "LU2951555403",
+              "lots": 0,
+              "pmc": 135.5,
+              "price": 100,
+              "marketValue": 0,
+              "capitalDeployed": 0
+            },
+            "overnight": {
+              "isin": "N/A",
+              "lots": 0,
+              "pmc": 0,
+              "price": 149.9881,
+              "marketValue": 0,
+              "capitalDeployed": 0
+            },
+            "gold": {
+              "isin": "N/A",
+              "lots": 0,
+              "pmc": 0,
+              "price": 100,
+              "marketValue": 0,
+              "capitalDeployed": 0
+            }
+          }
+        },
+        "totals": {
+          "marketValue": 61810.65,
+          "capitalDeployed": 26205.52,
+          "pnl": 35605.13,
+          "pnlPct": 135.87,
+          "totalPacContributed": 15265.5
+        }
+      },
+      {
+        "date": "2026-11-21",
+        "timestamp": "2026-11-21T16:28:02.631Z",
+        "prices": {
+          "IE00BK5BQT80": 155,
+          "IE000VAHT5T0": 100,
+          "IE00BDBRDM35": 5,
+          "N/A": 100,
+          "IE00B4ND3602": 100,
+          "LU2951555403": 100
+        },
+        "positions": {
+          "bpm": {
+            "equity": {
+              "isin": "IE00BK5BQT80",
+              "lots": 49,
+              "pmc": 118.42,
+              "price": 155,
+              "marketValue": 7595,
+              "capitalDeployed": 5802.58
+            },
+            "smallcap": {
+              "isin": "IE000VAHT5T0",
+              "lots": 0,
+              "pmc": 0,
+              "price": 100,
+              "marketValue": 0,
+              "capitalDeployed": 0
+            },
+            "bond": {
+              "isin": "IE00BDBRDM35",
+              "lots": 2135,
+              "pmc": 5.89,
+              "price": 5,
+              "marketValue": 10675,
+              "capitalDeployed": 12575.15
+            },
+            "overnight": {
+              "isin": "N/A",
+              "lots": 0,
+              "pmc": 0,
+              "price": 149.9881,
+              "marketValue": 0,
+              "capitalDeployed": 0
+            },
+            "gold": {
+              "isin": "IE00B4ND3602",
+              "lots": 101,
+              "pmc": 51.97,
+              "price": 100,
+              "marketValue": 10100,
+              "capitalDeployed": 5248.97
+            }
+          },
+          "traderepublic": {
+            "equity": {
+              "isin": "IE00BK5BQT80",
+              "lots": 0.015007804058110216,
+              "pmc": 166.58,
+              "price": 155,
+              "marketValue": 2.33,
+              "capitalDeployed": 2.5
+            },
+            "smallcap": {
+              "isin": "IE000VAHT5T0",
+              "lots": 330.47400343403115,
+              "pmc": 6.43,
+              "price": 100,
+              "marketValue": 33047.4,
+              "capitalDeployed": 2124.95
+            },
+            "bond": {
+              "isin": "IE00BDBRDM35",
+              "lots": 124.18505698289107,
+              "pmc": 4.83,
+              "price": 5,
+              "marketValue": 620.93,
+              "capitalDeployed": 599.81
+            },
+            "managedfutures": {
+              "isin": "LU2951555403",
+              "lots": 0,
+              "pmc": 135.5,
+              "price": 100,
+              "marketValue": 0,
+              "capitalDeployed": 0
+            },
+            "overnight": {
+              "isin": "N/A",
+              "lots": 0,
+              "pmc": 0,
+              "price": 149.9881,
+              "marketValue": 0,
+              "capitalDeployed": 0
+            },
+            "gold": {
+              "isin": "N/A",
+              "lots": 0,
+              "pmc": 0,
+              "price": 100,
+              "marketValue": 0,
+              "capitalDeployed": 0
+            }
+          }
+        },
+        "totals": {
+          "marketValue": 62040.65,
+          "capitalDeployed": 26353.96,
+          "pnl": 35686.69,
+          "pnlPct": 135.41,
+          "totalPacContributed": 15675.5
+        }
+      },
+      {
+        "date": "2026-11-28",
+        "timestamp": "2026-11-28T17:19:40.054Z",
+        "prices": {
+          "IE00BK5BQT80": 155,
+          "IE000VAHT5T0": 100,
+          "IE00BDBRDM35": 5,
+          "N/A": 100,
+          "IE00B4ND3602": 100,
+          "IE00BK5BR626": 100,
+          "IE00B4L5YX21": 100
+        },
+        "positions": {
+          "bpm": {
+            "equity": {
+              "isin": "IE00BK5BQT80",
+              "lots": 49,
+              "pmc": 118.06,
+              "price": 155,
+              "marketValue": 7595,
+              "capitalDeployed": 5784.94
+            },
+            "smallcap": {
+              "isin": "IE000VAHT5T0",
+              "lots": 0,
+              "pmc": 0,
+              "price": 100,
+              "marketValue": 0,
+              "capitalDeployed": 0
+            },
+            "bond": {
+              "isin": "IE00BDBRDM35",
+              "lots": 2136,
+              "pmc": 5.91,
+              "price": 5,
+              "marketValue": 10680,
+              "capitalDeployed": 12623.76
+            },
+            "overnight": {
+              "isin": "N/A",
+              "lots": 0,
+              "pmc": 0,
+              "price": 149.9881,
+              "marketValue": 0,
+              "capitalDeployed": 0
+            },
+            "gold": {
+              "isin": "IE00B4ND3602",
+              "lots": 102,
+              "pmc": 51.75,
+              "price": 100,
+              "marketValue": 10200,
+              "capitalDeployed": 5278.5
+            }
+          },
+          "traderepublic": {
+            "equity": {
+              "isin": "IE00BK5BQT80",
+              "lots": 0.015007804058110216,
+              "pmc": 166.58,
+              "price": 155,
+              "marketValue": 2.33,
+              "capitalDeployed": 2.5
+            },
+            "smallcap": {
+              "isin": "IE000VAHT5T0",
+              "lots": 330.57400343403117,
+              "pmc": 6.47,
+              "price": 100,
+              "marketValue": 33057.4,
+              "capitalDeployed": 2138.81
+            },
+            "dividend": {
+              "isin": "IE00BK5BR626",
+              "lots": 0,
+              "pmc": 0,
+              "price": 100,
+              "marketValue": 0,
+              "capitalDeployed": 0
+            },
+            "japan": {
+              "isin": "IE00B4L5YX21",
+              "lots": 0,
+              "pmc": 0,
+              "price": 100,
+              "marketValue": 0,
+              "capitalDeployed": 0
+            },
+            "bond": {
+              "isin": "IE00BDBRDM35",
+              "lots": 124.18505698289107,
+              "pmc": 4.83,
+              "price": 5,
+              "marketValue": 620.93,
+              "capitalDeployed": 599.81
+            },
+            "overnight": {
+              "isin": "N/A",
+              "lots": 0,
+              "pmc": 0,
+              "price": 149.9881,
+              "marketValue": 0,
+              "capitalDeployed": 0
+            },
+            "gold": {
+              "isin": "N/A",
+              "lots": 0,
+              "pmc": 0,
+              "price": 100,
+              "marketValue": 0,
+              "capitalDeployed": 0
+            }
+          }
+        },
+        "totals": {
+          "marketValue": 62155.65,
+          "capitalDeployed": 26428.33,
+          "pnl": 35727.32,
+          "pnlPct": 135.19,
+          "totalPacContributed": 15880.5
+        }
+      },
+      {
+        "date": "2026-11-30",
+        "timestamp": "2026-11-30T07:42:19.879Z",
+        "prices": {
+          "IE00BK5BQT80": 155,
+          "IE000VAHT5T0": 100,
+          "IE00BDBRDM35": 5,
+          "N/A": 100,
+          "IE00B4ND3602": 100,
+          "IE00BK5BR626": 100,
+          "IE00B4L5YX21": 100
+        },
+        "positions": {
+          "bpm": {
+            "equity": {
+              "isin": "IE00BK5BQT80",
+              "lots": 49,
+              "pmc": 117.02,
+              "price": 155,
+              "marketValue": 7595,
+              "capitalDeployed": 5733.98
+            },
+            "smallcap": {
+              "isin": "IE000VAHT5T0",
+              "lots": 0,
+              "pmc": 0,
+              "price": 100,
+              "marketValue": 0,
+              "capitalDeployed": 0
+            },
+            "bond": {
+              "isin": "IE00BDBRDM35",
+              "lots": 2139,
+              "pmc": 5.97,
+              "price": 5,
+              "marketValue": 10695,
+              "capitalDeployed": 12769.83
+            },
+            "overnight": {
+              "isin": "N/A",
+              "lots": 0,
+              "pmc": 0,
+              "price": 149.9881,
+              "marketValue": 0,
+              "capitalDeployed": 0
+            },
+            "gold": {
+              "isin": "IE00B4ND3602",
+              "lots": 105,
+              "pmc": 51.13,
+              "price": 100,
+              "marketValue": 10500,
+              "capitalDeployed": 5368.65
+            }
+          },
+          "traderepublic": {
+            "equity": {
+              "isin": "IE00BK5BQT80",
+              "lots": 0.015007804058110216,
+              "pmc": 166.58,
+              "price": 155,
+              "marketValue": 2.33,
+              "capitalDeployed": 2.5
+            },
+            "smallcap": {
+              "isin": "IE000VAHT5T0",
+              "lots": 330.87400343403124,
+              "pmc": 6.59,
+              "price": 100,
+              "marketValue": 33087.4,
+              "capitalDeployed": 2180.46
+            },
+            "dividend": {
+              "isin": "IE00BK5BR626",
+              "lots": 0,
+              "pmc": 0,
+              "price": 100,
+              "marketValue": 0,
+              "capitalDeployed": 0
+            },
+            "japan": {
+              "isin": "IE00B4L5YX21",
+              "lots": 0,
+              "pmc": 0,
+              "price": 100,
+              "marketValue": 0,
+              "capitalDeployed": 0
+            },
+            "bond": {
+              "isin": "IE00BDBRDM35",
+              "lots": 124.18505698289107,
+              "pmc": 4.83,
+              "price": 5,
+              "marketValue": 620.93,
+              "capitalDeployed": 599.81
+            },
+            "overnight": {
+              "isin": "N/A",
+              "lots": 0,
+              "pmc": 0,
+              "price": 149.9881,
+              "marketValue": 0,
+              "capitalDeployed": 0
+            },
+            "gold": {
+              "isin": "N/A",
+              "lots": 0,
+              "pmc": 0,
+              "price": 100,
+              "marketValue": 0,
+              "capitalDeployed": 0
+            }
+          }
+        },
+        "totals": {
+          "marketValue": 62500.65,
+          "capitalDeployed": 26655.23,
+          "pnl": 35845.42,
+          "pnlPct": 134.48,
+          "totalPacContributed": 16495.5
+        }
+      },
+      {
+        "date": "2026-12-03",
+        "timestamp": "2026-12-03T17:34:03.911Z",
+        "prices": {
+          "IE00BK5BQT80": 155,
+          "IE000VAHT5T0": 100,
+          "IE00BDBRDM35": 5,
+          "N/A": 100,
+          "IE00B4ND3602": 100,
+          "IE00BK5BR626": 100,
+          "IE00BSPLC413": 100,
+          "IE00BSPLC298": 100
+        },
+        "positions": {
+          "bpm": {
+            "equity": {
+              "isin": "IE00BK5BQT80",
+              "lots": 49,
+              "pmc": 116.69,
+              "price": 155,
+              "marketValue": 7595,
+              "capitalDeployed": 5717.81
+            },
+            "smallcap": {
+              "isin": "IE000VAHT5T0",
+              "lots": 0,
+              "pmc": 0,
+              "price": 100,
+              "marketValue": 0,
+              "capitalDeployed": 0
+            },
+            "bond": {
+              "isin": "IE00BDBRDM35",
+              "lots": 2140,
+              "pmc": 5.99,
+              "price": 5,
+              "marketValue": 10700,
+              "capitalDeployed": 12818.6
+            },
+            "overnight": {
+              "isin": "N/A",
+              "lots": 0,
+              "pmc": 0,
+              "price": 149.9881,
+              "marketValue": 0,
+              "capitalDeployed": 0
+            },
+            "gold": {
+              "isin": "IE00B4ND3602",
+              "lots": 106,
+              "pmc": 50.93,
+              "price": 100,
+              "marketValue": 10600,
+              "capitalDeployed": 5398.58
+            }
+          },
+          "traderepublic": {
+            "equity": {
+              "isin": "IE00BK5BQT80",
+              "lots": 0.015007804058110216,
+              "pmc": 166.58,
+              "price": 155,
+              "marketValue": 2.33,
+              "capitalDeployed": 2.5
+            },
+            "smallcap": {
+              "isin": "IE000VAHT5T0",
+              "lots": 330.97400343403126,
+              "pmc": 6.63,
+              "price": 100,
+              "marketValue": 33097.4,
+              "capitalDeployed": 2194.36
+            },
+            "dividend": {
+              "isin": "IE00BK5BR626",
+              "lots": 0,
+              "pmc": 0,
+              "price": 100,
+              "marketValue": 0,
+              "capitalDeployed": 0
+            },
+            "scv_us": {
+              "isin": "IE00BSPLC413",
+              "lots": 0,
+              "pmc": 0,
+              "price": 100,
+              "marketValue": 0,
+              "capitalDeployed": 0
+            },
+            "scv_eu": {
+              "isin": "IE00BSPLC298",
+              "lots": 0,
+              "pmc": 0,
+              "price": 100,
+              "marketValue": 0,
+              "capitalDeployed": 0
+            },
+            "bond": {
+              "isin": "IE00BDBRDM35",
+              "lots": 124.18505698289107,
+              "pmc": 4.83,
+              "price": 5,
+              "marketValue": 620.93,
+              "capitalDeployed": 599.81
+            },
+            "overnight": {
+              "isin": "N/A",
+              "lots": 0,
+              "pmc": 0,
+              "price": 149.9881,
+              "marketValue": 0,
+              "capitalDeployed": 0
+            },
+            "gold": {
+              "isin": "N/A",
+              "lots": 0,
+              "pmc": 0,
+              "price": 100,
+              "marketValue": 0,
+              "capitalDeployed": 0
+            }
+          }
+        },
+        "totals": {
+          "marketValue": 62615.65,
+          "capitalDeployed": 26731.66,
+          "pnl": 35883.99,
+          "pnlPct": 134.24,
+          "totalPacContributed": 16700.5
+        }
+      },
+      {
+        "date": "2026-12-09",
+        "timestamp": "2026-12-09T20:15:51.728Z",
+        "prices": {
+          "IE00BK5BQT80": 155,
+          "IE000VAHT5T0": 100,
+          "IE00BDBRDM35": 5,
+          "N/A": 100,
+          "IE00B4ND3602": 100,
+          "IE00BK5BR626": 100,
+          "IE00BSPLC413": 100,
+          "IE00BSPLC298": 100
+        },
+        "positions": {
+          "bpm": {
+            "equity": {
+              "isin": "IE00BK5BQT80",
+              "lots": 49,
+              "pmc": 116.36,
+              "price": 155,
+              "marketValue": 7595,
+              "capitalDeployed": 5701.64
+            },
+            "smallcap": {
+              "isin": "IE000VAHT5T0",
+              "lots": 0,
+              "pmc": 0,
+              "price": 100,
+              "marketValue": 0,
+              "capitalDeployed": 0
+            },
+            "bond": {
+              "isin": "IE00BDBRDM35",
+              "lots": 2141,
+              "pmc": 6.01,
+              "price": 5,
+              "marketValue": 10705,
+              "capitalDeployed": 12867.41
+            },
+            "overnight": {
+              "isin": "N/A",
+              "lots": 0,
+              "pmc": 0,
+              "price": 149.9881,
+              "marketValue": 0,
+              "capitalDeployed": 0
+            },
+            "gold": {
+              "isin": "IE00B4ND3602",
+              "lots": 107,
+              "pmc": 50.73,
+              "price": 100,
+              "marketValue": 10700,
+              "capitalDeployed": 5428.11
+            }
+          },
+          "traderepublic": {
+            "equity": {
+              "isin": "IE00BK5BQT80",
+              "lots": 0.015007804058110216,
+              "pmc": 166.58,
+              "price": 155,
+              "marketValue": 2.33,
+              "capitalDeployed": 2.5
+            },
+            "smallcap": {
+              "isin": "IE000VAHT5T0",
+              "lots": 331.0740034340313,
+              "pmc": 6.67,
+              "price": 100,
+              "marketValue": 33107.4,
+              "capitalDeployed": 2208.26
+            },
+            "dividend": {
+              "isin": "IE00BK5BR626",
+              "lots": 0,
+              "pmc": 0,
+              "price": 100,
+              "marketValue": 0,
+              "capitalDeployed": 0
+            },
+            "scv_us": {
+              "isin": "IE00BSPLC413",
+              "lots": 0,
+              "pmc": 0,
+              "price": 100,
+              "marketValue": 0,
+              "capitalDeployed": 0
+            },
+            "scv_eu": {
+              "isin": "IE00BSPLC298",
+              "lots": 0,
+              "pmc": 0,
+              "price": 100,
+              "marketValue": 0,
+              "capitalDeployed": 0
+            },
+            "bond": {
+              "isin": "IE00BDBRDM35",
+              "lots": 124.18505698289107,
+              "pmc": 4.83,
+              "price": 5,
+              "marketValue": 620.93,
+              "capitalDeployed": 599.81
+            },
+            "overnight": {
+              "isin": "N/A",
+              "lots": 0,
+              "pmc": 0,
+              "price": 149.9881,
+              "marketValue": 0,
+              "capitalDeployed": 0
+            },
+            "gold": {
+              "isin": "N/A",
+              "lots": 0,
+              "pmc": 0,
+              "price": 100,
+              "marketValue": 0,
+              "capitalDeployed": 0
+            }
+          }
+        },
+        "totals": {
+          "marketValue": 62730.65,
+          "capitalDeployed": 26807.74,
+          "pnl": 35922.91,
+          "pnlPct": 134,
+          "totalPacContributed": 16905.5
+        }
+      }
+    ]
   },
   "market": {
     "prices": {
       "equity": 155,
-      "smallcap": 100,
+      "smallcap": 4.285,
+      "dividend": 100,
+      "scv_us": 100,
+      "scv_eu": 100,
       "bond": 5,
-      "overnight": 100,
-      "gold": 77
-    },
-    "isinPrices": {
-      "IE00BK5BQT80": 155,
-      "IE00BMVB5R75": 100,
-      "IE00B4L5Y983": 103.5,
-      "IE00BDBRDM35": 5,
-      "IE00B4ND3602": 77,
-      "IE00BF4RFH31": 100,
-      "LU0290358497": 100,
-      "IE00B5BMR087": 100,
-      "IE00B53SZ296": 100,
-      "LU0292107645": 100,
-      "LU0380865021": 100,
-      "IE00BHZR8562": 100,
-      "IE00B66F4759": 100,
-      "JE00B1VS3333": 100,
-      "IE00BMC38744": 100
+      "overnight": 149.9881,
+      "gold": 100
     },
     "signals": {
       "equity": {
@@ -2995,7 +5098,33 @@
         "dd": "shallow"
       }
     },
-    "lastUpdate": "2026-09-01T15:12:36.690Z",
-    "ai_status": "offline"
+    "lastUpdate": "2026-12-09T20:16:23.104Z",
+    "ai_status": "offline",
+    "isinPrices": {
+      "IE000VAHT5T0": 4.285,
+      "IE00VAHT5T0": 4.285,
+      "IE00BK5BQT80": 155,
+      "IE00BMVB5R75": 100,
+      "IE00B4L5Y983": 100,
+      "IE00BDBRDM35": 5,
+      "IE00B4ND3602": 100,
+      "LU0290358497": 149.9881,
+      "IE00B5BMR087": 100,
+      "IE00B53SZ296": 100,
+      "LU0292107645": 100,
+      "LU0380865021": 100,
+      "IE00B66F4759": 100,
+      "JE00B1VS3333": 100,
+      "IE00BMC38744": 100,
+      "LU0528228157": 28.28,
+      "LU1366333174": 22.11,
+      "LU0115773425": 86.69,
+      "LU0251129895": 34.7,
+      "IE00BHZR8562": 100,
+      "IE00BK5BR626": 100,
+      "IE00BSPLC298": 100,
+      "IE00BSPLC413": 100,
+      "LU1038895451": 31.43
+    }
   }
 }

@@ -24,6 +24,7 @@
                 <ul>
                     <li class="active" data-tab="dashboard"><a href="#"><span class="nav-icon">📊</span> <span class="nav-text">Dashboard</span></a></li>
                     <li data-tab="accounts"><a href="#"><span class="nav-icon">💳</span> <span class="nav-text">Gestione Conti</span></a></li>
+                    <li data-tab="allianz"><a href="#"><span class="nav-icon">🛡️</span> <span class="nav-text">Allianz &amp; Previdenza</span></a></li>
                     <li data-tab="monthly-history"><a href="#"><span class="nav-icon">📅</span> <span class="nav-text">Storico Mensile</span></a></li>
                     <li data-tab="analytics"><a href="#"><span class="nav-icon">📈</span> <span class="nav-text">Analytics</span></a></li>
                     <li data-tab="trend"><a href="#"><span class="nav-icon">📉</span> <span class="nav-text">Andamento 3M/6M/1A</span></a></li>
@@ -55,13 +56,16 @@
                         ↻ Aggiorna Dati
                     </button>
                     <button id="btn-refresh-market" class="action-btn-neon">
-                        ↻ Aggiorna Prezzi AI
+                        ↻ Aggiorna Prezzi
                     </button>
                     <button id="btn-send-email" class="action-btn-neon" style="background: rgba(16,185,129,0.15); border: 1px solid #10b981; color: #10b981;" title="Invia il riepilogo del portafoglio e dei conti via Email">
                         ✉️ Invia Mail
                     </button>
                     <button id="btn-acquista" class="action-btn-primary">
                         + Nuovo Ordine PAC
+                    </button>
+                    <button id="btn-vendi-etf" class="action-btn-primary" style="background: rgba(239,68,68,0.2); border: 1px solid #ef4444; color: #ef4444;" title="Registra vendita quote ETF e accredita incasso netto">
+                        🔴 Vendi Quote ETF
                     </button>
                     <button id="btn-cashback-tr" class="action-btn-primary" style="background: rgba(16,185,129,0.2); border: 1px solid #10b981; color: #10b981;" title="Inserisci cashback/saveback 1% Trade Republic">
                         + Cashback TR (1%)
@@ -79,8 +83,10 @@
             <!-- ══════════════ TAB: DASHBOARD ══════════════ -->
             <div id="tab-dashboard" class="tab-panel active">
 
+                <!-- ── CFO EXECUTIVE COCKPIT: QUADRO PATRIMONIALE CONSOLIDATO ── -->
+                <div id="cfo-executive-cockpit"></div>
 
-                <section class="assets-dashboard">
+                <section class="assets-dashboard" style="margin-top: 1.5rem;">
                     <!-- Sezione 1: Portafoglio BPM -->
                     <div class="portfolio-section-header">
                         <h2>🏛️ Portafoglio BPM</h2>
@@ -96,6 +102,29 @@
                         <div class="broker-summary-bar" id="tr-summary-bar"></div>
                     </div>
                     <div id="assets-grid-traderepublic" class="cards-grid">
+                        <div class="loader-spinner"></div>
+                    </div>
+
+                    <!-- Sezione 3: Portafoglio Titoli di Stato BTP -->
+                    <div class="portfolio-section-header" style="margin-top: 2rem;">
+                        <h2>🇮🇹 Portafoglio Titoli di Stato BTP</h2>
+                        <div class="broker-summary-bar" id="btp-summary-bar"></div>
+                    </div>
+                    <div id="assets-grid-btp" class="cards-grid">
+                        <div class="loader-spinner"></div>
+                    </div>
+
+                    <!-- Sezione 4: Portafoglio Allianz Wealth (Fidelity PIC) -->
+                    <div class="portfolio-section-header" style="margin-top: 2rem;">
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <h2>🛡️ Portafoglio Allianz Wealth &amp; Previdenza (Fidelity, Challenge Pro &amp; Fondo Pensione)</h2>
+                            <button id="btn-open-allianz-quick-modal" class="action-btn-neon" style="background: rgba(14,165,233,0.15); border: 1px solid #0ea5e9; color: #38bdf8; font-size: 0.75rem; padding: 4px 10px; border-radius: 6px; cursor: pointer;">
+                                ⚡ Aggiorna Saldo
+                            </button>
+                        </div>
+                        <div class="broker-summary-bar" id="allianz-summary-bar"></div>
+                    </div>
+                    <div id="assets-grid-allianz" class="cards-grid">
                         <div class="loader-spinner"></div>
                     </div>
                 </section>
@@ -178,7 +207,7 @@
                     <div id="dashboard-accounts-summary-content"></div>
                 </section>
 
-                <section class="report-section">
+                <section class="report-section" hidden style="display:none;" aria-hidden="true">
                     <div class="section-header">
                         <h2>Report Mensile</h2>
                     </div>
@@ -246,16 +275,103 @@
                 </div>
 
                 <div class="glass-panel chart-container chart-line-wrap" style="margin-top: 24px;">
-                    <h3 class="chart-label">Evoluzione Patrimonio Cumulato</h3>
+                    <h3 class="chart-label">Versamenti PAC Cumulati</h3>
                     <div class="line-container">
                         <canvas id="wealthChart"></canvas>
                     </div>
                 </div>
 
-                <div class="glass-panel chart-container" style="margin-top: 24px; height: 320px;">
-                    <h3 class="chart-label">Commissioni Mensili</h3>
-                    <div style="height: 220px;">
+                <!-- ── SEZIONE CFO: ANDAMENTO LIQUIDITÀ CONTI & CASH FLOW OPERATIVO ── -->
+                <div class="glass-panel" id="cfo-cashflow-liquidity-panel" style="margin-top: 24px; padding: 1.5rem; border-radius: 16px; border: 1px solid rgba(255,255,255,0.06); background: linear-gradient(135deg, rgba(255,255,255,0.02) 0%, rgba(16,185,129,0.03) 100%);">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.25rem;">
+                        <div>
+                            <div style="font-size: 0.72rem; letter-spacing: 1.5px; text-transform: uppercase; color: #10b981; font-weight: 800; margin-bottom: 4px; display: flex; align-items: center; gap: 6px;">
+                                <span>💧</span> CFO CASH FLOW &amp; LIQUIDITÀ CONTI &bull; CONTROLLO SPESE
+                            </div>
+                            <h3 class="chart-label" style="margin: 0; font-size: 1.25rem; font-weight: 800; color: #fff;">
+                                Andamento Liquidità dei Conti &amp; Risparmio Netto Reale
+                            </h3>
+                            <p style="margin: 4px 0 0 0; font-size: 0.8rem; color: var(--text-dim);">
+                                Evoluzione della cassa disponibile (BPM, Revolut, Trade Republic) e dinamica Entrate vs Spese operative. Separa il vero risparmio generato dalla volatilità dei mercati.
+                            </p>
+                        </div>
+                        <div id="liquidity-cfo-header-badges" style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+                            <!-- Popolato dinamicamente da app.js -->
+                        </div>
+                    </div>
+
+                    <!-- KPI Grid Liquidità & Cash Flow -->
+                    <div id="liquidity-kpi-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1.5rem;">
+                        <!-- Popolato dinamicamente da app.js -->
+                    </div>
+
+                    <!-- Box CFO Insight: Risparmio Reale vs Fluttuazione di Mercato -->
+                    <div id="cfo-market-vs-savings-callout" style="margin-bottom: 1.5rem;">
+                        <!-- Popolato dinamicamente da app.js -->
+                    </div>
+
+                    <!-- Griglia 2 Grafici: Trend Liquidità + Flussi Mensili -->
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 1.5rem; margin-bottom: 1.5rem;">
+                        <!-- Grafico 1: Evoluzione Liquidità Conti -->
+                        <div class="glass-panel chart-container" style="padding: 1.25rem; border-radius: 12px; background: rgba(0,0,0,0.25); border: 1px solid rgba(255,255,255,0.05); min-height: 320px;">
+                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
+                                <div>
+                                    <h4 style="margin:0; font-size:0.95rem; font-weight:700; color:#fff;">Traiettoria Saldo Liquidità</h4>
+                                    <p style="margin:2px 0 0 0; font-size:0.75rem; color:var(--text-dim);">Evoluzione cassa totale e per conto (BPM, Revolut, TR)</p>
+                                </div>
+                                <span style="font-size:0.72rem; color:#10b981; background:rgba(16,185,129,0.12); padding:3px 8px; border-radius:6px; font-weight:700;">Disponibilità Reale</span>
+                            </div>
+                            <div style="height: 250px; position: relative;">
+                                <canvas id="liquidityTrendChart"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Grafico 2: Cash Flow: Entrate vs Spese vs Risparmio Netto -->
+                        <div class="glass-panel chart-container" style="padding: 1.25rem; border-radius: 12px; background: rgba(0,0,0,0.25); border: 1px solid rgba(255,255,255,0.05); min-height: 320px;">
+                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
+                                <div>
+                                    <h4 style="margin:0; font-size:0.95rem; font-weight:700; color:#fff;">Dinamica Cash Flow: Entrate vs Spese</h4>
+                                    <p style="margin:2px 0 0 0; font-size:0.75rem; color:var(--text-dim);">Spese operative vs Entrate e Risparmio Netto (linea)</p>
+                                </div>
+                                <span style="font-size:0.72rem; color:#6366f1; background:rgba(99,102,241,0.12); padding:3px 8px; border-radius:6px; font-weight:700;">Capacità di Risparmio</span>
+                            </div>
+                            <div style="height: 250px; position: relative;">
+                                <canvas id="cashflowTrendChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dettaglio Mensile Tabellare CFO -->
+                    <div id="liquidity-monthly-breakdown-wrapper" style="margin-top: 1rem;">
+                        <!-- Popolato dinamicamente da app.js -->
+                    </div>
+                </div>
+
+                <!-- ── SEZIONE ANALISI COMMISSIONI & DRAG COSTI OPERATIVI (CFO LEVEL) ── -->
+                <div class="glass-panel" id="commissions-card-wrapper" style="margin-top: 24px; padding: 1.5rem; border-radius: 16px; border: 1px solid rgba(255,255,255,0.06); background: linear-gradient(135deg, rgba(255,255,255,0.02) 0%, rgba(99,102,241,0.03) 100%);">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.25rem;">
+                        <div>
+                            <div style="font-size: 0.72rem; letter-spacing: 1.5px; text-transform: uppercase; color: #f59e0b; font-weight: 800; margin-bottom: 4px; display: flex; align-items: center; gap: 6px;">
+                                <span>💸</span> ANALISI COSTI OPERATIVI &bull; CFO LEVEL
+                            </div>
+                            <h3 class="chart-label" style="margin: 0; font-size: 1.25rem; font-weight: 800; color: #fff;">
+                                Commissioni di Negoziazione &amp; Drag sul Capitale
+                            </h3>
+                            <p style="margin: 4px 0 0 0; font-size: 0.8rem; color: var(--text-dim);">
+                                Tracciamento mensile delle commissioni bancarie per ordine ed efficienza tra broker (BPM vs Trade Republic)
+                            </p>
+                        </div>
+                        <div id="commissions-kpi-badges" style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+                            <!-- Popolato dinamicamente da app.js -->
+                        </div>
+                    </div>
+
+                    <div style="height: 230px; position: relative;">
                         <canvas id="commissionsChart"></canvas>
+                    </div>
+
+                    <div id="commissions-footer-insights" style="margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.06); display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem;">
+                        <!-- Popolato dinamicamente da app.js -->
                     </div>
                 </div>
 
@@ -271,27 +387,40 @@
             </div>
 
             <!-- ══════════════ TAB: STORICO ══════════════ -->
+            <!-- ══════════════ TAB: STORICO ══════════════ -->
             <div id="tab-history" class="tab-panel hidden">
                 <div class="analytics-header" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
                     <div>
-                        <h2 class="tab-heading">Storico Operazioni</h2>
-                        <p class="tab-subheading">Tutte le operazioni PAC eseguite</p>
+                        <h2 class="tab-heading">Storico Piani di Accumulo, Previdenza &amp; Altri Investimenti</h2>
+                        <p class="tab-subheading">Registro delle esecuzioni PAC ETF, versamenti Fondo Pensione Allianz e investimenti a capitale fisso (BTP Valore &amp; Polizze)</p>
                     </div>
-                    <button id="btn-refresh-pac-history" class="action-btn-neon" style="background: rgba(99,102,241,0.15); border: 1px solid #6366f1; color: #6366f1;">
-                        ↻ Aggiorna Storico PAC
-                    </button>
+                    <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                        <div class="timeframe-bar" id="history-section-toggle">
+                            <button class="timeframe-btn active" id="btn-toggle-hist-pac" data-hist-view="pac">🛒 Ordini PAC ETF</button>
+                            <button class="timeframe-btn" id="btn-toggle-hist-pension" data-hist-view="pension" style="color:#f59e0b;">🛡️ Fondo Pensione &amp; TFR</button>
+                            <button class="timeframe-btn" id="btn-toggle-hist-other" data-hist-view="other" style="color:#38bdf8;">🏛️ Altri Investimenti (BTP)</button>
+                        </div>
+                        <button id="btn-refresh-pac-history" class="action-btn-neon" style="background: rgba(99,102,241,0.15); border: 1px solid #6366f1; color: #6366f1;">
+                            ↻ Aggiorna Storico
+                        </button>
+                    </div>
                 </div>
-                <div class="glass-panel table-wrapper">
+
+                <!-- Sezione 1: Storico PAC ETF -->
+                <div id="history-pac-section" class="glass-panel table-wrapper">
                     <table id="history-table">
                         <thead>
                             <tr>
-                                <th>Data</th>
+                                <th>Data &amp; Broker</th>
                                 <th>Importo</th>
-                                <th>Equity</th>
-                                <th>SmallCap</th>
-                                <th>Bond</th>
+                                <th>Azionario (VWCE)</th>
+                                <th style="color:#10b981;">🌐 Vanguard All-Cap (VALL)</th>
+                                <th style="color:#14b8a6;">💰 High Div (VHYA)</th>
+                                <th style="color:#f43f5e;">🇺🇸 US SCV (ZPRV)</th>
+                                <th style="color:#a855f7;">🇪🇺 EU SCV (ZPRX)</th>
+                                <th>Bond (AGGH)</th>
                                 <th>Overnight</th>
-                                <th>Gold</th>
+                                <th>Oro (SGLN/SGLD)</th>
                                 <th>Cash</th>
                                 <th>Comm.</th>
                                 <th></th>
@@ -300,97 +429,560 @@
                         <tbody></tbody>
                     </table>
                 </div>
+
+                <!-- Sezione 2: Storico Fondo Pensione & TFR -->
+                <div id="history-pension-section" class="glass-panel table-wrapper" style="display:none;">
+                    <div style="padding:14px 18px; border-bottom:1px solid rgba(255,255,255,0.08); background:rgba(245,158,11,0.04); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+                        <div>
+                            <span style="font-size:0.75rem; color:#f59e0b; font-weight:700; text-transform:uppercase;">🛡️ Fondo Pensione Aperto Allianz Insieme</span>
+                            <h3 style="margin:2px 0 0 0; font-size:1.05rem; color:#fff;">Cronologia Versamenti Volontari &amp; TFR Aziendale</h3>
+                        </div>
+                        <div style="display:flex; gap:16px; font-size:0.85rem; font-family:var(--mono); flex-wrap:wrap;">
+                            <span>Base Versata: <strong id="hist-pension-total-inv" style="color:#fff;">€ 37.800,00</strong></span>
+                            <span>Valore Attuale: <strong id="hist-pension-total-val" style="color:#f59e0b;">€ 44.300,00</strong></span>
+                            <span>Rendimento: <strong id="hist-pension-total-interest" style="color:#10b981;">+€ 6.500,00</strong></span>
+                        </div>
+                    </div>
+                    <table style="width:100%; border-collapse:collapse; text-align:left;">
+                        <thead>
+                            <tr style="border-bottom:1px solid rgba(255,255,255,0.1); color:var(--text-dim); font-size:0.82rem;">
+                                <th style="padding:12px 16px;">Data</th>
+                                <th style="padding:12px 16px;">Tipologia</th>
+                                <th style="padding:12px 16px;">Importo Conferito</th>
+                                <th style="padding:12px 16px;">Regime Fiscale / Trattamento</th>
+                                <th style="padding:12px 16px;">Note / Causale</th>
+                            </tr>
+                        </thead>
+                        <tbody id="pension-history-full-tbody">
+                            <!-- Popolato dinamicamente da app.js -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Sezione 3: Storico Altri Investimenti (BTP Valore & Polizze / Wealth) -->
+                <div id="history-other-section" class="glass-panel table-wrapper" style="display:none;">
+                    <div style="padding:16px 20px; border-bottom:1px solid rgba(255,255,255,0.08); background:rgba(56,189,248,0.04); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+                        <div>
+                            <span style="font-size:0.75rem; color:#38bdf8; font-weight:700; text-transform:uppercase;">🏛️ Investimenti a Capitale &amp; Titoli di Stato</span>
+                            <h3 style="margin:2px 0 0 0; font-size:1.1rem; color:#fff;">Registro Titoli BTP Valore &amp; Investimenti in Unica Soluzione (PIC)</h3>
+                        </div>
+                        <div style="display:flex; gap:16px; font-size:0.85rem; font-family:var(--mono); flex-wrap:wrap;">
+                            <span>Capitale Impiegato: <strong id="hist-other-total-inv" style="color:#fff;">€ 149.893,08</strong></span>
+                            <span>Valore Attuale: <strong id="hist-other-total-val" style="color:#38bdf8;">€ 166.836,41</strong></span>
+                            <span>Cedole BTP Nette: <strong id="hist-other-total-coupons" style="color:#10b981;">~€ 2.839,38 / anno</strong></span>
+                        </div>
+                    </div>
+
+                    <!-- Sotto-sezione A: BTP Valore (Titoli di Stato MOT) -->
+                    <div style="padding:14px 20px 8px 20px;">
+                        <h4 style="margin:0 0 8px 0; font-size:0.95rem; color:#f59e0b; display:flex; align-items:center; gap:8px;">
+                            <span>🇮🇹</span> Titoli di Stato a Reddito Fisso (BTP Valore MOT — BPM)
+                        </h4>
+                    </div>
+                    <table style="width:100%; border-collapse:collapse; text-align:left; margin-bottom:1.5rem;">
+                        <thead>
+                            <tr style="border-bottom:1px solid rgba(255,255,255,0.1); color:var(--text-dim); font-size:0.82rem;">
+                                <th style="padding:10px 16px;">Strumento &amp; ISIN</th>
+                                <th style="padding:10px 16px;">Emissione</th>
+                                <th style="padding:10px 16px;">Scadenza</th>
+                                <th style="padding:10px 16px;">Nominale Garantito</th>
+                                <th style="padding:10px 16px;">Tasso Cedolare Netto</th>
+                                <th style="padding:10px 16px;">Cedola Trimestrale Netta</th>
+                                <th style="padding:10px 16px;">Premio Fedeltà</th>
+                                <th style="padding:10px 16px;">Stato / Azioni</th>
+                            </tr>
+                        </thead>
+                        <tbody id="other-btp-history-tbody">
+                            <!-- Popolato dinamicamente da app.js -->
+                        </tbody>
+                    </table>
+
+                    <!-- Sotto-sezione B: Investimenti Unica Soluzione / PIC (Allianz Darta & Wealth) -->
+                    <div style="padding:10px 20px 8px 20px; border-top:1px solid rgba(255,255,255,0.08);">
+                        <h4 style="margin:0 0 8px 0; font-size:0.95rem; color:#38bdf8; display:flex; align-items:center; gap:8px;">
+                            <span>🛡️</span> Investimenti in Unica Soluzione (Allianz Darta &amp; Fondi SICAV)
+                        </h4>
+                    </div>
+                    <table style="width:100%; border-collapse:collapse; text-align:left;">
+                        <thead>
+                            <tr style="border-bottom:1px solid rgba(255,255,255,0.1); color:var(--text-dim); font-size:0.82rem;">
+                                <th style="padding:10px 16px;">Dossier / Strumento</th>
+                                <th style="padding:10px 16px;">Data Inizio</th>
+                                <th style="padding:10px 16px;">Tipologia</th>
+                                <th style="padding:10px 16px;">Capitale Versato</th>
+                                <th style="padding:10px 16px;">Valore Attuale</th>
+                                <th style="padding:10px 16px;">Guadagno (€)</th>
+                                <th style="padding:10px 16px;">Rendimento %</th>
+                                <th style="padding:10px 16px;">Azioni</th>
+                            </tr>
+                        </thead>
+                        <tbody id="other-wealth-history-tbody">
+                            <!-- Popolato dinamicamente da app.js -->
+                        </tbody>
+                    </table>
+                </div>
             </div>
 
             <!-- ══════════════ TAB: ANDAMENTO 3M / 6M / 1A ══════════════ -->
             <div id="tab-trend" class="tab-panel hidden">
-                <div class="analytics-header" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-bottom: 1.5rem;">
-                    <div>
-                        <h2 class="tab-heading">📉 Andamento &amp; Performance Temporale</h2>
-                        <p class="tab-subheading">Analisi dell'evoluzione del patrimonio e dei rendimenti su 3 mesi, 6 mesi e 1 anno</p>
+                <!-- ═══ SUB-NAVIGAZIONE CFO: CONSOLIDATO & SINGOLI ETF ═══ -->
+                <div class="trend-subnav-bar" id="trend-subnav-bar" style="display:flex; gap:10px; margin-bottom:1.75rem; overflow-x:auto; padding-bottom:6px; border-bottom:1px solid rgba(255,255,255,0.08);">
+                    <button class="trend-subtab-btn active" data-subtab="consolidated" style="display:flex; align-items:center; gap:8px; padding:10px 20px; border-radius:10px; font-weight:700; font-size:0.9rem; cursor:pointer; background:rgba(99,102,241,0.2); color:#818cf8; border:1px solid rgba(99,102,241,0.4); transition:all 0.2s;">
+                        <span>🌐</span> Portafoglio Consolidato
+                    </button>
+                    <button class="trend-subtab-btn" data-subtab="equity" style="display:flex; align-items:center; gap:8px; padding:10px 20px; border-radius:10px; font-weight:700; font-size:0.9rem; cursor:pointer; background:rgba(255,255,255,0.04); color:var(--text-dim); border:1px solid rgba(255,255,255,0.08); transition:all 0.2s;">
+                        <span>🌐</span> VWCE (BPM)
+                    </button>
+                    <button class="trend-subtab-btn" data-subtab="smallcap" style="display:flex; align-items:center; gap:8px; padding:10px 20px; border-radius:10px; font-weight:700; font-size:0.9rem; cursor:pointer; background:rgba(255,255,255,0.04); color:var(--text-dim); border:1px solid rgba(255,255,255,0.08); transition:all 0.2s;">
+                        <span>🌐</span> VALL (Trade Republic)
+                    </button>
+                    <button class="trend-subtab-btn" data-subtab="dividend" style="display:flex; align-items:center; gap:8px; padding:10px 20px; border-radius:10px; font-weight:700; font-size:0.9rem; cursor:pointer; background:rgba(255,255,255,0.04); color:var(--text-dim); border:1px solid rgba(255,255,255,0.08); transition:all 0.2s;">
+                        <span>💰</span> VHYA (High Dividend)
+                    </button>
+                    <button class="trend-subtab-btn" data-subtab="scv_us" style="display:flex; align-items:center; gap:8px; padding:10px 20px; border-radius:10px; font-weight:700; font-size:0.9rem; cursor:pointer; background:rgba(255,255,255,0.04); color:var(--text-dim); border:1px solid rgba(255,255,255,0.08); transition:all 0.2s;">
+                        <span>🇺🇸</span> ZPRV (USA SCV)
+                    </button>
+                    <button class="trend-subtab-btn" data-subtab="scv_eu" style="display:flex; align-items:center; gap:8px; padding:10px 20px; border-radius:10px; font-weight:700; font-size:0.9rem; cursor:pointer; background:rgba(255,255,255,0.04); color:var(--text-dim); border:1px solid rgba(255,255,255,0.08); transition:all 0.2s;">
+                        <span>🇪🇺</span> ZPRX (EU SCV)
+                    </button>
+                    <button class="trend-subtab-btn" data-subtab="bond" style="display:flex; align-items:center; gap:8px; padding:10px 20px; border-radius:10px; font-weight:700; font-size:0.9rem; cursor:pointer; background:rgba(255,255,255,0.04); color:var(--text-dim); border:1px solid rgba(255,255,255,0.08); transition:all 0.2s;">
+                        <span>💶</span> AGGH (Obbligazionario)
+                    </button>
+                    <button class="trend-subtab-btn" data-subtab="gold" style="display:flex; align-items:center; gap:8px; padding:10px 20px; border-radius:10px; font-weight:700; font-size:0.9rem; cursor:pointer; background:rgba(255,255,255,0.04); color:var(--text-dim); border:1px solid rgba(255,255,255,0.08); transition:all 0.2s;">
+                        <span>🪙</span> SGLD (Oro Fisico)
+                    </button>
+                    <button class="trend-subtab-btn" data-subtab="challenge_pro" style="display:flex; align-items:center; gap:8px; padding:10px 20px; border-radius:10px; font-weight:700; font-size:0.9rem; cursor:pointer; background:rgba(14,165,233,0.12); color:#38bdf8; border:1px solid rgba(14,165,233,0.3); transition:all 0.2s;">
+                        <span>📜</span> DARTA CHP (Allianz)
+                    </button>
+                    <button class="trend-subtab-btn" data-subtab="fid_technology" style="display:flex; align-items:center; gap:8px; padding:10px 20px; border-radius:10px; font-weight:700; font-size:0.9rem; cursor:pointer; background:rgba(14,165,233,0.12); color:#38bdf8; border:1px solid rgba(14,165,233,0.3); transition:all 0.2s;">
+                        <span>🛡️</span> FID Tech (Allianz)
+                    </button>
+                    <button class="trend-subtab-btn" data-subtab="fid_thematic" style="display:flex; align-items:center; gap:8px; padding:10px 20px; border-radius:10px; font-weight:700; font-size:0.9rem; cursor:pointer; background:rgba(14,165,233,0.12); color:#38bdf8; border:1px solid rgba(14,165,233,0.3); transition:all 0.2s;">
+                        <span>🛡️</span> FID Thematic (Allianz)
+                    </button>
+                    <button class="trend-subtab-btn" data-subtab="fid_focus" style="display:flex; align-items:center; gap:8px; padding:10px 20px; border-radius:10px; font-weight:700; font-size:0.9rem; cursor:pointer; background:rgba(14,165,233,0.12); color:#38bdf8; border:1px solid rgba(14,165,233,0.3); transition:all 0.2s;">
+                        <span>🛡️</span> FID Focus (Allianz)
+                    </button>
+                    <button class="trend-subtab-btn" data-subtab="fid_demographics" style="display:flex; align-items:center; gap:8px; padding:10px 20px; border-radius:10px; font-weight:700; font-size:0.9rem; cursor:pointer; background:rgba(14,165,233,0.12); color:#38bdf8; border:1px solid rgba(14,165,233,0.3); transition:all 0.2s;">
+                        <span>🛡️</span> FID Demogr. (Allianz)
+                    </button>
+                    <button class="trend-subtab-btn" data-subtab="fid_dividend" style="display:flex; align-items:center; gap:8px; padding:10px 20px; border-radius:10px; font-weight:700; font-size:0.9rem; cursor:pointer; background:rgba(14,165,233,0.12); color:#38bdf8; border:1px solid rgba(14,165,233,0.3); transition:all 0.2s;">
+                        <span>🛡️</span> FID Dividend (Allianz)
+                    </button>
+                </div>
+
+                <!-- ══════════════ 1. VISTA CONSOLIDATA (TUTTO IL PORTAFOGLIO) ══════════════ -->
+                <div id="trend-view-consolidated">
+                    <div class="analytics-header" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-bottom: 1.5rem;">
+                        <div>
+                            <h2 class="tab-heading" style="font-size:1.25rem;">📉 Performance Consolidata del Portafoglio Titoli</h2>
+                            <p class="tab-subheading">Visione d'insieme del capitale investito, P&amp;L latente e rendimenti ponderati di mercato</p>
+                        </div>
+                        
+                        <!-- Selector orizzonte temporale consolidato + Perimetro BTP -->
+                        <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+                            <div class="chart-timeframe-bar" id="trend-btp-scope-toggle" title="Scegli se analizzare solo gli asset di mercato (ETF + Allianz) o includere i BTP Valore (100k a nominale fisso)">
+                                <button class="timeframe-btn active" data-trend-btp="market">📈 Solo Mercato (ETF + Allianz)</button>
+                                <button class="timeframe-btn" data-trend-btp="all">🏛️ Totale con BTP (100k)</button>
+                            </div>
+                            <div id="trend-month-picker-container" style="display:inline-flex; align-items:center; gap:6px; background:rgba(99,102,241,0.12); padding:4px 10px; border-radius:8px; border:1px solid rgba(99,102,241,0.3);">
+                                <span style="font-size:0.75rem; color:#818cf8; font-weight:700;">📅 Mese Rif:</span>
+                                <select id="trend-month-select" style="background:transparent; color:#fff; border:none; font-size:0.8rem; font-weight:700; cursor:pointer; outline:none;">
+                                    <!-- Popolato dinamicamente da app.js -->
+                                </select>
+                            </div>
+                            <div class="timeframe-bar" id="trend-timeframe-selector">
+                                <button class="timeframe-btn" data-tf="1m">1 Mese</button>
+                                <button class="timeframe-btn active" data-tf="3m">3 Mesi</button>
+                                <button class="timeframe-btn" data-tf="6m">6 Mesi</button>
+                                <button class="timeframe-btn" data-tf="1y">12 Mesi</button>
+                                <button class="timeframe-btn" data-tf="all">Da Inizio (da Aprile)</button>
+                            </div>
+                        </div>
                     </div>
-                    
-                    <!-- Selector orizzonte temporale -->
-                    <div class="timeframe-bar" id="trend-timeframe-selector">
-                        <button class="timeframe-btn active" data-tf="3m">3 Mesi</button>
-                        <button class="timeframe-btn" data-tf="6m">6 Mesi</button>
-                        <button class="timeframe-btn" data-tf="1y">1 Anno</button>
-                        <button class="timeframe-btn" data-tf="all">Tutti (Max)</button>
+
+                    <!-- KPI Grid consolidato -->
+                    <div id="trend-kpi-grid" style="margin-bottom: 1.5rem;">
+                        <!-- Popolato dinamicamente da app.js -->
+                    </div>
+
+                    <!-- Grafico Principale Evoluzione -->
+                    <div class="glass-panel chart-container" style="margin-bottom: 24px; min-height: 380px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 10px;">
+                            <h3 class="chart-label" style="margin: 0;">Evoluzione Valore Portafoglio vs Capitale Versato (PMC)</h3>
+                            <div class="chart-timeframe-bar" id="trend-chart-timeframe-selector">
+                                <button class="timeframe-btn" data-tf="1m">1 Mese</button>
+                                <button class="timeframe-btn active" data-tf="3m">3 Mesi</button>
+                                <button class="timeframe-btn" data-tf="6m">6 Mesi</button>
+                                <button class="timeframe-btn" data-tf="1y">12 Mesi</button>
+                                <button class="timeframe-btn" data-tf="all">Da Inizio</button>
+                            </div>
+                        </div>
+                        <div style="height: 300px;">
+                            <canvas id="trendWealthChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Grafico Ripartizione Asset -->
+                    <div class="glass-panel chart-container" style="margin-bottom: 24px; min-height: 360px;">
+                        <h3 class="chart-label">Confronto Ripartizione Asset (VWCE, VALL, VHYA, ZPRV, ZPRX, AGGH, SGLD)</h3>
+                        <div style="height: 280px;">
+                            <canvas id="trendAssetChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- ── SEZIONE PERFORMANCE & ANDAMENTO IN BORSA DEGLI ETF IN PORTAFOGLIO ── -->
+                    <div class="section-header" style="margin-top: 2rem; margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+                        <div>
+                            <h2>📈 Confronto ETF in Portafoglio (Rendimenti a 3M, 6M &amp; 12M)</h2>
+                            <p style="font-size: 0.85rem; color: var(--text-dim); margin-top: 4px;">Quote di mercato in borsa con dettaglio rendimenti (1M, 3M, 6M, 12M) e PMC di carico</p>
+                        </div>
+                        <!-- Selector orizzonte temporale per il portafoglio ETF -->
+                        <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+                            <div id="held-etfs-month-picker-container" style="display:inline-flex; align-items:center; gap:6px; background:rgba(99,102,241,0.12); padding:4px 10px; border-radius:8px; border:1px solid rgba(99,102,241,0.3);">
+                                <span style="font-size:0.75rem; color:#818cf8; font-weight:700;">📅 Mese Rif:</span>
+                                <select id="held-etfs-month-select" style="background:transparent; color:#fff; border:none; font-size:0.8rem; font-weight:700; cursor:pointer; outline:none;">
+                                    <!-- Popolato dinamicamente da app.js -->
+                                </select>
+                            </div>
+                            <div class="timeframe-bar" id="held-etfs-timeframe-selector">
+                                <button class="timeframe-btn" data-held-tf="1m">1 Mese</button>
+                                <button class="timeframe-btn active" data-held-tf="3m">3 Mesi</button>
+                                <button class="timeframe-btn" data-held-tf="6m">6 Mesi</button>
+                                <button class="timeframe-btn" data-held-tf="1y">12 Mesi</button>
+                                <button class="timeframe-btn" data-held-tf="all">Da Inizio (da Aprile)</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tabella Comparativa Compatta 7 ETF -->
+                    <div class="glass-panel table-wrapper" id="held-etfs-comparison-table-wrapper" style="margin-bottom: 1.5rem;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; padding: 12px 16px 8px 16px; flex-wrap:wrap; gap:8px;">
+                            <span style="font-size:0.78rem; color:#94a3b8; font-weight:700; text-transform:uppercase; letter-spacing:0.04em;">
+                                📋 Tabella Comparativa Rapida (7 ETF Target) — Rendimenti Borsa, Rischio &amp; PMC Globale
+                            </span>
+                            <span style="font-size:0.74rem; color:#818cf8; font-weight:600;">👆 Clicca una riga per aprire la scheda dettaglio ETF</span>
+                        </div>
+                        <table id="held-etfs-comparison-table">
+                            <thead>
+                                <tr>
+                                    <th>ETF &amp; Broker</th>
+                                    <th>Prezzo</th>
+                                    <th>PMC Globale</th>
+                                    <th>vs PMC</th>
+                                    <th>1M</th>
+                                    <th>3M</th>
+                                    <th>6M</th>
+                                    <th>12M</th>
+                                    <th id="held-etfs-compare-dd-th">Max DD</th>
+                                    <th id="held-etfs-compare-vol-th">Vol. Annua</th>
+                                    <th>Peso Ptf</th>
+                                </tr>
+                            </thead>
+                            <tbody id="held-etfs-comparison-tbody"></tbody>
+                        </table>
+                    </div>
+
+                    <!-- Cards ETF in Portafoglio con griglia rendimenti completa -->
+                    <div class="cards-grid" id="held-etfs-cards-grid" style="margin-bottom: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
+                        <!-- Popolato dinamicamente da app.js -->
+                    </div>
+
+                    <!-- Grafico Comparativo Performance degli ETF -->
+                    <div class="glass-panel chart-container" style="margin-bottom: 2rem; min-height: 380px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 10px;">
+                            <div>
+                                <h3 class="chart-label" style="margin: 0;" id="held-etfs-chart-title">Avanzamento del Tuo Portafoglio negli ETF</h3>
+                                <p style="font-size: 0.78rem; color: var(--text-dim); margin: 4px 0 0 0;" id="held-etfs-chart-subtitle">Traccia l'evoluzione reale delle tue posizioni in euro o la performance a confronto</p>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                                <div class="chart-timeframe-bar" id="held-chart-mode-selector">
+                                    <button class="timeframe-btn active" data-held-mode="values">💼 Valori Tue Posizioni (€)</button>
+                                    <button class="timeframe-btn" data-held-mode="performance">📈 Tuo Rendimento (%)</button>
+                                    <button class="timeframe-btn" data-held-mode="base100">📊 Borsa (Base 100)</button>
+                                </div>
+                                <div class="chart-timeframe-bar" id="held-etfs-chart-timeframe-selector">
+                                    <button class="timeframe-btn" data-held-tf="1m">1 Mese</button>
+                                    <button class="timeframe-btn active" data-held-tf="3m">3 Mesi</button>
+                                    <button class="timeframe-btn" data-held-tf="6m">6 Mesi</button>
+                                    <button class="timeframe-btn" data-held-tf="1y">12 Mesi</button>
+                                    <button class="timeframe-btn" data-held-tf="all">Da Inizio</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div style="height: 320px;">
+                            <canvas id="heldEtfsPerfChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Tabella Dettaglio Mensile Consolidata nel Periodo -->
+                    <div class="section-header" style="margin-bottom: 12px;">
+                        <h2>Dettaglio Movimenti &amp; Performance Mensile Portafoglio</h2>
+                    </div>
+                    <div class="glass-panel table-wrapper" style="margin-bottom: 1.5rem;">
+                        <table id="trend-period-table">
+                            <thead>
+                                <tr>
+                                    <th>Periodo / Mese</th>
+                                    <th>Valore Iniziale</th>
+                                    <th>Versamenti PAC</th>
+                                    <th>Valore Finale</th>
+                                    <th>P&L Mercato (€)</th>
+                                    <th>TWR Mercato (%)</th>
+                                    <th>Tuo Rendimento (%)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="trend-period-table-body"></tbody>
+                        </table>
+                    </div>
+
+                    <!-- ── TABELLA PRINCIPALE DEGLI INVESTIMENTI (BPM, TR, BTP, ALLIANZ) ── -->
+                    <section class="main-investments-section" style="margin-top: 2.5rem; margin-bottom: 2rem;">
+                        <div class="section-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem;">
+                            <div>
+                                <h2 style="font-size: 1.25rem; font-weight: 800; display: flex; align-items: center; gap: 8px;">
+                                    <span>📋</span> Tabella Principale degli Investimenti
+                                </h2>
+                                <p style="font-size: 0.82rem; color: var(--text-dim); margin: 3px 0 0 0;">
+                                    Dettaglio analitico completo di tutti i titoli, PMC di carico, quotazioni/NAV in tempo reale e P&amp;L latente.
+                                </p>
+                            </div>
+                            <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+                                <button id="btn-quick-update-allianz-main" class="action-btn-neon" style="background: rgba(14,165,233,0.18); border: 1px solid #0ea5e9; color: #38bdf8; font-weight: 700; font-size: 0.8rem; padding: 6px 14px; border-radius: 8px; cursor: pointer;">
+                                    ⚡ Aggiorna Totale Allianz
+                                </button>
+                                <span class="section-badge" id="main-investments-count" style="background: rgba(99,102,241,0.15); color: #818cf8; border-color: rgba(99,102,241,0.3);">
+                                    Caricamento...
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="glass-panel table-wrapper" style="overflow-x: auto;">
+                            <table id="main-investments-table" class="interactive-table" style="width: 100%; border-collapse: collapse;">
+                                <thead>
+                                    <tr>
+                                        <th>Asset / Strumento</th>
+                                        <th>Gestore</th>
+                                        <th>Codice ISIN</th>
+                                        <th style="text-align: right;">Quote / Nom.</th>
+                                        <th style="text-align: right;">PMC (€)</th>
+                                        <th style="text-align: right;">Prezzo/NAV (€)</th>
+                                        <th style="text-align: right;">Controvalore (€)</th>
+                                        <th style="text-align: right;">P&amp;L (€ / %)</th>
+                                        <th style="text-align: center;">Report</th>
+                                        <th style="text-align: center;">Modifica</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="main-investments-tbody">
+                                    <tr>
+                                        <td colspan="10" style="text-align: center; padding: 20px; color: var(--text-dim);">Caricamento investimenti...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <!-- Barra Selettore a Fine Pagina Consolidata -->
+                    <div class="trend-subnav-bar" style="display:flex; justify-content:flex-start; align-items:center; gap:10px; margin-bottom:2rem; overflow-x:auto; padding:10px 14px; background:rgba(15,23,42,0.6); border:1px solid rgba(255,255,255,0.08); border-radius:12px; flex-wrap:wrap;">
+                        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                            <span style="font-size:0.75rem; color:#818cf8; font-weight:800; margin-right:4px;">🧭 CAMBIA ETF / VISTA:</span>
+                            <button class="trend-subtab-btn active" data-subtab="consolidated" style="display:flex; align-items:center; gap:6px; padding:7px 14px; border-radius:8px; font-weight:700; font-size:0.82rem; cursor:pointer; background:rgba(99,102,241,0.2); color:#818cf8; border:1px solid rgba(99,102,241,0.4);">
+                                🌐 Portafoglio Consolidato
+                            </button>
+                            <button class="trend-subtab-btn" data-subtab="equity" style="display:flex; align-items:center; gap:6px; padding:7px 14px; border-radius:8px; font-weight:700; font-size:0.82rem; cursor:pointer; background:rgba(255,255,255,0.04); color:var(--text-dim); border:1px solid rgba(255,255,255,0.08);">
+                                🌐 VWCE (Azionario)
+                            </button>
+                            <button class="trend-subtab-btn" data-subtab="smallcap" style="display:flex; align-items:center; gap:6px; padding:7px 14px; border-radius:8px; font-weight:700; font-size:0.82rem; cursor:pointer; background:rgba(255,255,255,0.04); color:var(--text-dim); border:1px solid rgba(255,255,255,0.08);">
+                                🌐 VALL (All-Cap TR)
+                            </button>
+                            <button class="trend-subtab-btn" data-subtab="dividend" style="display:flex; align-items:center; gap:6px; padding:7px 14px; border-radius:8px; font-weight:700; font-size:0.82rem; cursor:pointer; background:rgba(255,255,255,0.04); color:var(--text-dim); border:1px solid rgba(255,255,255,0.08);">
+                                💰 VHYA (High Div)
+                            </button>
+                            <button class="trend-subtab-btn" data-subtab="scv_us" style="display:flex; align-items:center; gap:6px; padding:7px 14px; border-radius:8px; font-weight:700; font-size:0.82rem; cursor:pointer; background:rgba(255,255,255,0.04); color:var(--text-dim); border:1px solid rgba(255,255,255,0.08);">
+                                🇺🇸 ZPRV (USA SCV)
+                            </button>
+                            <button class="trend-subtab-btn" data-subtab="scv_eu" style="display:flex; align-items:center; gap:6px; padding:7px 14px; border-radius:8px; font-weight:700; font-size:0.82rem; cursor:pointer; background:rgba(255,255,255,0.04); color:var(--text-dim); border:1px solid rgba(255,255,255,0.08);">
+                                🇪🇺 ZPRX (EU SCV)
+                            </button>
+                            <button class="trend-subtab-btn" data-subtab="bond" style="display:flex; align-items:center; gap:6px; padding:7px 14px; border-radius:8px; font-weight:700; font-size:0.82rem; cursor:pointer; background:rgba(255,255,255,0.04); color:var(--text-dim); border:1px solid rgba(255,255,255,0.08);">
+                                💶 AGGH (Bond)
+                            </button>
+                            <button class="trend-subtab-btn" data-subtab="gold" style="display:flex; align-items:center; gap:6px; padding:7px 14px; border-radius:8px; font-weight:700; font-size:0.82rem; cursor:pointer; background:rgba(255,255,255,0.04); color:var(--text-dim); border:1px solid rgba(255,255,255,0.08);">
+                                🪙 SGLD (Oro)
+                            </button>
+                            <button class="trend-subtab-btn" data-subtab="challenge_pro" style="display:flex; align-items:center; gap:6px; padding:7px 14px; border-radius:8px; font-weight:700; font-size:0.82rem; cursor:pointer; background:rgba(14,165,233,0.12); color:#38bdf8; border:1px solid rgba(14,165,233,0.3);">
+                                📜 DARTA CHP (Allianz)
+                            </button>
+                            <button class="trend-subtab-btn" data-subtab="fid_technology" style="display:flex; align-items:center; gap:6px; padding:7px 14px; border-radius:8px; font-weight:700; font-size:0.82rem; cursor:pointer; background:rgba(14,165,233,0.12); color:#38bdf8; border:1px solid rgba(14,165,233,0.3);">
+                                🛡️ FID Tech (Allianz)
+                            </button>
+                            <button class="trend-subtab-btn" data-subtab="fid_thematic" style="display:flex; align-items:center; gap:6px; padding:7px 14px; border-radius:8px; font-weight:700; font-size:0.82rem; cursor:pointer; background:rgba(14,165,233,0.12); color:#38bdf8; border:1px solid rgba(14,165,233,0.3);">
+                                🛡️ FID Thematic (Allianz)
+                            </button>
+                            <button class="trend-subtab-btn" data-subtab="fid_focus" style="display:flex; align-items:center; gap:6px; padding:7px 14px; border-radius:8px; font-weight:700; font-size:0.82rem; cursor:pointer; background:rgba(14,165,233,0.12); color:#38bdf8; border:1px solid rgba(14,165,233,0.3);">
+                                🛡️ FID Focus (Allianz)
+                            </button>
+                            <button class="trend-subtab-btn" data-subtab="fid_demographics" style="display:flex; align-items:center; gap:6px; padding:7px 14px; border-radius:8px; font-weight:700; font-size:0.82rem; cursor:pointer; background:rgba(14,165,233,0.12); color:#38bdf8; border:1px solid rgba(14,165,233,0.3);">
+                                🛡️ FID Demogr. (Allianz)
+                            </button>
+                            <button class="trend-subtab-btn" data-subtab="fid_dividend" style="display:flex; align-items:center; gap:6px; padding:7px 14px; border-radius:8px; font-weight:700; font-size:0.82rem; cursor:pointer; background:rgba(14,165,233,0.12); color:#38bdf8; border:1px solid rgba(14,165,233,0.3);">
+                                🛡️ FID Dividend (Allianz)
+                            </button>
+                        </div>
                     </div>
                 </div>
 
-                <!-- KPI Grid del periodo -->
-                <div class="dashboard-stats" id="trend-kpi-grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-bottom: 1.5rem;">
-                    <!-- Popolato dinamicamente da app.js -->
-                </div>
+                <!-- ══════════════ 2. VISTA ANALITICA SINGOLO ETF ══════════════ -->
+                <div id="trend-view-single-etf" style="display:none;">
+                    <div class="analytics-header" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-bottom: 1.5rem;">
+                        <div>
+                            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                                <h2 id="single-etf-title" class="tab-heading" style="font-size:1.5rem; font-weight:800; color:#fff; margin:0;">ETF</h2>
+                                <span id="single-etf-badge-category" class="section-badge" style="background:rgba(99,102,241,0.22); color:#c7d2fe; border:1px solid rgba(99,102,241,0.45); font-weight:700; font-size:0.8rem; padding:4px 12px; border-radius:20px;">Azionario</span>
+                                <span id="single-etf-badge-broker" class="section-badge" style="background:rgba(16,185,129,0.22); color:#6ee7b7; border:1px solid rgba(16,185,129,0.45); font-weight:700; font-size:0.8rem; padding:4px 12px; border-radius:20px;">BPM</span>
+                            </div>
+                            <p id="single-etf-subtitle" class="tab-subheading" style="margin-top:6px; font-family:var(--mono); color:#cbd5e1; font-size:0.85rem; font-weight:500;">ISIN: -- | Ticker: --</p>
+                        </div>
+                        
+                        <!-- Selector orizzonte temporale per il singolo ETF -->
+                        <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+                            <div id="single-etf-month-picker-container" style="display:inline-flex; align-items:center; gap:6px; background:rgba(30,41,59,0.7); padding:5px 12px; border-radius:10px; border:1px solid rgba(99,102,241,0.4);">
+                                <span style="font-size:0.78rem; color:#a5b4fc; font-weight:700;">📅 Mese Rif:</span>
+                                <select id="single-etf-month-select" style="background:transparent; color:#fff; border:none; font-size:0.82rem; font-weight:700; cursor:pointer; outline:none;">
+                                    <!-- Popolato dinamicamente da app.js -->
+                                </select>
+                            </div>
+                            <div class="timeframe-bar" id="single-etf-timeframe-selector">
+                                <button class="timeframe-btn" data-etf-tf="1m">1 Mese</button>
+                                <button class="timeframe-btn active" data-etf-tf="3m">3 Mesi</button>
+                                <button class="timeframe-btn" data-etf-tf="6m">6 Mesi</button>
+                                <button class="timeframe-btn" data-etf-tf="1y">12 Mesi</button>
+                                <button class="timeframe-btn" data-etf-tf="all">Da Inizio (da Aprile)</button>
+                            </div>
+                        </div>
+                    </div>
 
-                <!-- Grafico Principale Evoluzione -->
-                <div class="glass-panel chart-container" style="margin-bottom: 24px; min-height: 380px;">
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
-                        <h3 class="chart-label" style="margin: 0;">Evoluzione Patrimonio nel Periodo</h3>
-                        <span id="trend-period-badge" class="section-badge" style="background: rgba(99,102,241,0.15); color: #6366f1; border-color: rgba(99,102,241,0.3);">Ultimi 3 Mesi</span>
+                    <!-- KPI Grid Specialistico Singolo ETF -->
+                    <div class="dashboard-stats" id="single-etf-kpi-grid">
+                        <!-- Popolato dinamicamente da app.js -->
                     </div>
-                    <div style="height: 300px;">
-                        <canvas id="trendWealthChart"></canvas>
-                    </div>
-                </div>
 
-                <!-- Grafico Ripartizione Asset -->
-                <div class="glass-panel chart-container" style="margin-bottom: 24px; min-height: 360px;">
-                    <h3 class="chart-label">Confronto Ripartizione Asset (Azionario, Bond, Oro)</h3>
-                    <div style="height: 280px;">
-                        <canvas id="trendAssetChart"></canvas>
+                    <!-- Box Rendimenti Multi-Periodo (Sempre visibili a confronto) -->
+                    <div class="glass-panel" style="padding:18px; margin-bottom:24px; border-radius:var(--radius); background:rgba(0,0,0,0.25);">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
+                            <span style="font-size:0.75rem; color:var(--text-dim); text-transform:uppercase; letter-spacing:0.05em; font-weight:700;">
+                                🏆 TUO AVANZAMENTO PERSONALE NEI DIVERSI PERIODI (CONFRONTO CON BORSA)
+                            </span>
+                            <span style="font-size:0.75rem; color:#818cf8; font-weight:600;">👆 Clicca su un periodo per aggiornare il grafico</span>
+                        </div>
+                        <div id="single-etf-returns-strip" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(140px, 1fr)); gap:12px; text-align:center;">
+                            <!-- Popolato dinamicamente da app.js -->
+                        </div>
                     </div>
-                </div>
 
-                <!-- ── SEZIONE PERFORMANCE & ANDAMENTO IN BORSA DEI 4 ETF IN PORTAFOGLIO ── -->
-                <div class="section-header" style="margin-top: 2rem; margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
-                    <div>
-                        <h2>📈 Andamento in Borsa dei Tuoi 4 ETF in Portafoglio</h2>
-                        <p style="font-size: 0.85rem; color: var(--text-dim); margin-top: 4px;">Performance di mercato in borsa (1M, 3M, 6M, 1A) vs tuo PMC di carico</p>
+                    <!-- Grafico Storico: Tuo Avanzamento Patrimoniale vs Borsa -->
+                    <div class="glass-panel chart-container" style="margin-bottom: 24px; min-height: 420px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 10px;">
+                            <div>
+                                <h3 class="chart-label" style="margin: 0;" id="single-etf-chart-title">Evoluzione del Tuo Controvalore (€) vs Capitale Versato</h3>
+                                <p style="font-size:0.78rem; color:var(--text-dim); margin:4px 0 0 0;" id="single-etf-chart-subtitle">Traccia la crescita reale dei tuoi soldi nel tempo, con i versamenti PAC eseguiti e il P&amp;L latente</p>
+                            </div>
+                            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                                <div class="chart-timeframe-bar" id="single-etf-chart-mode-selector">
+                                    <button class="timeframe-btn active" data-chart-mode="wealth">💼 Tuo Valore (€)</button>
+                                    <button class="timeframe-btn" data-chart-mode="performance">📈 Tua Perf. % vs Borsa</button>
+                                    <button class="timeframe-btn" data-chart-mode="price">🏷️ Prezzo vs PMC</button>
+                                </div>
+                                <div class="chart-timeframe-bar" id="single-etf-chart-timeframe-selector">
+                                    <button class="timeframe-btn" data-etf-tf="1m">1 Mese</button>
+                                    <button class="timeframe-btn active" data-etf-tf="3m">3 Mesi</button>
+                                    <button class="timeframe-btn" data-etf-tf="6m">6 Mesi</button>
+                                    <button class="timeframe-btn" data-etf-tf="1y">12 Mesi</button>
+                                    <button class="timeframe-btn" data-etf-tf="all">Da Inizio</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div style="height: 330px;">
+                            <canvas id="singleEtfPriceChart"></canvas>
+                        </div>
                     </div>
-                    <div class="timeframe-bar" id="held-etfs-timeframe-selector">
-                        <button class="timeframe-btn active" data-held-tf="1m">1 Mese</button>
-                        <button class="timeframe-btn" data-held-tf="3m">3 Mesi</button>
-                        <button class="timeframe-btn" data-held-tf="6m">6 Mesi</button>
-                        <button class="timeframe-btn" data-held-tf="1y">1 Anno</button>
-                    </div>
-                </div>
 
-                <!-- Cards 4 ETF in Portafoglio -->
-                <div class="cards-grid" id="held-etfs-cards-grid" style="margin-bottom: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
-                    <!-- Popolato dinamicamente da app.js -->
-                </div>
-
-                <!-- Grafico Comparativo Performance % dei 4 ETF -->
-                <div class="glass-panel chart-container" style="margin-bottom: 2rem; min-height: 380px;">
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
-                        <h3 class="chart-label" style="margin: 0;">Confronto Performance in Borsa % (Base 100)</h3>
-                        <span id="held-etfs-tf-badge" class="section-badge" style="background: rgba(6,182,212,0.15); color: #06b6d4; border-color: rgba(6,182,212,0.3);">Periodo: 1 Mese</span>
+                    <!-- Tabella Dettaglio Mensile Singolo ETF -->
+                    <div class="section-header" style="margin-bottom: 12px; display:flex; justify-content:space-between; align-items:center;">
+                        <h2>Dettaglio Storico Mensile per <span id="single-etf-table-name">questo ETF</span></h2>
+                        <a id="single-etf-justetf-link" href="#" target="_blank" rel="noopener noreferrer" class="justetf-link-btn">
+                            🔍 Scheda Completa JustETF ↗
+                        </a>
                     </div>
-                    <div style="height: 300px;">
-                        <canvas id="heldEtfsPerfChart"></canvas>
+                    <div class="glass-panel table-wrapper" style="margin-bottom:1.5rem;">
+                        <table id="single-etf-monthly-table">
+                            <thead>
+                                <tr>
+                                    <th>Mese</th>
+                                    <th>Quote &amp; PMC Iniziale</th>
+                                    <th>Acquisto PAC Mese</th>
+                                    <th>Quote &amp; Nuovo PMC</th>
+                                    <th style="color:#818cf8;">Prezzo Borsa Inizio</th>
+                                    <th style="color:#6366f1;">Prezzo Borsa Fine</th>
+                                    <th>Valore Inizio Mese</th>
+                                    <th>Valore Fine Mese</th>
+                                    <th>Guadagno Mese (€)</th>
+                                    <th>Rendimento Mese (%)</th>
+                                    <th>P&amp;L vs PMC Fine Mese</th>
+                                </tr>
+                            </thead>
+                            <tbody id="single-etf-monthly-tbody"></tbody>
+                        </table>
                     </div>
-                </div>
 
-                                <!-- Tabella Dettaglio Mensile nel Periodo -->
-                <div class="section-header" style="margin-bottom: 12px;">
-                    <h2>Dettaglio Movimenti &amp; Performance Mensile</h2>
-                </div>
-                <div class="glass-panel table-wrapper">
-                    <table id="trend-period-table">
-                        <thead>
-                            <tr>
-                                <th>Periodo / Mese</th>
-                                <th>Valore Iniziale</th>
-                                <th>Nuovi Versamenti</th>
-                                <th>Valore Finale</th>
-                                <th>Guadagno / Perdita (€)</th>
-                                <th>Rendimento %</th>
-                            </tr>
-                        </thead>
-                        <tbody id="trend-period-table-body"></tbody>
-                    </table>
+                    <!-- Barra Selettore a Fine Pagina Singolo ETF -->
+                    <div class="trend-subnav-bar" style="display:flex; justify-content:flex-start; align-items:center; gap:10px; margin-bottom:2rem; overflow-x:auto; padding:10px 14px; background:rgba(15,23,42,0.6); border:1px solid rgba(255,255,255,0.08); border-radius:12px; flex-wrap:wrap;">
+                        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                            <span style="font-size:0.75rem; color:#818cf8; font-weight:800; margin-right:4px;">🧭 CAMBIA ETF / VISTA:</span>
+                            <button class="trend-subtab-btn" data-subtab="consolidated" style="display:flex; align-items:center; gap:6px; padding:7px 14px; border-radius:8px; font-weight:700; font-size:0.82rem; cursor:pointer; background:rgba(255,255,255,0.04); color:var(--text-dim); border:1px solid rgba(255,255,255,0.08);">
+                                🌐 Portafoglio Consolidato
+                            </button>
+                            <button class="trend-subtab-btn" data-subtab="equity" style="display:flex; align-items:center; gap:6px; padding:7px 14px; border-radius:8px; font-weight:700; font-size:0.82rem; cursor:pointer; background:rgba(255,255,255,0.04); color:var(--text-dim); border:1px solid rgba(255,255,255,0.08);">
+                                🌐 VWCE (Azionario)
+                            </button>
+                            <button class="trend-subtab-btn" data-subtab="smallcap" style="display:flex; align-items:center; gap:6px; padding:7px 14px; border-radius:8px; font-weight:700; font-size:0.82rem; cursor:pointer; background:rgba(255,255,255,0.04); color:var(--text-dim); border:1px solid rgba(255,255,255,0.08);">
+                                🌐 VALL (All-Cap TR)
+                            </button>
+                            <button class="trend-subtab-btn" data-subtab="dividend" style="display:flex; align-items:center; gap:6px; padding:7px 14px; border-radius:8px; font-weight:700; font-size:0.82rem; cursor:pointer; background:rgba(255,255,255,0.04); color:var(--text-dim); border:1px solid rgba(255,255,255,0.08);">
+                                💰 VHYA (High Div)
+                            </button>
+                            <button class="trend-subtab-btn" data-subtab="scv_us" style="display:flex; align-items:center; gap:6px; padding:7px 14px; border-radius:8px; font-weight:700; font-size:0.82rem; cursor:pointer; background:rgba(255,255,255,0.04); color:var(--text-dim); border:1px solid rgba(255,255,255,0.08);">
+                                🇺🇸 ZPRV (USA SCV)
+                            </button>
+                            <button class="trend-subtab-btn" data-subtab="scv_eu" style="display:flex; align-items:center; gap:6px; padding:7px 14px; border-radius:8px; font-weight:700; font-size:0.82rem; cursor:pointer; background:rgba(255,255,255,0.04); color:var(--text-dim); border:1px solid rgba(255,255,255,0.08);">
+                                🇪🇺 ZPRX (EU SCV)
+                            </button>
+                            <button class="trend-subtab-btn" data-subtab="bond" style="display:flex; align-items:center; gap:6px; padding:7px 14px; border-radius:8px; font-weight:700; font-size:0.82rem; cursor:pointer; background:rgba(255,255,255,0.04); color:var(--text-dim); border:1px solid rgba(255,255,255,0.08);">
+                                💶 AGGH (Bond)
+                            </button>
+                            <button class="trend-subtab-btn" data-subtab="gold" style="display:flex; align-items:center; gap:6px; padding:7px 14px; border-radius:8px; font-weight:700; font-size:0.82rem; cursor:pointer; background:rgba(255,255,255,0.04); color:var(--text-dim); border:1px solid rgba(255,255,255,0.08);">
+                                🪙 SGLD (Oro)
+                            </button>
+                            <button class="trend-subtab-btn" data-subtab="challenge_pro" style="display:flex; align-items:center; gap:6px; padding:7px 14px; border-radius:8px; font-weight:700; font-size:0.82rem; cursor:pointer; background:rgba(14,165,233,0.12); color:#38bdf8; border:1px solid rgba(14,165,233,0.3);">
+                                📜 DARTA CHP (Allianz)
+                            </button>
+                            <button class="trend-subtab-btn" data-subtab="fid_technology" style="display:flex; align-items:center; gap:6px; padding:7px 14px; border-radius:8px; font-weight:700; font-size:0.82rem; cursor:pointer; background:rgba(14,165,233,0.12); color:#38bdf8; border:1px solid rgba(14,165,233,0.3);">
+                                🛡️ FID Tech (Allianz)
+                            </button>
+                            <button class="trend-subtab-btn" data-subtab="fid_thematic" style="display:flex; align-items:center; gap:6px; padding:7px 14px; border-radius:8px; font-weight:700; font-size:0.82rem; cursor:pointer; background:rgba(14,165,233,0.12); color:#38bdf8; border:1px solid rgba(14,165,233,0.3);">
+                                🛡️ FID Thematic (Allianz)
+                            </button>
+                            <button class="trend-subtab-btn" data-subtab="fid_focus" style="display:flex; align-items:center; gap:6px; padding:7px 14px; border-radius:8px; font-weight:700; font-size:0.82rem; cursor:pointer; background:rgba(14,165,233,0.12); color:#38bdf8; border:1px solid rgba(14,165,233,0.3);">
+                                🛡️ FID Focus (Allianz)
+                            </button>
+                            <button class="trend-subtab-btn" data-subtab="fid_demographics" style="display:flex; align-items:center; gap:6px; padding:7px 14px; border-radius:8px; font-weight:700; font-size:0.82rem; cursor:pointer; background:rgba(14,165,233,0.12); color:#38bdf8; border:1px solid rgba(14,165,233,0.3);">
+                                🛡️ FID Demogr. (Allianz)
+                            </button>
+                            <button class="trend-subtab-btn" data-subtab="fid_dividend" style="display:flex; align-items:center; gap:6px; padding:7px 14px; border-radius:8px; font-weight:700; font-size:0.82rem; cursor:pointer; background:rgba(14,165,233,0.12); color:#38bdf8; border:1px solid rgba(14,165,233,0.3);">
+                                🛡️ FID Dividend (Allianz)
+                            </button>
+                        </div>
+                    </div>
                 </div>
             </div>
 
@@ -489,6 +1081,47 @@
                             </div>
                         </div>
                     </div>
+
+                    <!-- Card Input 3: BTP Valore 2026-2031 -->
+                    <div class="glass-panel" style="padding: 1.25rem; border-top: 3px solid #f59e0b;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                            <h4 style="font-size: 0.95rem; font-weight: 700; color: #fff; display: flex; align-items: center; gap: 6px;">
+                                <span style="color: #f59e0b;">●</span> 3. BTP Valore (2026 - 2031 | 5 Anni)
+                            </h4>
+                            <span class="section-badge" style="background: rgba(245,158,11,0.15); color: #f59e0b; border-color: rgba(245,158,11,0.3);">3,75% ➔ 4,20% ➔ 4,75%</span>
+                        </div>
+
+                        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 0.75rem;">
+                            <span style="font-size: 0.75rem; color: var(--text-dim); font-weight: 600;">ISIN Ufficiale:</span>
+                            <a href="https://www.borsaitaliana.it/borsa/obbligazioni/mot/btp/scheda/IT0005735201.html" target="_blank" rel="noopener noreferrer" class="justetf-link-btn" style="color: #f59e0b; background: rgba(245,158,11,0.12); border-color: rgba(245,158,11,0.3);" title="Vedi scheda e quotazione reale su Borsa Italiana MOT">
+                                <span>IT0005735201</span> ↗
+                            </a>
+                        </div>
+                        
+                        <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+                            <div class="form-group" style="margin: 0;">
+                                <label style="font-size: 0.78rem; color: var(--text-dim); margin-bottom: 4px; display: block; font-weight: 600;">Importo Investito su BTP 2031 (€)</label>
+                                <div class="input-with-icon" style="position: relative;">
+                                    <span style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #f59e0b; font-weight: 700;">€</span>
+                                    <input type="number" id="btp3-sim-amount" value="30000" min="0" step="1000" style="width: 100%; padding: 9px 12px 9px 32px; background: rgba(15,18,28,0.9); border: 1px solid var(--border); border-radius: var(--radius-sm); color: #fff; font-size: 1.1rem; font-weight: 700; font-family: var(--mono); outline: none;">
+                                </div>
+                            </div>
+
+                            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+                                <div style="display: flex; gap: 4px;" id="btp3-preset-container">
+                                    <button class="btp-preset-btn" data-btp="btp3" data-amount="10000">10k €</button>
+                                    <button class="btp-preset-btn" data-btp="btp3" data-amount="20000">20k €</button>
+                                    <button class="btp-preset-btn active" data-btp="btp3" data-amount="30000">30k €</button>
+                                    <button class="btp-preset-btn" data-btp="btp3" data-amount="50000">50k €</button>
+                                </div>
+
+                                <label style="font-size: 0.78rem; color: var(--text-dim); display: flex; align-items: center; gap: 6px;">
+                                    <input type="checkbox" id="btp3-sim-loyalty" disabled style="accent-color: #f59e0b; width: 16px; height: 16px; opacity: 0.5;">
+                                    <span>Nessun Premio Fedeltà (0%)</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- Banner Totale Portafoglio Consolidato -->
@@ -496,8 +1129,8 @@
                     <!-- Popolato dinamicamente da app.js -->
                 </div>
 
-                <!-- Cards Sintesi Rendimento dei 2 BTP Valore -->
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 1.5rem; margin-bottom: 1.5rem;" id="btp-kpi-cards">
+                <!-- Cards Sintesi Rendimento dei 3 BTP Valore -->
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1.5rem; margin-bottom: 1.5rem;" id="btp-kpi-cards">
                     <!-- Popolato dinamicamente da app.js -->
                 </div>
 
@@ -506,7 +1139,7 @@
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
                         <div>
                             <h3 class="chart-label" style="margin: 0; font-size: 1.1rem;">📈 Incasso Cumulato Cedole Nette nel Tempo (€)</h3>
-                            <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 2px;">Evoluzione del flusso di cassa netto maturato sui due importi investiti</p>
+                            <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 2px;">Evoluzione del flusso di cassa netto maturato sui tre importi investiti</p>
                         </div>
                         <span class="section-badge" style="background: rgba(16,185,129,0.15); color: #10b981; border-color: rgba(16,185,129,0.3);">Tassazione Titoli di Stato 12,50%</span>
                     </div>
@@ -531,6 +1164,7 @@
                     <div class="timeframe-bar" id="btp-schedule-tabs">
                         <button class="btp-schedule-tab-btn active" data-btp="btp1">1. BTP Valore 2028</button>
                         <button class="btp-schedule-tab-btn" data-btp="btp2">2. BTP Valore 2032</button>
+                        <button class="btp-schedule-tab-btn" data-btp="btp3">3. BTP Valore 2031</button>
                         <button class="btp-schedule-tab-btn" data-btp="consolidated" style="color: #f59e0b;">🌐 Portafoglio Consolidato</button>
                     </div>
                 </div>
@@ -609,7 +1243,7 @@
                                 </li>
                                 <li style="display:flex; align-items:flex-start; gap:8px;">
                                     <span style="color:#6366f1;">📌</span>
-                                    <span><strong>Asset Prioritario del mese:</strong> Concentra il prossimo ordine su <strong>VWCE (Azionario Globale)</strong> o <strong>AGGH (Bond)</strong> per colmare il gap di allocazione verso il target.</span>
+                                    <span><strong>Asset Prioritario del mese:</strong> Concentra il prossimo ordine PAC 100% azionario su Trade Republic tra <strong>VALL (65% Core)</strong>, <strong>VHYA (15% High Dividend)</strong>, <strong>ZPRV (10% USA SCV)</strong> e <strong>ZPRX (10% EU SCV)</strong> per colmare il gap azionario verso il 60%.</span>
                                 </li>
                                 <li style="display:flex; align-items:flex-start; gap:8px;">
                                     <span style="color:#f59e0b;">⚡</span>
@@ -681,7 +1315,7 @@
                     </div>
                     <div class="timeframe-bar" id="market-etfs-category-filter">
                         <button class="market-cat-btn active" data-cat="all">Tutti i Miei ETF</button>
-                        <button class="market-cat-btn" data-cat="equity">🌐 Azionari (VWCE / IUSN)</button>
+                        <button class="market-cat-btn" data-cat="equity">🌐 Azionari (VALL / VWCE / VHYA / ZPRV / ZPRX)</button>
                         <button class="market-cat-btn" data-cat="bond">💶 Obbligazionari (AGGH)</button>
                         <button class="market-cat-btn" data-cat="gold">🪙 Oro (SGLD)</button>
                         <button class="market-cat-btn" data-cat="overnight">🏦 Monetari (XEON)</button>
@@ -795,18 +1429,18 @@
                         </div>
                     </div>
 
-                    <!-- IUSN Card -->
+                    <!-- VALL Card -->
                     <div class="glass-panel asset-card" style="padding: 18px;">
                         <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px;">
                             <div>
-                                <span class="section-badge" style="background:rgba(99,102,241,0.15); color:#818cf8; border-color:rgba(99,102,241,0.3);">🌐 Small Cap World</span>
-                                <h4 style="font-size:1.05rem; color:#fff; font-weight:700; margin-top:6px;">iShares MSCI World Small Cap UCITS ETF (IUSN)</h4>
+                                <span class="section-badge" style="background:rgba(99,102,241,0.15); color:#818cf8; border-color:rgba(99,102,241,0.3);">🌐 Azionario All-Cap</span>
+                                <h4 style="font-size:1.05rem; color:#fff; font-weight:700; margin-top:6px;">Vanguard FTSE Global All-Cap UCITS ETF (VALL)</h4>
                             </div>
                         </div>
                         <div style="margin-top:12px; display:flex; justify-content:space-between; align-items:baseline;">
                             <div>
                                 <span style="font-size:0.75rem; color:var(--text-dim);">PREZZO BORSA</span>
-                                <div style="font-size:1.4rem; font-weight:800; color:#fff; font-family:var(--mono);">€9.16</div>
+                                <div style="font-size:1.4rem; font-weight:800; color:#fff; font-family:var(--mono);">€4.29</div>
                             </div>
                             <div style="text-align:right;">
                                 <span style="font-size:0.75rem; color:var(--text-dim);">TUO PMC</span>
@@ -825,8 +1459,8 @@
                         </div>
                         <div style="margin-top:12px; font-size:0.82rem; color:#10b981; font-weight:700;">🟢 ACCUMULO PAC ATTIVO (Integrazione Target)</div>
                         <div style="margin-top:14px; display:flex; justify-content:space-between; align-items:center;">
-                            <span style="font-size:0.75rem; color:var(--text-dim); font-family:var(--mono);">IUSN.DE · IE00BF4RFH31</span>
-                            <a href="https://www.justetf.com/it/etf-profile.html?isin=IE00BF4RFH31" target="_blank" rel="noopener noreferrer" class="justetf-link-btn">🔍 JustETF ↗</a>
+                            <span style="font-size:0.75rem; color:var(--text-dim); font-family:var(--mono);">VGLA.DE · IE000VAHT5T0</span>
+                            <a href="https://www.justetf.com/it/etf-profile.html?isin=IE000VAHT5T0" target="_blank" rel="noopener noreferrer" class="justetf-link-btn">🔍 JustETF ↗</a>
                         </div>
                     </div>
 
@@ -864,6 +1498,93 @@
                             <a href="https://www.justetf.com/it/etf-profile.html?isin=LU0290358497" target="_blank" rel="noopener noreferrer" class="justetf-link-btn">🔍 JustETF ↗</a>
                         </div>
                     </div>
+
+                    <!-- VHYA Card (High Dividend Yield) -->
+                    <div class="glass-panel asset-card" style="padding: 18px; border-top: 3px solid #14b8a6;">
+                        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px;">
+                            <div>
+                                <span class="section-badge" style="background:rgba(20,184,166,0.15); color:#2dd4bf; border-color:rgba(20,184,166,0.3);">💰 Azionario High Dividend</span>
+                                <h4 style="font-size:1.05rem; color:#fff; font-weight:700; margin-top:6px;">Vanguard FTSE All-World High Dividend Yield Acc (VHYA)</h4>
+                            </div>
+                        </div>
+                        <div style="margin-top:12px; display:flex; justify-content:space-between; align-items:baseline;">
+                            <div>
+                                <span style="font-size:0.75rem; color:var(--text-dim);">PREZZO BORSA</span>
+                                <div style="font-size:1.4rem; font-weight:800; color:#fff; font-family:var(--mono);">€93.30</div>
+                            </div>
+                            <div style="text-align:right;">
+                                <span style="font-size:0.75rem; color:var(--text-dim);">TUO PMC</span>
+                                <div style="font-size:1.1rem; font-weight:700; color:#fff; font-family:var(--mono);">N/A</div>
+                            </div>
+                        </div>
+                        <div style="margin-top:10px; display:flex; justify-content:space-between; align-items:center; padding:8px 10px; background:rgba(0,0,0,0.2); border-radius:8px; font-size:0.82rem;">
+                            <span style="color:var(--text-dim);">TER Annuo:</span>
+                            <strong style="color:#14b8a6; font-family:var(--mono);">0.29%</strong>
+                        </div>
+                        <div style="margin-top:12px; font-size:0.82rem; color:#14b8a6; font-weight:700;">💰 TARGET PAC TR 15% · Globale 9% (Difensivo / Ex-Tech)</div>
+                        <div style="margin-top:14px; display:flex; justify-content:space-between; align-items:center;">
+                            <span style="font-size:0.75rem; color:var(--text-dim); font-family:var(--mono);">VGWE.DE · IE00BK5BR626</span>
+                            <a href="https://www.justetf.com/it/etf-profile.html?isin=IE00BK5BR626" target="_blank" rel="noopener noreferrer" class="justetf-link-btn">🔍 JustETF ↗</a>
+                        </div>
+                    </div>
+
+                    <!-- ZPRV Card (USA Small Cap Value) -->
+                    <div class="glass-panel asset-card" style="padding: 18px; border-top: 3px solid #f43f5e;">
+                        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px;">
+                            <div>
+                                <span class="section-badge" style="background:rgba(244,63,94,0.15); color:#fb7185; border-color:rgba(244,63,94,0.3);">🇺🇸 Small Cap Value USA</span>
+                                <h4 style="font-size:1.05rem; color:#fff; font-weight:700; margin-top:6px;">SPDR MSCI USA Small Cap Value Weighted (ZPRV)</h4>
+                            </div>
+                        </div>
+                        <div style="margin-top:12px; display:flex; justify-content:space-between; align-items:baseline;">
+                            <div>
+                                <span style="font-size:0.75rem; color:var(--text-dim);">PREZZO BORSA</span>
+                                <div style="font-size:1.4rem; font-weight:800; color:#fff; font-family:var(--mono);">€85.10</div>
+                            </div>
+                            <div style="text-align:right;">
+                                <span style="font-size:0.75rem; color:var(--text-dim);">TUO PMC</span>
+                                <div style="font-size:1.1rem; font-weight:700; color:#fff; font-family:var(--mono);">N/A</div>
+                            </div>
+                        </div>
+                        <div style="margin-top:10px; display:flex; justify-content:space-between; align-items:center; padding:8px 10px; background:rgba(0,0,0,0.2); border-radius:8px; font-size:0.82rem;">
+                            <span style="color:var(--text-dim);">TER Annuo:</span>
+                            <strong style="color:#f43f5e; font-family:var(--mono);">0.30%</strong>
+                        </div>
+                        <div style="margin-top:12px; font-size:0.82rem; color:#f43f5e; font-weight:700;">🇺🇸 TARGET PAC TR 10% · Globale 6% (Premio Size+Value USA)</div>
+                        <div style="margin-top:14px; display:flex; justify-content:space-between; align-items:center;">
+                            <span style="font-size:0.75rem; color:var(--text-dim); font-family:var(--mono);">ZPRV.DE · IE00BSPLC413</span>
+                            <a href="https://www.justetf.com/it/etf-profile.html?isin=IE00BSPLC413" target="_blank" rel="noopener noreferrer" class="justetf-link-btn">🔍 JustETF ↗</a>
+                        </div>
+                    </div>
+
+                    <!-- ZPRX Card (Europe Small Cap Value) -->
+                    <div class="glass-panel asset-card" style="padding: 18px; border-top: 3px solid #a855f7;">
+                        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px;">
+                            <div>
+                                <span class="section-badge" style="background:rgba(168,85,247,0.15); color:#c084fc; border-color:rgba(168,85,247,0.3);">🇪🇺 Small Cap Value Europa</span>
+                                <h4 style="font-size:1.05rem; color:#fff; font-weight:700; margin-top:6px;">SPDR MSCI Europe Small Cap Value Weighted (ZPRX)</h4>
+                            </div>
+                        </div>
+                        <div style="margin-top:12px; display:flex; justify-content:space-between; align-items:baseline;">
+                            <div>
+                                <span style="font-size:0.75rem; color:var(--text-dim);">PREZZO BORSA</span>
+                                <div style="font-size:1.4rem; font-weight:800; color:#fff; font-family:var(--mono);">€70.67</div>
+                            </div>
+                            <div style="text-align:right;">
+                                <span style="font-size:0.75rem; color:var(--text-dim);">TUO PMC</span>
+                                <div style="font-size:1.1rem; font-weight:700; color:#fff; font-family:var(--mono);">N/A</div>
+                            </div>
+                        </div>
+                        <div style="margin-top:10px; display:flex; justify-content:space-between; align-items:center; padding:8px 10px; background:rgba(0,0,0,0.2); border-radius:8px; font-size:0.82rem;">
+                            <span style="color:var(--text-dim);">TER Annuo:</span>
+                            <strong style="color:#a855f7; font-family:var(--mono);">0.30%</strong>
+                        </div>
+                        <div style="margin-top:12px; font-size:0.82rem; color:#c084fc; font-weight:700;">🇪🇺 TARGET PAC TR 10% · Globale 6% (Premio Size+Value EU)</div>
+                        <div style="margin-top:14px; display:flex; justify-content:space-between; align-items:center;">
+                            <span style="font-size:0.75rem; color:var(--text-dim); font-family:var(--mono);">ZPRX.DE · IE00BSPLC298</span>
+                            <a href="https://www.justetf.com/it/etf-profile.html?isin=IE00BSPLC298" target="_blank" rel="noopener noreferrer" class="justetf-link-btn">🔍 JustETF ↗</a>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- Tabella Comparativa ETF Mercato -->
@@ -897,16 +1618,16 @@
                                 <td><a href="https://www.justetf.com/it/etf-profile.html?isin=IE00BK5BQT80" target="_blank" rel="noopener noreferrer" class="justetf-link-btn">JustETF ↗</a></td>
                             </tr>
                             <tr>
-                                <td style="font-weight:700; color:#fff;">iShares MSCI World Small Cap UCITS ETF <span style="color:var(--text-dim); font-family:var(--mono); font-size:0.8rem;">(IUSN.DE)</span></td>
-                                <td style="font-family:var(--mono); font-size:0.82rem; color:var(--text-dim);">IE00BF4RFH31</td>
-                                <td><span class="section-badge" style="background:rgba(255,255,255,0.06); color:#cbd5e1;">BPM</span></td>
-                                <td style="font-weight:700; font-family:var(--mono); color:#fff;">€9.16</td>
+                                <td style="font-weight:700; color:#fff;">Vanguard FTSE Global All-Cap UCITS ETF <span style="color:var(--text-dim); font-family:var(--mono); font-size:0.8rem;">(VGLA.DE)</span></td>
+                                <td style="font-family:var(--mono); font-size:0.82rem; color:var(--text-dim);">IE000VAHT5T0</td>
+                                <td><span class="section-badge" style="background:rgba(255,255,255,0.06); color:#cbd5e1;">TR</span></td>
+                                <td style="font-weight:700; font-family:var(--mono); color:#fff;">€4.29</td>
                                 <td style="font-weight:700; font-family:var(--mono); color:#fff;">N/A</td>
                                 <td style="color:#10b981; font-weight:700; font-family:var(--mono);">0.00%</td>
                                 <td style="color:#10b981; font-weight:700; font-family:var(--mono);">+1.40%</td>
                                 <td style="color:#10b981; font-weight:700; font-family:var(--mono);">+9.80%</td>
                                 <td><span style="color:#10b981; font-weight:700;">🟢 ACCUMULO PAC ATTIVO</span></td>
-                                <td><a href="https://www.justetf.com/it/etf-profile.html?isin=IE00BF4RFH31" target="_blank" rel="noopener noreferrer" class="justetf-link-btn">JustETF ↗</a></td>
+                                <td><a href="https://www.justetf.com/it/etf-profile.html?isin=IE000VAHT5T0" target="_blank" rel="noopener noreferrer" class="justetf-link-btn">JustETF ↗</a></td>
                             </tr>
                             <tr>
                                 <td style="font-weight:700; color:#fff;">iShares Core Global Aggregate Bond UCITS ETF <span style="color:var(--text-dim); font-family:var(--mono); font-size:0.8rem;">(AGGH.MI)</span></td>
@@ -919,6 +1640,42 @@
                                 <td style="color:#10b981; font-weight:700; font-family:var(--mono);">+4.10%</td>
                                 <td><span style="color:#06b6d4; font-weight:700;">⚪ BILANCIATO IN TARGET</span></td>
                                 <td><a href="https://www.justetf.com/it/etf-profile.html?isin=IE00BDBRDM35" target="_blank" rel="noopener noreferrer" class="justetf-link-btn">JustETF ↗</a></td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight:700; color:#fff;">Vanguard FTSE All-World High Dividend Yield Acc <span style="color:var(--text-dim); font-family:var(--mono); font-size:0.8rem;">(VGWE.DE)</span></td>
+                                <td style="font-family:var(--mono); font-size:0.82rem; color:var(--text-dim);">IE00BK5BR626</td>
+                                <td><span class="section-badge" style="background:rgba(20,184,166,0.15); color:#2dd4bf;">TR</span></td>
+                                <td style="font-weight:700; font-family:var(--mono); color:#fff;">€93.30</td>
+                                <td style="font-weight:700; font-family:var(--mono); color:#fff;">N/A</td>
+                                <td style="color:#10b981; font-weight:700; font-family:var(--mono);">0.00%</td>
+                                <td style="color:var(--text-dim); font-family:var(--mono);">--</td>
+                                <td style="color:var(--text-dim); font-family:var(--mono);">--</td>
+                                <td><span style="color:#14b8a6; font-weight:700;">💰 TARGET PAC 15%</span></td>
+                                <td><a href="https://www.justetf.com/it/etf-profile.html?isin=IE00BK5BR626" target="_blank" rel="noopener noreferrer" class="justetf-link-btn">JustETF ↗</a></td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight:700; color:#fff;">SPDR MSCI USA Small Cap Value Weighted <span style="color:var(--text-dim); font-family:var(--mono); font-size:0.8rem;">(ZPRV.DE)</span></td>
+                                <td style="font-family:var(--mono); font-size:0.82rem; color:var(--text-dim);">IE00BSPLC413</td>
+                                <td><span class="section-badge" style="background:rgba(244,63,94,0.15); color:#fb7185;">TR</span></td>
+                                <td style="font-weight:700; font-family:var(--mono); color:#fff;">€85.10</td>
+                                <td style="font-weight:700; font-family:var(--mono); color:#fff;">N/A</td>
+                                <td style="color:#10b981; font-weight:700; font-family:var(--mono);">0.00%</td>
+                                <td style="color:var(--text-dim); font-family:var(--mono);">--</td>
+                                <td style="color:var(--text-dim); font-family:var(--mono);">--</td>
+                                <td><span style="color:#f43f5e; font-weight:700;">🇺🇸 TARGET PAC TR 10%</span></td>
+                                <td><a href="https://www.justetf.com/it/etf-profile.html?isin=IE00BSPLC413" target="_blank" rel="noopener noreferrer" class="justetf-link-btn">JustETF ↗</a></td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight:700; color:#fff;">SPDR MSCI Europe Small Cap Value Weighted <span style="color:var(--text-dim); font-family:var(--mono); font-size:0.8rem;">(ZPRX.DE)</span></td>
+                                <td style="font-family:var(--mono); font-size:0.82rem; color:var(--text-dim);">IE00BSPLC298</td>
+                                <td><span class="section-badge" style="background:rgba(168,85,247,0.15); color:#c084fc;">TR</span></td>
+                                <td style="font-weight:700; font-family:var(--mono); color:#fff;">€70.67</td>
+                                <td style="font-weight:700; font-family:var(--mono); color:#fff;">N/A</td>
+                                <td style="color:#10b981; font-weight:700; font-family:var(--mono);">0.00%</td>
+                                <td style="color:var(--text-dim); font-family:var(--mono);">--</td>
+                                <td style="color:var(--text-dim); font-family:var(--mono);">--</td>
+                                <td><span style="color:#a855f7; font-weight:700;">🇪🇺 TARGET PAC TR 10%</span></td>
+                                <td><a href="https://www.justetf.com/it/etf-profile.html?isin=IE00BSPLC298" target="_blank" rel="noopener noreferrer" class="justetf-link-btn">JustETF ↗</a></td>
                             </tr>
                             <tr>
                                 <td style="font-weight:700; color:#fff;">iShares Physical Gold ETC <span style="color:var(--text-dim); font-family:var(--mono); font-size:0.8rem;">(SGLN.MI)</span></td>
@@ -946,6 +1703,13 @@
                             </tr>
                         </tbody>
                     </table>
+                </div>
+            </div>
+
+            <!-- ══════════════ TAB: ALLIANZ WEALTH & PREVIDENZA ══════════════ -->
+            <div id="tab-allianz" class="tab-panel hidden">
+                <div id="allianz-dedicated-tab-content">
+                    <!-- Popolato dinamicamente da app.js via renderAllianzDedicatedTab -->
                 </div>
             </div>
 </main>
@@ -994,6 +1758,18 @@
                             <input type="number" id="manual-price-bond" step="0.001">
                         </div>
                         <div class="mini-form-group">
+                            <label>VHYA (High Div) €</label>
+                            <input type="number" id="manual-price-dividend" step="0.001">
+                        </div>
+                        <div class="mini-form-group">
+                            <label>ZPRV (USA SCV) €</label>
+                            <input type="number" id="manual-price-scv_us" step="0.001">
+                        </div>
+                        <div class="mini-form-group">
+                            <label>ZPRX (EU SCV) €</label>
+                            <input type="number" id="manual-price-scv_eu" step="0.001">
+                        </div>
+                        <div class="mini-form-group">
                             <label>Overnight €</label>
                             <input type="number" id="manual-price-overnight" step="0.001">
                         </div>
@@ -1019,7 +1795,7 @@
                     <h3 style="margin: 0; font-size: 1.1rem; color: var(--accent);">Riparto Consigliato</h3>
                     <div style="display: flex; align-items: center; gap: 12px;">
                         <span id="pac-last-update-s3" style="font-size: 0.7rem; color: var(--text-muted); font-family: var(--mono);"></span>
-                        <button id="btn-refresh-pac-prices-s3" class="btn-icon-mini" title="Aggiorna Prezzi via AI">↻</button>
+                        <button id="btn-refresh-pac-prices-s3" class="btn-icon-mini" title="Aggiorna Prezzi">↻</button>
                     </div>
                 </div>
                 <div class="ai-insight-card">
@@ -1043,6 +1819,18 @@
                         <div class="mini-form-group">
                             <label>Bond €</label>
                             <input type="number" id="s3-price-bond" step="0.001">
+                        </div>
+                        <div class="mini-form-group">
+                            <label>VHYA €</label>
+                            <input type="number" id="s3-price-dividend" step="0.001">
+                        </div>
+                        <div class="mini-form-group">
+                            <label>ZPRV €</label>
+                            <input type="number" id="s3-price-scv_us" step="0.001">
+                        </div>
+                        <div class="mini-form-group">
+                            <label>ZPRX €</label>
+                            <input type="number" id="s3-price-scv_eu" step="0.001">
                         </div>
                         <div class="mini-form-group">
                             <label>Overnight €</label>
@@ -1069,6 +1857,18 @@
                     <div class="mini-form-group">
                         <label>Comm. Bo €</label>
                         <input type="number" id="s3-comm-bond" step="0.1" value="0">
+                    </div>
+                    <div class="mini-form-group">
+                        <label>Comm. VHYA €</label>
+                        <input type="number" id="s3-comm-dividend" step="0.1" value="0">
+                    </div>
+                    <div class="mini-form-group">
+                        <label>Comm. ZPRV €</label>
+                        <input type="number" id="s3-comm-scv_us" step="0.1" value="0">
+                    </div>
+                    <div class="mini-form-group">
+                        <label>Comm. ZPRX €</label>
+                        <input type="number" id="s3-comm-scv_eu" step="0.1" value="0">
                     </div>
                     <div class="mini-form-group">
                         <label>Comm. Ov €</label>
@@ -1157,8 +1957,11 @@
                         <div>
                             <label style="font-size: 0.68rem; color: var(--text-dim); text-transform: uppercase; display: block; margin-bottom: 3px;">Seleziona Categoria</label>
                             <select id="select-new-asset-id" style="width: 100%; padding: 8px; background: #0d0f18; color: #fff; border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; font-size: 0.85rem; outline: none;">
-                                <option value="equity">Equity (Azionario Global)</option>
-                                <option value="smallcap">SmallCap (Piccole Imprese)</option>
+                                <option value="equity">Equity (Azionario Globale VWCE)</option>
+                                <option value="smallcap">Vanguard FTSE Global All-Cap (VALL)</option>
+                                <option value="dividend">Vanguard All-World High Dividend (VHYA)</option>
+                                <option value="scv_us">SPDR MSCI USA Small Cap Value (ZPRV)</option>
+                                <option value="scv_eu">SPDR MSCI Europe Small Cap Value (ZPRX)</option>
                                 <option value="bond">Bond (Obbligazionario)</option>
                                 <option value="overnight">Overnight (Liquidità Remunerata)</option>
                                 <option value="gold">Gold (Oro Fisico ETC)</option>
@@ -1186,6 +1989,79 @@
             <div class="modal-actions">
                 <button id="btn-salva-portfolio" class="btn-primary-neon" style="margin-top:0; width: 100%;">Salva Portafoglio</button>
             </div>
+        </div>
+    </div>
+
+    <!-- Modal Vendi Quote ETF -->
+    <div id="modal-sell-order" class="modal-overlay hidden">
+        <div class="modal-content glass-panel-modal" style="max-width: 540px;">
+            <button id="close-sell-modal" class="close-btn">&times;</button>
+            <div class="modal-header" style="margin-bottom: 1.25rem;">
+                <h2 style="color: #ef4444; display:flex; align-items:center; gap:8px;">
+                    <span>🔴</span> Vendi Quote ETF
+                </h2>
+                <div class="step-indicator">Registra vendita quote, ricalcola le quantità e accredita il netto incassato</div>
+            </div>
+
+            <form id="sell-order-form" style="display:flex; flex-direction:column; gap:1rem;">
+                <!-- Broker Selector -->
+                <div>
+                    <label style="font-size:0.75rem; color:var(--text-dim); text-transform:uppercase; font-weight:700; display:block; margin-bottom:6px;">Seleziona Broker / Conto *</label>
+                    <select id="sell-broker-select" style="width:100%; padding:10px; background:#0d0f18; color:#fff; border:1px solid rgba(255,255,255,0.15); border-radius:8px; font-size:0.9rem; outline:none; font-family:var(--sans);">
+                        <option value="bpm">🏛️ Portafoglio BPM</option>
+                        <option value="traderepublic">📈 Trade Republic</option>
+                    </select>
+                </div>
+
+                <!-- Asset / ETF Selector -->
+                <div>
+                    <label style="font-size:0.75rem; color:var(--text-dim); text-transform:uppercase; font-weight:700; display:block; margin-bottom:6px;">Seleziona ETF da Vendere *</label>
+                    <select id="sell-asset-select" style="width:100%; padding:10px; background:#0d0f18; color:#fff; border:1px solid rgba(255,255,255,0.15); border-radius:8px; font-size:0.9rem; outline:none; font-family:var(--sans);">
+                        <option value="equity">🌐 Azionario Globale (VWCE)</option>
+                        <option value="smallcap">🌐 Vanguard FTSE Global All-Cap (VALL)</option>
+                        <option value="dividend">💰 Vanguard High Dividend (VHYA)</option>
+                        <option value="scv_us">🇺🇸 SPDR MSCI USA Small Cap Value (ZPRV)</option>
+                        <option value="scv_eu">🇪🇺 SPDR MSCI Europe Small Cap Value (ZPRX)</option>
+                        <option value="bond">💶 Obbligazionario (AGGH)</option>
+                        <option value="overnight">⚡ Liquidità Remunerata (XEON)</option>
+                        <option value="gold">🪙 Oro Fisico (SGLD)</option>
+                    </select>
+                </div>
+
+                <!-- Position Summary Box -->
+                <div id="sell-position-info" style="padding:12px; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.3); border-radius:10px; font-size:0.85rem; color:#cbd5e1; font-family:var(--mono);">
+                    Quote possedute: <strong id="sell-info-lots" style="color:#fff;">0</strong> · PMC: <strong id="sell-info-pmc" style="color:#fff;">€0,00</strong> · Valore stimato: <strong id="sell-info-val" style="color:#10b981;">€0,00</strong>
+                </div>
+
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+                    <div>
+                        <label style="font-size:0.75rem; color:#10b981; text-transform:uppercase; font-weight:700; display:block; margin-bottom:6px;">Importo Netto Incassato (€) *</label>
+                        <input type="number" id="sell-input-net-amount" step="0.01" min="0.01" placeholder="es. 1500.00" required style="width:100%; padding:10px; background:rgba(0,0,0,0.3); color:#10b981; border:1px solid rgba(16,185,129,0.4); border-radius:8px; font-size:0.95rem; font-weight:700; outline:none; font-family:var(--mono);">
+                        <span style="font-size:0.68rem; color:var(--text-dim); margin-top:3px; display:block;">Inserisci l'importo totale netto incassato</span>
+                    </div>
+                    <div>
+                        <label style="font-size:0.75rem; color:var(--text-dim); text-transform:uppercase; font-weight:700; display:block; margin-bottom:6px;">Quote da Vendere (Calcolo Auto)</label>
+                        <input type="number" id="sell-input-lots" step="0.001" min="0.001" placeholder="Auto da prezzo borsa" style="width:100%; padding:10px; background:rgba(0,0,0,0.3); color:#fff; border:1px solid rgba(255,255,255,0.15); border-radius:8px; font-size:0.95rem; outline:none; font-family:var(--mono);">
+                        <span style="font-size:0.68rem; color:var(--text-dim); margin-top:3px; display:block;">Calcolato in automatico dal prezzo borsa</span>
+                    </div>
+                </div>
+
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+                    <div>
+                        <label style="font-size:0.75rem; color:var(--text-dim); text-transform:uppercase; font-weight:700; display:block; margin-bottom:6px;">Mese Operazione *</label>
+                        <input type="text" id="sell-input-month" placeholder="es. Settembre 2026" style="width:100%; padding:10px; background:rgba(0,0,0,0.3); color:#fff; border:1px solid rgba(255,255,255,0.15); border-radius:8px; font-size:0.9rem; outline:none;">
+                    </div>
+                    <div>
+                        <label style="font-size:0.75rem; color:var(--text-dim); text-transform:uppercase; font-weight:700; display:block; margin-bottom:6px;">Note / Causale</label>
+                        <input type="text" id="sell-input-note" placeholder="es. Ribilanciamento o incasso" style="width:100%; padding:10px; background:rgba(0,0,0,0.3); color:#fff; border:1px solid rgba(255,255,255,0.15); border-radius:8px; font-size:0.9rem; outline:none;">
+                    </div>
+                </div>
+
+                <div style="margin-top:1rem; display:flex; justify-content:flex-end; gap:10px;">
+                    <button type="button" id="btn-cancel-sell" style="padding:10px 18px; background:rgba(255,255,255,0.06); color:var(--text-dim); border:none; border-radius:8px; cursor:pointer; font-weight:700;">Annulla</button>
+                    <button type="submit" id="btn-confirm-sell" style="padding:10px 20px; background:linear-gradient(135deg, #ef4444, #dc2626); color:#fff; border:none; border-radius:8px; cursor:pointer; font-weight:700; box-shadow:0 4px 12px rgba(239,68,68,0.3);">🔴 Conferma Vendita</button>
+                </div>
+            </form>
         </div>
     </div>
 
@@ -1382,7 +2258,252 @@
         </div>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script type="module" src="app.js?v=4.6_prerender"></script>
+    <!-- ════════════════════════════════════════════════════════════════ -->
+    <!-- ODUS-IA PREMIUM CUSTOM DIALOGS & NOTIFICATION SYSTEM           -->
+    <!-- ════════════════════════════════════════════════════════════════ -->
+
+    <!-- Modal Conferma Globale Personalizzata (Sostituto di confirm) -->
+    <div id="custom-confirm-modal" class="modal-overlay hidden" style="z-index: 10000;">
+        <div class="modal-content glass-panel-modal custom-dialog-box" style="max-width: 540px; padding: 28px 32px; border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 32px 80px rgba(0,0,0,0.7), 0 0 40px rgba(99,102,241,0.15);">
+            <button id="custom-confirm-close" class="close-btn" title="Chiudi">&times;</button>
+            <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 20px;">
+                <div id="custom-confirm-icon-box" class="custom-dialog-icon-box" style="width: 52px; height: 52px; border-radius: 14px; background: rgba(16,185,129,0.15); border: 1px solid rgba(16,185,129,0.3); display: flex; align-items: center; justify-content: center; font-size: 1.6rem; flex-shrink: 0;">
+                    🇮🇹
+                </div>
+                <div>
+                    <span id="custom-confirm-badge" class="custom-dialog-badge" style="display: inline-block; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #10b981; background: rgba(16,185,129,0.12); border: 1px solid rgba(16,185,129,0.25); padding: 3px 10px; border-radius: 20px; margin-bottom: 4px;">
+                        CONTO BPM
+                    </span>
+                    <h3 id="custom-confirm-title" style="margin: 0; font-size: 1.25rem; font-weight: 800; color: #fff; letter-spacing: -0.3px;">
+                        Conferma Operazione
+                    </h3>
+                </div>
+            </div>
+
+            <div id="custom-confirm-body" class="custom-dialog-body" style="font-size: 0.92rem; color: #cbd5e1; line-height: 1.55; margin-bottom: 24px;">
+                <!-- Popolato dinamicamente da showAppConfirm -->
+            </div>
+
+            <div class="modal-footer" style="display: flex; gap: 12px; justify-content: flex-end; margin-top: 0; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.06);">
+                <button id="custom-confirm-btn-cancel" class="btn-secondary" style="flex: 1; padding: 12px 18px; border-radius: 10px; font-weight: 600; cursor: pointer;">
+                    Annulla
+                </button>
+                <button id="custom-confirm-btn-ok" class="btn-primary-neon" style="flex: 1.5; padding: 12px 18px; border-radius: 10px; font-weight: 700; cursor: pointer; background: linear-gradient(135deg, #10b981, #059669); border-color: #10b981; margin: 0; box-shadow: 0 4px 16px rgba(16,185,129,0.35);">
+                    Conferma
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Avviso Globale Personalizzato (Sostituto di alert per dialoghi ricchi) -->
+    <div id="custom-alert-modal" class="modal-overlay hidden" style="z-index: 10000;">
+        <div class="modal-content glass-panel-modal custom-dialog-box" style="max-width: 480px; text-align: center; padding: 32px 36px; border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 32px 80px rgba(0,0,0,0.7);">
+            <div id="custom-alert-icon-box" class="custom-dialog-icon-box" style="width: 58px; height: 58px; margin: 0 auto 16px auto; border-radius: 16px; background: rgba(99,102,241,0.15); border: 1px solid rgba(99,102,241,0.3); display: flex; align-items: center; justify-content: center; font-size: 1.85rem;">
+                ℹ️
+            </div>
+            <h3 id="custom-alert-title" style="margin: 0 0 10px 0; font-size: 1.3rem; font-weight: 800; color: #fff;">
+                Avviso
+            </h3>
+            <div id="custom-alert-body" class="custom-dialog-body" style="font-size: 0.92rem; color: #cbd5e1; line-height: 1.55; margin-bottom: 24px; text-align: left;">
+                <!-- Popolato dinamicamente da showAppAlert -->
+            </div>
+            <div class="modal-footer" style="display: flex; justify-content: center; margin-top: 0;">
+                <button id="custom-alert-btn-ok" class="btn-primary-neon" style="min-width: 150px; padding: 12px 28px; border-radius: 10px; font-weight: 700; cursor: pointer; margin: 0;">
+                    Ho Capito
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ════════════════════════════════════════════════════════════════ -->
+    <!-- MODAL MODIFICA INVESTIMENTO / LINK REPORT (PORTFOLIO.JSON)      -->
+    <!-- ════════════════════════════════════════════════════════════════ -->
+    <div id="modal-edit-investment" class="modal-overlay hidden" style="z-index: 10000;">
+        <div class="modal-content glass-panel-modal" style="max-width: 580px;">
+            <button id="close-modal-edit-inv" class="close-btn" title="Chiudi finestra">&times;</button>
+            <div class="modal-header" style="margin-bottom: 1.25rem;">
+                <h2 style="display:flex; align-items:center; gap:8px;">
+                    <span>✏️</span> Modifica Investimento
+                </h2>
+                <div class="step-indicator" id="edit-inv-subtitle">Modifica parametri, quote, controvalore e link al report su portfolio.json</div>
+            </div>
+
+            <form id="form-edit-investment" style="display: flex; flex-direction: column; gap: 1rem;">
+                <input type="hidden" id="edit-inv-broker" value="">
+                <input type="hidden" id="edit-inv-key" value="">
+                <input type="hidden" id="edit-inv-section" value="">
+                <input type="hidden" id="edit-inv-dossier" value="">
+                <input type="hidden" id="edit-inv-asset-key" value="">
+
+                <div>
+                    <label style="font-size:0.75rem; color:var(--text-dim); text-transform:uppercase; font-weight:700; display:block; margin-bottom:6px;">Nome Strumento / Titolo *</label>
+                    <input type="text" id="edit-inv-name" required style="width:100%; padding:10px; background:#0d0f18; color:#fff; border:1px solid rgba(255,255,255,0.15); border-radius:8px; font-size:0.9rem; outline:none;">
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                    <div>
+                        <label style="font-size:0.75rem; color:var(--text-dim); text-transform:uppercase; font-weight:700; display:block; margin-bottom:6px;">Codice ISIN</label>
+                        <input type="text" id="edit-inv-isin" style="width:100%; padding:10px; background:#0d0f18; color:#fff; border:1px solid rgba(255,255,255,0.15); border-radius:8px; font-size:0.85rem; font-family:var(--mono); outline:none;">
+                    </div>
+                    <div>
+                        <label style="font-size:0.75rem; color:var(--text-dim); text-transform:uppercase; font-weight:700; display:block; margin-bottom:6px;">Gestore / Sezione</label>
+                        <input type="text" id="edit-inv-broker-display" readonly disabled style="width:100%; padding:10px; background:rgba(255,255,255,0.05); color:var(--text-dim); border:1px solid rgba(255,255,255,0.1); border-radius:8px; font-size:0.85rem; font-weight:700; outline:none;">
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                    <div id="group-edit-inv-lots">
+                        <label id="label-edit-inv-lots" style="font-size:0.75rem; color:var(--text-dim); text-transform:uppercase; font-weight:700; display:block; margin-bottom:6px;">Quote Possedute / Nominale</label>
+                        <input type="number" id="edit-inv-lots" step="any" style="width:100%; padding:10px; background:#0d0f18; color:#fff; border:1px solid rgba(255,255,255,0.15); border-radius:8px; font-size:0.9rem; font-family:var(--mono); outline:none;">
+                    </div>
+                    <div>
+                        <label id="label-edit-inv-pmc" style="font-size:0.75rem; color:var(--text-dim); text-transform:uppercase; font-weight:700; display:block; margin-bottom:6px;">Prezzo Medio Carico (€)</label>
+                        <input type="number" id="edit-inv-pmc" step="any" style="width:100%; padding:10px; background:#0d0f18; color:#fff; border:1px solid rgba(255,255,255,0.15); border-radius:8px; font-size:0.9rem; font-family:var(--mono); outline:none;">
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                    <div>
+                        <label style="font-size:0.75rem; color:var(--text-dim); text-transform:uppercase; font-weight:700; display:block; margin-bottom:6px;">Controvalore Attuale (€)</label>
+                        <input type="number" id="edit-inv-value" step="any" style="width:100%; padding:10px; background:#0d0f18; color:#10b981; font-weight:700; border:1px solid rgba(16,185,129,0.3); border-radius:8px; font-size:0.95rem; font-family:var(--mono); outline:none;">
+                    </div>
+                    <div>
+                        <label style="font-size:0.75rem; color:var(--text-dim); text-transform:uppercase; font-weight:700; display:block; margin-bottom:6px;">Prezzo / NAV Unitario (€)</label>
+                        <input type="number" id="edit-inv-price" step="any" style="width:100%; padding:10px; background:#0d0f18; color:#fff; border:1px solid rgba(255,255,255,0.15); border-radius:8px; font-size:0.9rem; font-family:var(--mono); outline:none;">
+                    </div>
+                </div>
+
+                <div>
+                    <label style="font-size:0.75rem; color:#818cf8; text-transform:uppercase; font-weight:700; display:flex; align-items:center; gap:6px; margin-bottom:6px;">
+                        <span>📄</span> Link al Report / Rendiconto (URL Web, PDF, Drive o Notion)
+                    </label>
+                    <input type="url" id="edit-inv-report-url" placeholder="https://drive.google.com/... oppure https://notion.so/..." style="width:100%; padding:10px; background:#0d0f18; color:#818cf8; border:1px solid rgba(99,102,241,0.35); border-radius:8px; font-size:0.85rem; outline:none; font-family:var(--mono);">
+                    <span style="font-size:0.72rem; color:var(--text-dim); margin-top:4px; display:block;">Se inserito, nella tabella principale comparirà l'icona 📄 cliccabile direttamente.</span>
+                </div>
+
+                <div>
+                    <label style="font-size:0.75rem; color:var(--text-dim); text-transform:uppercase; font-weight:700; display:block; margin-bottom:6px;">Note Aggiuntive</label>
+                    <input type="text" id="edit-inv-notes" placeholder="es. Pac Fidelity, deducibile, orizzonte 10 anni..." style="width:100%; padding:10px; background:#0d0f18; color:#fff; border:1px solid rgba(255,255,255,0.15); border-radius:8px; font-size:0.85rem; outline:none;">
+                </div>
+
+                <div class="modal-footer" style="display:flex; gap:12px; margin-top:10px;">
+                    <button type="button" id="btn-cancel-edit-investment" class="btn-secondary" style="flex:1;">Annulla</button>
+                    <button type="submit" id="btn-save-edit-investment" class="btn-primary-neon" style="flex:2; margin:0; background:linear-gradient(135deg, #10b981, #059669); border-color:#10b981;">
+                        💾 Salva su portfolio.json
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ════════════════════════════════════════════════════════════════ -->
+    <!-- MODAL AGGIORNAMENTO RAPIDO SALDO ALLIANZ                        -->
+    <!-- ════════════════════════════════════════════════════════════════ -->
+    <div id="modal-allianz-quick-update" class="modal-overlay hidden" style="z-index: 10000;">
+        <div class="modal-content glass-panel-modal" style="max-width: 480px;">
+            <button id="close-modal-allianz-quick" class="close-btn">&times;</button>
+            <div class="modal-header" style="margin-bottom: 1.25rem;">
+                <h2 style="display:flex; align-items:center; gap:8px;">
+                    <span>⚡</span> Aggiornamento Rapido Allianz
+                </h2>
+                <div class="step-indicator">Inserisci il controvalore totale letto dall'app Allianz Bank: il sistema ricalcola i pesi e i valori dei 5 fondi in automatico.</div>
+            </div>
+
+            <form id="form-allianz-quick-update" style="display:flex; flex-direction:column; gap:1.25rem;">
+                <div style="background:rgba(14,165,233,0.08); border:1px solid rgba(14,165,233,0.25); border-radius:12px; padding:12px;">
+                    <label for="allianz-quick-dossier-select" style="font-size:0.75rem; color:#38bdf8; font-weight:700; text-transform:uppercase; margin-bottom:6px; display:block;">Dossier da Aggiornare</label>
+                    <select id="allianz-quick-dossier-select" style="width:100%; padding:8px 12px; background:#0d0f18; color:#fff; border:1px solid rgba(14,165,233,0.4); border-radius:8px; font-size:0.95rem; font-weight:700; outline:none; margin-bottom:8px; cursor:pointer;">
+                        <option value="challenge_pro">DARTA CHALLENGE PRO (Multiramo CHP)</option>
+                        <option value="fidelity">561827 - FIDELITY (PIC)</option>
+                        <option value="pension_fund">FONDO PENSIONE APERTO ALLIANZ INSIEME</option>
+                        <option value="all">Totale Consolidato Allianz Wealth</option>
+                    </select>
+                    <div style="font-size:0.78rem; color:var(--text-dim); margin-top:4px;">Controvalore attuale registrato: <strong id="allianz-quick-current-display" style="color:#10b981; font-family:var(--mono);">€ 36.824,09</strong></div>
+                </div>
+
+                <div>
+                    <label style="font-size:0.75rem; color:var(--text-dim); text-transform:uppercase; font-weight:700; display:block; margin-bottom:6px;">Nuovo Controvalore Totale (€) *</label>
+                    <div class="input-with-icon" style="position:relative;">
+                        <span style="position:absolute; left:12px; top:50%; transform:translateY(-50%); color:#38bdf8; font-weight:700; font-size:1.1rem;">€</span>
+                        <input type="number" id="allianz-quick-new-total" step="0.01" required placeholder="es. 36824.09" style="width:100%; padding:12px 14px 12px 36px; background:#0d0f18; color:#fff; border:1px solid rgba(14,165,233,0.4); border-radius:10px; font-size:1.2rem; font-weight:800; font-family:var(--mono); outline:none;">
+                    </div>
+                    <span id="allianz-quick-note" style="font-size:0.72rem; color:var(--text-dim); margin-top:4px; display:block;">I comparti e le linee interne verranno proporzionati in base ai pesi effettivi.</span>
+                </div>
+
+                <div class="modal-footer" style="display:flex; gap:12px; margin-top:10px;">
+                    <button type="button" id="btn-cancel-allianz-quick" class="btn-secondary" style="flex:1;">Annulla</button>
+                    <button type="submit" id="btn-confirm-allianz-quick" class="btn-primary-neon" style="flex:2; margin:0; background:linear-gradient(135deg, #0284c7, #0ea5e9); border-color:#0ea5e9;">
+                        ⚡ Ricalcola e Salva
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ════════════════════════════════════════════════════════════════ -->
+    <!-- MODAL AGGIUNGI QUOTA TFR / VERSAMENTO FONDO PENSIONE           -->
+    <!-- ════════════════════════════════════════════════════════════════ -->
+    <div id="modal-pension-tfr-contribution" class="modal-overlay hidden" style="z-index: 10000;">
+        <div class="modal-content glass-panel-modal" style="max-width: 500px;">
+            <button id="close-modal-pension-tfr" class="close-btn">&times;</button>
+            <div class="modal-header" style="margin-bottom: 1.25rem;">
+                <h2 style="display:flex; align-items:center; gap:8px;">
+                    <span id="pension-modal-icon">🏢</span> <span id="pension-modal-title">Aggiungi Quota TFR Fondo Pensione</span>
+                </h2>
+                <div class="step-indicator">Registra una nuova quota TFR aziendale o un versamento personale: la base versata viene incrementata e gli interessi maturati ricalcolati in tempo reale.</div>
+            </div>
+
+            <form id="form-pension-tfr-contribution" style="display:flex; flex-direction:column; gap:1.25rem;">
+                <div style="background:rgba(245,158,11,0.08); border:1px solid rgba(245,158,11,0.25); border-radius:12px; padding:12px;">
+                    <label for="pension-contrib-type" style="font-size:0.75rem; color:#f59e0b; font-weight:700; text-transform:uppercase; margin-bottom:6px; display:block;">Tipologia di Contributo</label>
+                    <select id="pension-contrib-type" style="width:100%; padding:9px 12px; background:#0d0f18; color:#fff; border:1px solid rgba(245,158,11,0.4); border-radius:8px; font-size:0.95rem; font-weight:700; outline:none; cursor:pointer;">
+                        <option value="tfr">🏢 Quota TFR (Trattamento Fine Rapporto Aziendale)</option>
+                        <option value="voluntary">👤 Versamento Volontario Personale (Deducibile IRPEF 43%)</option>
+                    </select>
+                    <div id="pension-contrib-desc" style="font-size:0.75rem; color:var(--text-dim); margin-top:6px; line-height:1.4;">
+                        Il TFR versato dall'azienda gode di tassazione agevolata al 9-15% a scadenza ed è esente dall'imposta sui capital gain ordinari del 26%.
+                    </div>
+                </div>
+
+                <div>
+                    <label style="font-size:0.75rem; color:var(--text-dim); text-transform:uppercase; font-weight:700; display:block; margin-bottom:6px;">Importo Versamento (€) *</label>
+                    <div class="input-with-icon" style="position:relative;">
+                        <span style="position:absolute; left:12px; top:50%; transform:translateY(-50%); color:#f59e0b; font-weight:700; font-size:1.1rem;">€</span>
+                        <input type="number" id="pension-contrib-amount" step="0.01" min="0.01" required placeholder="es. 1500.00" style="width:100%; padding:12px 14px 12px 36px; background:#0d0f18; color:#fff; border:1px solid rgba(245,158,11,0.4); border-radius:10px; font-size:1.2rem; font-weight:800; font-family:var(--mono); outline:none;">
+                    </div>
+                </div>
+
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+                    <div>
+                        <label style="font-size:0.75rem; color:var(--text-dim); text-transform:uppercase; font-weight:700; display:block; margin-bottom:6px;">Data Contributo</label>
+                        <input type="date" id="pension-contrib-date" style="width:100%; padding:10px; background:#0d0f18; color:#fff; border:1px solid rgba(255,255,255,0.15); border-radius:8px; font-size:0.85rem; outline:none;">
+                    </div>
+                    <div>
+                        <label style="font-size:0.75rem; color:var(--text-dim); text-transform:uppercase; font-weight:700; display:block; margin-bottom:6px;">Nota / Competenza</label>
+                        <input type="text" id="pension-contrib-note" placeholder="es. Quota TFR 2026..." style="width:100%; padding:10px; background:#0d0f18; color:#fff; border:1px solid rgba(255,255,255,0.15); border-radius:8px; font-size:0.85rem; outline:none;">
+                    </div>
+                </div>
+
+                <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:8px; padding:10px; display:flex; align-items:center; gap:10px;">
+                    <input type="checkbox" id="pension-contrib-update-total" checked style="width:18px; height:18px; accent-color:#f59e0b; cursor:pointer;">
+                    <label for="pension-contrib-update-total" style="font-size:0.78rem; color:#cbd5e1; cursor:pointer; margin:0;">
+                        Incrementa anche il <strong>Controvalore Totale del Fondo</strong> dell'importo versato
+                    </label>
+                </div>
+
+                <div class="modal-footer" style="display:flex; gap:12px; margin-top:10px;">
+                    <button type="button" id="btn-cancel-pension-contrib" class="btn-secondary" style="flex:1;">Annulla</button>
+                    <button type="submit" id="btn-confirm-pension-contrib" class="btn-primary-neon" style="flex:2; margin:0; background:linear-gradient(135deg, #d97706, #f59e0b); border-color:#f59e0b;">
+                        💾 Registra Quota &amp; Ricalcola
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Container Notifiche Toast Floating -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script type="module" src="app.js?v=6.1_fid_dividend"></script>
 </body>
 </html>

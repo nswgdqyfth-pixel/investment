@@ -4,7 +4,7 @@
       "id": "acc_bpm",
       "name": "BPM",
       "institutionType": "BANK",
-      "icon": "fa-building-columns",
+      "icon": "🏛️",
       "color": "#10b981",
       "wallets": [
         {
@@ -12,7 +12,7 @@
           "accountId": "acc_bpm",
           "name": "Conto Principale",
           "type": "STANDARD",
-          "balance": 7922,
+          "balance": 4520,
           "interestRate": 0,
           "isTaxDeductible": false
         },
@@ -21,7 +21,7 @@
           "accountId": "acc_bpm",
           "name": "Carta di Credito BPM",
           "type": "CREDIT_CARD",
-          "balance": -2000,
+          "balance": -5800,
           "billingDay": 15,
           "interestRate": 0,
           "isTaxDeductible": false
@@ -29,28 +29,20 @@
       ]
     },
     {
-      "id": "acc_revolut",
-      "name": "Revolut",
+      "id": "acc_bbva",
+      "name": "BBVA",
       "institutionType": "BANK",
-      "icon": "fa-credit-card",
-      "color": "#3b82f6",
+      "icon": "💎",
+      "color": "#0284c7",
       "wallets": [
         {
-          "id": "w_revolut_main",
-          "accountId": "acc_revolut",
-          "name": "Conto Principale",
-          "type": "STANDARD",
-          "balance": 838,
-          "interestRate": 0,
-          "isTaxDeductible": false
-        },
-        {
-          "id": "w_revolut_savings",
-          "accountId": "acc_revolut",
-          "name": "Conto Deposito (2.25%)",
-          "type": "SAVINGS",
-          "balance": 31023.62,
-          "interestRate": 2.25,
+          "id": "w_bbva_main",
+          "accountId": "acc_bbva",
+          "name": "Conto Corrente Remunerato (4.0%)",
+          "type": "STANDARD_SAVINGS",
+          "balance": 65286,
+          "interestRate": 4,
+          "promoMonths": 6,
           "isTaxDeductible": false
         }
       ]
@@ -59,33 +51,78 @@
       "id": "acc_traderepublic",
       "name": "Trade Republic",
       "institutionType": "BROKER",
-      "icon": "fa-chart-line",
+      "icon": "📈",
       "color": "#8b5cf6",
       "wallets": [
         {
           "id": "w_tr_main",
           "accountId": "acc_traderepublic",
-          "name": "Conto Remunerato (3.0%)",
+          "name": "Conto Remunerato (2.5%)",
           "type": "STANDARD_SAVINGS",
-          "balance": 49253.29,
-          "interestRate": 3,
+          "balance": 16215.66,
+          "interestRate": 2.5,
+          "isTaxDeductible": false
+        }
+      ]
+    },
+    {
+      "id": "acc_revolut",
+      "name": "Revolut",
+      "institutionType": "BANK",
+      "icon": "💳",
+      "color": "#3b82f6",
+      "wallets": [
+        {
+          "id": "w_revolut_main",
+          "accountId": "acc_revolut",
+          "name": "Conto Principale",
+          "type": "STANDARD",
+          "balance": 279.62,
+          "interestRate": 0,
+          "isTaxDeductible": false
+        },
+        {
+          "id": "w_revolut_savings",
+          "accountId": "acc_revolut",
+          "name": "Conto Deposito (2.5%)",
+          "type": "SAVINGS",
+          "balance": 0,
+          "interestRate": 2.5,
+          "isTaxDeductible": false
+        }
+      ]
+    },
+    {
+      "id": "acc_allianz_bank",
+      "name": "Allianz Bank",
+      "institutionType": "BANK",
+      "icon": "🏦",
+      "color": "#003781",
+      "wallets": [
+        {
+          "id": "w_allianz_main",
+          "accountId": "acc_allianz_bank",
+          "name": "Conto Corrente",
+          "type": "STANDARD",
+          "balance": 215,
+          "interestRate": 0,
           "isTaxDeductible": false
         }
       ]
     },
     {
       "id": "acc_pension",
-      "name": "Fondo Pensione",
+      "name": "Fondo Pensione Allianz Insieme",
       "institutionType": "PENSION",
-      "icon": "fa-piggy-bank",
+      "icon": "🛡️",
       "color": "#f59e0b",
       "wallets": [
         {
           "id": "w_pension_main",
           "accountId": "acc_pension",
-          "name": "Fondo Pensione Complementare",
+          "name": "Fondo Pensione Allianz Insieme",
           "type": "PENSION_FUND",
-          "balance": 2500,
+          "balance": 5300,
           "interestRate": 0,
           "isTaxDeductible": true,
           "annualTaxDeductionLimit": 5300
@@ -93,5 +130,1534 @@
       ]
     }
   ],
-  "transactions": []
+  "transactions": [
+    {
+      "id": "tx_balance_adjustment_1788274324910",
+      "walletId": "w_bpm_main",
+      "amount": 9410,
+      "type": "BALANCE_ADJUSTMENT",
+      "date": "2026-09-01T14:52:04.910Z",
+      "note": "Rettifica saldo contabile"
+    },
+    {
+      "id": "tx_1788274344436_out",
+      "walletId": "w_bpm_card",
+      "destinationWalletId": "w_revolut_main",
+      "amount": -2000,
+      "type": "TRANSFER",
+      "date": "2026-08-01T10:00:00.000Z",
+      "note": "Trasferimento in uscita",
+      "linkedTransactionId": "tx_1788274344436_in"
+    },
+    {
+      "id": "tx_1788274344436_in",
+      "walletId": "w_revolut_main",
+      "sourceWalletId": "w_bpm_card",
+      "amount": 2000,
+      "type": "TRANSFER",
+      "date": "2026-08-01T10:00:00.000Z",
+      "note": "Trasferimento in entrata",
+      "linkedTransactionId": "tx_1788274344436_out"
+    },
+    {
+      "id": "tx_balance_adjustment_1788274358338",
+      "walletId": "w_revolut_main",
+      "amount": -2592,
+      "type": "BALANCE_ADJUSTMENT",
+      "date": "2026-09-01T14:52:38.338Z",
+      "note": "Rettifica saldo contabile"
+    },
+    {
+      "id": "tx_balance_adjustment_1788274379850",
+      "walletId": "w_revolut_savings",
+      "amount": 25000,
+      "type": "BALANCE_ADJUSTMENT",
+      "date": "2026-09-01T14:52:59.850Z",
+      "note": "Rettifica saldo contabile"
+    },
+    {
+      "id": "tx_1788274391925",
+      "walletId": "w_revolut_savings",
+      "amount": 23,
+      "type": "INTEREST",
+      "date": "2026-08-01T10:00:00.000Z",
+      "note": "Cedole BTP / Interessi"
+    },
+    {
+      "id": "tx_1788274418352",
+      "walletId": "w_bpm_main",
+      "amount": -2980,
+      "type": "EXPENSE",
+      "date": "2026-08-01T10:00:00.000Z",
+      "note": ""
+    },
+    {
+      "id": "tx_balance_adjustment_1788274474044",
+      "walletId": "w_tr_main",
+      "amount": 45742.72,
+      "type": "BALANCE_ADJUSTMENT",
+      "date": "2026-09-01T14:54:34.044Z",
+      "note": "Rettifica saldo contabile"
+    },
+    {
+      "id": "tx_1788274480776",
+      "walletId": "w_tr_main",
+      "amount": 16.4,
+      "type": "INTEREST",
+      "date": "2026-08-01T10:00:00.000Z",
+      "note": "Cedole BTP / Interessi"
+    },
+    {
+      "id": "tx_1788274579766",
+      "walletId": "w_bpm_main",
+      "amount": -8,
+      "type": "ACCOUNT_FEE",
+      "date": "2026-08-01T10:00:00.000Z",
+      "note": "Canone Mensile / Annuale Conto"
+    },
+    {
+      "id": "tx_balance_adjustment_1788277064582",
+      "walletId": "w_revolut_savings",
+      "amount": 10,
+      "type": "BALANCE_ADJUSTMENT",
+      "date": "2026-09-01T15:37:44.582Z",
+      "note": "Rettifica saldo contabile"
+    },
+    {
+      "id": "tx_1788290891616",
+      "walletId": "w_revolut_main",
+      "amount": 1230,
+      "type": "INCOME",
+      "date": "2026-09-01T10:00:00.000Z",
+      "note": ""
+    },
+    {
+      "id": "tx_1788290899994_out",
+      "walletId": "w_revolut_main",
+      "destinationWalletId": "w_revolut_savings",
+      "amount": -1000,
+      "type": "TRANSFER",
+      "date": "2026-09-01T10:00:00.000Z",
+      "note": "Trasferimento in uscita",
+      "linkedTransactionId": "tx_1788290899994_in"
+    },
+    {
+      "id": "tx_1788290899994_in",
+      "walletId": "w_revolut_savings",
+      "sourceWalletId": "w_revolut_main",
+      "amount": 1000,
+      "type": "TRANSFER",
+      "date": "2026-09-01T10:00:00.000Z",
+      "note": "Trasferimento in entrata",
+      "linkedTransactionId": "tx_1788290899994_out"
+    },
+    {
+      "id": "tx_1789579939723_out",
+      "walletId": "w_tr_main",
+      "destinationWalletId": "w_pac_main",
+      "amount": -1000,
+      "type": "TRANSFER",
+      "date": "2026-09-16T17:32:19.723Z",
+      "note": "Ordine PAC (TRADEREPUBLIC)",
+      "linkedTransactionId": "tx_1789579939723_in"
+    },
+    {
+      "id": "tx_1789579939723_in",
+      "walletId": "w_pac_main",
+      "sourceWalletId": "w_tr_main",
+      "amount": 1000,
+      "type": "TRANSFER",
+      "date": "2026-09-16T17:32:19.723Z",
+      "note": "Ordine PAC (TRADEREPUBLIC)",
+      "linkedTransactionId": "tx_1789579939723_out"
+    },
+    {
+      "id": "tx_1789580532293",
+      "walletId": "w_bpm_main",
+      "amount": -8,
+      "type": "ACCOUNT_FEE",
+      "date": "2026-09-16T10:00:00.000Z",
+      "note": ""
+    },
+    {
+      "id": "tx_1789580549977",
+      "walletId": "w_bpm_main",
+      "amount": -250,
+      "type": "EXPENSE",
+      "date": "2026-09-16T10:00:00.000Z",
+      "note": ""
+    },
+    {
+      "id": "tx_1789580565293",
+      "walletId": "w_bpm_card",
+      "amount": -350,
+      "type": "EXPENSE",
+      "date": "2026-09-16T10:00:00.000Z",
+      "note": ""
+    },
+    {
+      "id": "tx_1789653251812",
+      "walletId": "w_bpm_card",
+      "amount": -400,
+      "type": "EXPENSE",
+      "date": "2026-09-17T10:00:00.000Z",
+      "note": ""
+    },
+    {
+      "id": "tx_1789660220435_out",
+      "walletId": "w_revolut_savings",
+      "destinationWalletId": "w_revolut_main",
+      "amount": -1000,
+      "type": "TRANSFER",
+      "date": "2026-09-17T10:00:00.000Z",
+      "note": "Trasferimento in uscita",
+      "linkedTransactionId": "tx_1789660220435_in"
+    },
+    {
+      "id": "tx_1789660220435_in",
+      "walletId": "w_revolut_main",
+      "sourceWalletId": "w_revolut_savings",
+      "amount": 1000,
+      "type": "TRANSFER",
+      "date": "2026-09-17T10:00:00.000Z",
+      "note": "Trasferimento in entrata",
+      "linkedTransactionId": "tx_1789660220435_out"
+    },
+    {
+      "id": "tx_1790320571122",
+      "walletId": "w_bpm_main",
+      "amount": 3900,
+      "type": "INCOME",
+      "date": "2026-09-25T10:00:00.000Z",
+      "note": ""
+    },
+    {
+      "id": "tx_1790320584093",
+      "walletId": "w_revolut_main",
+      "amount": 1700,
+      "type": "INCOME",
+      "date": "2026-09-25T10:00:00.000Z",
+      "note": ""
+    },
+    {
+      "id": "tx_1790320772316",
+      "walletId": "w_revolut_main",
+      "amount": -1700,
+      "type": "EXPENSE",
+      "date": "2026-09-25T10:00:00.000Z",
+      "note": ""
+    },
+    {
+      "id": "tx_1790320856358",
+      "walletId": "w_tr_main",
+      "amount": -1130,
+      "type": "EXPENSE",
+      "date": "2026-09-25T10:00:00.000Z",
+      "note": ""
+    },
+    {
+      "id": "tx_1790322243662",
+      "walletId": "w_revolut_main",
+      "amount": -495,
+      "type": "EXPENSE",
+      "date": "2026-09-25T10:00:00.000Z",
+      "note": ""
+    },
+    {
+      "id": "tx_1790322379798",
+      "walletId": "w_bpm_main",
+      "amount": -68,
+      "type": "EXPENSE",
+      "date": "2026-09-25T10:00:00.000Z",
+      "note": ""
+    },
+    {
+      "id": "tx_1790323775871",
+      "walletId": "w_revolut_main",
+      "amount": -1000,
+      "type": "EXPENSE",
+      "date": "2026-09-25T10:00:00.000Z",
+      "note": ""
+    },
+    {
+      "id": "tx_1790436602372_out",
+      "walletId": "w_bpm_main",
+      "destinationWalletId": "w_tr_main",
+      "amount": -4500,
+      "type": "TRANSFER",
+      "date": "2026-09-26T10:00:00.000Z",
+      "note": "Trasferimento in uscita",
+      "linkedTransactionId": "tx_1790436602372_in"
+    },
+    {
+      "id": "tx_1790436602372_in",
+      "walletId": "w_tr_main",
+      "sourceWalletId": "w_bpm_main",
+      "amount": 4500,
+      "type": "TRANSFER",
+      "date": "2026-09-26T10:00:00.000Z",
+      "note": "Trasferimento in entrata",
+      "linkedTransactionId": "tx_1790436602372_out"
+    },
+    {
+      "id": "tx_1790436635506",
+      "walletId": "w_tr_main",
+      "amount": -100,
+      "type": "EXPENSE",
+      "date": "2026-09-26T10:00:00.000Z",
+      "note": ""
+    },
+    {
+      "id": "tx_1790496901797",
+      "walletId": "w_tr_main",
+      "amount": -45,
+      "type": "EXPENSE",
+      "date": "2026-09-27T10:00:00.000Z",
+      "note": ""
+    },
+    {
+      "id": "tx_1790577848121_out",
+      "walletId": "w_revolut_savings",
+      "destinationWalletId": "w_revolut_main",
+      "amount": -1000,
+      "type": "TRANSFER",
+      "date": "2026-09-28T10:00:00.000Z",
+      "note": "Trasferimento in uscita",
+      "linkedTransactionId": "tx_1790577848121_in"
+    },
+    {
+      "id": "tx_1790577848121_in",
+      "walletId": "w_revolut_main",
+      "sourceWalletId": "w_revolut_savings",
+      "amount": 1000,
+      "type": "TRANSFER",
+      "date": "2026-09-28T10:00:00.000Z",
+      "note": "Trasferimento in entrata",
+      "linkedTransactionId": "tx_1790577848121_out"
+    },
+    {
+      "id": "tx_1790577854478",
+      "walletId": "w_revolut_main",
+      "amount": -400,
+      "type": "EXPENSE",
+      "date": "2026-09-28T10:00:00.000Z",
+      "note": ""
+    },
+    {
+      "id": "tx_1790578205645",
+      "walletId": "w_bpm_card",
+      "amount": -150,
+      "type": "EXPENSE",
+      "date": "2026-09-28T10:00:00.000Z",
+      "note": ""
+    },
+    {
+      "id": "tx_1790606114035",
+      "walletId": "w_revolut_main",
+      "amount": -450,
+      "type": "EXPENSE",
+      "date": "2026-09-28T10:00:00.000Z",
+      "note": ""
+    },
+    {
+      "id": "tx_1790685809220",
+      "walletId": "w_tr_main",
+      "amount": -40,
+      "type": "EXPENSE",
+      "date": "2026-09-29T10:00:00.000Z",
+      "note": ""
+    },
+    {
+      "id": "tx_1790685884479",
+      "walletId": "w_tr_main",
+      "amount": -40,
+      "type": "EXPENSE",
+      "date": "2026-09-29T10:00:00.000Z",
+      "note": ""
+    },
+    {
+      "id": "tx_1790689191420_out",
+      "walletId": "w_bpm_main",
+      "destinationWalletId": "w_bpm_card",
+      "amount": -2900,
+      "type": "TRANSFER",
+      "date": "2026-09-29T10:00:00.000Z",
+      "note": "Trasferimento in uscita",
+      "linkedTransactionId": "tx_1790689191420_in"
+    },
+    {
+      "id": "tx_1790689191420_in",
+      "walletId": "w_bpm_card",
+      "sourceWalletId": "w_bpm_main",
+      "amount": 2900,
+      "type": "TRANSFER",
+      "date": "2026-09-29T10:00:00.000Z",
+      "note": "Trasferimento in entrata",
+      "linkedTransactionId": "tx_1790689191420_out"
+    },
+    {
+      "id": "tx_1790689441832",
+      "walletId": "w_revolut_savings",
+      "amount": 42,
+      "type": "INTEREST",
+      "date": "2026-09-29T10:00:00.000Z",
+      "note": "Cedole BTP / Interessi"
+    },
+    {
+      "id": "tx_1790772391079",
+      "walletId": "w_bpm_main",
+      "amount": -311,
+      "type": "EXPENSE",
+      "date": "2026-09-30T10:00:00.000Z",
+      "note": ""
+    },
+    {
+      "id": "tx_1790843194764_out",
+      "walletId": "w_revolut_main",
+      "destinationWalletId": "w_revolut_savings",
+      "amount": -1500,
+      "type": "TRANSFER",
+      "date": "2026-10-01T10:00:00.000Z",
+      "note": "Trasferimento in uscita",
+      "linkedTransactionId": "tx_1790843194764_in"
+    },
+    {
+      "id": "tx_1790843194764_in",
+      "walletId": "w_revolut_savings",
+      "sourceWalletId": "w_revolut_main",
+      "amount": 1500,
+      "type": "TRANSFER",
+      "date": "2026-10-01T10:00:00.000Z",
+      "note": "Trasferimento in entrata",
+      "linkedTransactionId": "tx_1790843194764_out"
+    },
+    {
+      "id": "tx_1790843261785",
+      "walletId": "w_tr_main",
+      "amount": -24,
+      "type": "EXPENSE",
+      "date": "2026-10-01T10:00:00.000Z",
+      "note": "taxi"
+    },
+    {
+      "id": "tx_1790844744392",
+      "walletId": "w_tr_main",
+      "amount": 89.37,
+      "type": "INTEREST",
+      "date": "2026-09-30T10:00:00.000Z",
+      "note": "Cedole BTP / Interessi"
+    },
+    {
+      "id": "tx_1791443114339",
+      "walletId": "w_revolut_main",
+      "amount": -350,
+      "type": "EXPENSE",
+      "date": "2026-10-08T10:00:00.000Z",
+      "note": ""
+    },
+    {
+      "id": "tx_1791788725291",
+      "walletId": "w_bpm_main",
+      "amount": 179,
+      "type": "INTEREST",
+      "date": "2026-10-12T10:00:00.000Z",
+      "note": "Cedole BTP / Interessi"
+    },
+    {
+      "id": "tx_1792134752501_out",
+      "walletId": "w_tr_main",
+      "destinationWalletId": "w_pac_main",
+      "amount": -1000,
+      "type": "TRANSFER",
+      "date": "2026-10-16T07:12:32.501Z",
+      "note": "Ordine PAC (TRADEREPUBLIC)",
+      "linkedTransactionId": "tx_1792134752501_in"
+    },
+    {
+      "id": "tx_1792134752501_in",
+      "walletId": "w_pac_main",
+      "sourceWalletId": "w_tr_main",
+      "amount": 1000,
+      "type": "TRANSFER",
+      "date": "2026-10-16T07:12:32.501Z",
+      "note": "Ordine PAC (TRADEREPUBLIC)",
+      "linkedTransactionId": "tx_1792134752501_out"
+    },
+    {
+      "id": "tx_1792250456721_out",
+      "walletId": "w_revolut_savings",
+      "destinationWalletId": "w_bpm_main",
+      "amount": -20000,
+      "type": "TRANSFER",
+      "date": "2026-10-17T10:00:00.000Z",
+      "note": "Trasferimento in uscita",
+      "linkedTransactionId": "tx_1792250456721_in"
+    },
+    {
+      "id": "tx_1792250456721_in",
+      "walletId": "w_bpm_main",
+      "sourceWalletId": "w_revolut_savings",
+      "amount": 20000,
+      "type": "TRANSFER",
+      "date": "2026-10-17T10:00:00.000Z",
+      "note": "Trasferimento in entrata",
+      "linkedTransactionId": "tx_1792250456721_out"
+    },
+    {
+      "id": "tx_1792250464012",
+      "walletId": "w_bpm_main",
+      "amount": 10000,
+      "type": "INCOME",
+      "date": "2026-10-17T10:00:00.000Z",
+      "note": ""
+    },
+    {
+      "id": "tx_btp_purchase_2026_10",
+      "walletId": "w_bpm_main",
+      "amount": -30000,
+      "type": "INVESTMENT",
+      "date": "2026-10-17T10:00:00.000Z",
+      "note": "Acquisto BTP Valore Ottobre 2026 (IT0005735201)"
+    },
+    {
+      "id": "tx_1792252663308",
+      "walletId": "w_revolut_main",
+      "amount": -100,
+      "type": "EXPENSE",
+      "date": "2026-10-17T10:00:00.000Z",
+      "note": ""
+    },
+    {
+      "id": "tx_1792252690767",
+      "walletId": "w_bpm_card",
+      "amount": -37,
+      "type": "EXPENSE",
+      "date": "2026-10-17T10:00:00.000Z",
+      "note": ""
+    },
+    {
+      "id": "tx_1792508660797",
+      "walletId": "w_bpm_main",
+      "amount": -8,
+      "type": "ACCOUNT_FEE",
+      "date": "2026-10-20T10:00:00.000Z",
+      "note": ""
+    },
+    {
+      "id": "tx_1792927646374",
+      "walletId": "w_bpm_card",
+      "amount": -100,
+      "type": "EXPENSE",
+      "date": "2026-10-25T11:00:00.000Z",
+      "note": ""
+    },
+    {
+      "id": "tx_1792956716965",
+      "walletId": "w_bpm_card",
+      "amount": -400,
+      "type": "EXPENSE",
+      "date": "2026-10-25T11:00:00.000Z",
+      "note": ""
+    },
+    {
+      "id": "tx_1793000775147",
+      "walletId": "w_revolut_main",
+      "amount": -150,
+      "type": "EXPENSE",
+      "date": "2026-10-26T11:00:00.000Z",
+      "note": ""
+    },
+    {
+      "id": "tx_1793000781181",
+      "walletId": "w_revolut_main",
+      "amount": -10,
+      "type": "EXPENSE",
+      "date": "2026-10-26T11:00:00.000Z",
+      "note": ""
+    },
+    {
+      "id": "tx_1793087918593",
+      "walletId": "w_bpm_main",
+      "amount": 3050,
+      "type": "INCOME",
+      "date": "2026-10-27T11:00:00.000Z",
+      "note": "Stipendio Mensile"
+    },
+    {
+      "id": "tx_1793107939432",
+      "walletId": "w_revolut_main",
+      "amount": -50,
+      "type": "EXPENSE",
+      "date": "2026-10-27T11:00:00.000Z",
+      "note": ""
+    },
+    {
+      "id": "tx_1793107947877",
+      "walletId": "w_revolut_main",
+      "amount": -20,
+      "type": "EXPENSE",
+      "date": "2026-10-27T11:00:00.000Z",
+      "note": ""
+    },
+    {
+      "id": "tx_1793119619027",
+      "walletId": "w_tr_main",
+      "amount": -1832,
+      "type": "EXPENSE",
+      "date": "2026-10-27T11:00:00.000Z",
+      "note": "totale mese"
+    },
+    {
+      "id": "tx_1793219831276",
+      "walletId": "w_bpm_main",
+      "amount": 284.38,
+      "type": "INTEREST",
+      "date": "2026-10-28T09:00:00.000Z",
+      "note": "Cedola BTP Valore 2032 (IT0005672024) - Stacco 28/10/2026"
+    },
+    {
+      "id": "tx_1793219862814",
+      "walletId": "w_revolut_main",
+      "amount": -41,
+      "type": "EXPENSE",
+      "date": "2026-10-28T11:00:00.000Z",
+      "note": ""
+    },
+    {
+      "id": "tx_1793348095478",
+      "walletId": "w_revolut_main",
+      "amount": -84,
+      "type": "EXPENSE",
+      "date": "2026-10-30T11:00:00.000Z",
+      "note": ""
+    },
+    {
+      "id": "tx_1793348119401",
+      "walletId": "w_revolut_main",
+      "amount": -19,
+      "type": "EXPENSE",
+      "date": "2026-10-30T11:00:00.000Z",
+      "note": ""
+    },
+    {
+      "id": "tx_1793457936344",
+      "walletId": "w_revolut_main",
+      "amount": -70,
+      "type": "EXPENSE",
+      "date": "2026-10-31T11:00:00.000Z",
+      "note": ""
+    },
+    {
+      "id": "tx_1793529775485",
+      "walletId": "w_revolut_savings",
+      "amount": 30,
+      "type": "INTEREST",
+      "date": "2026-10-31T11:00:00.000Z",
+      "note": "Cedole BTP / Interessi"
+    },
+    {
+      "id": "tx_1793530163184_out",
+      "walletId": "w_bpm_card",
+      "destinationWalletId": "w_revolut_main",
+      "amount": -2000,
+      "type": "TRANSFER",
+      "date": "2026-10-01T10:00:00.000Z",
+      "note": "Trasferimento in uscita",
+      "linkedTransactionId": "tx_1793530163184_in"
+    },
+    {
+      "id": "tx_1793530163184_in",
+      "walletId": "w_revolut_main",
+      "sourceWalletId": "w_bpm_card",
+      "amount": 2000,
+      "type": "TRANSFER",
+      "date": "2026-10-01T10:00:00.000Z",
+      "note": "Trasferimento in entrata",
+      "linkedTransactionId": "tx_1793530163184_out"
+    },
+    {
+      "id": "tx_1793530994833_out",
+      "walletId": "w_bpm_card",
+      "destinationWalletId": "w_revolut_main",
+      "amount": -2000,
+      "type": "TRANSFER",
+      "date": "2026-11-01T11:00:00.000Z",
+      "note": "Trasferimento in uscita",
+      "linkedTransactionId": "tx_1793530994833_in"
+    },
+    {
+      "id": "tx_1793530994833_in",
+      "walletId": "w_revolut_main",
+      "sourceWalletId": "w_bpm_card",
+      "amount": 2000,
+      "type": "TRANSFER",
+      "date": "2026-11-01T11:00:00.000Z",
+      "note": "Trasferimento in entrata",
+      "linkedTransactionId": "tx_1793530994833_out"
+    },
+    {
+      "id": "tx_1793531006789_out",
+      "walletId": "w_revolut_main",
+      "destinationWalletId": "w_revolut_savings",
+      "amount": -1500,
+      "type": "TRANSFER",
+      "date": "2026-11-01T11:00:00.000Z",
+      "note": "Trasferimento in uscita",
+      "linkedTransactionId": "tx_1793531006789_in"
+    },
+    {
+      "id": "tx_1793531006789_in",
+      "walletId": "w_revolut_savings",
+      "sourceWalletId": "w_revolut_main",
+      "amount": 1500,
+      "type": "TRANSFER",
+      "date": "2026-11-01T11:00:00.000Z",
+      "note": "Trasferimento in entrata",
+      "linkedTransactionId": "tx_1793531006789_out"
+    },
+    {
+      "id": "tx_1793606091874_out",
+      "walletId": "w_bpm_main",
+      "destinationWalletId": "w_bpm_card",
+      "amount": -2537,
+      "type": "TRANSFER",
+      "date": "2026-10-15T10:00:00.000Z",
+      "note": "Saldo Estratto Conto Carta di Credito BPM",
+      "linkedTransactionId": "tx_1793606091874_in"
+    },
+    {
+      "id": "tx_1793606091874_in",
+      "walletId": "w_bpm_card",
+      "sourceWalletId": "w_bpm_main",
+      "amount": 2537,
+      "type": "TRANSFER",
+      "date": "2026-10-15T10:00:00.000Z",
+      "note": "Saldo Estratto Conto Carta di Credito BPM",
+      "linkedTransactionId": "tx_1793606091874_out"
+    },
+    {
+      "id": "tx_1793606113876",
+      "walletId": "w_bpm_card",
+      "amount": -1000,
+      "type": "EXPENSE",
+      "date": "2026-11-02T11:00:00.000Z",
+      "note": ""
+    },
+    {
+      "id": "tx_1793606629418",
+      "walletId": "w_tr_main",
+      "amount": 93,
+      "type": "INTEREST",
+      "date": "2026-10-31T11:00:00.000Z",
+      "note": "Cedole BTP / Interessi"
+    },
+    {
+      "id": "tx_1794210413187_out",
+      "walletId": "w_revolut_savings",
+      "destinationWalletId": "w_revolut_main",
+      "amount": -1000,
+      "type": "TRANSFER",
+      "date": "2026-11-09T11:00:00.000Z",
+      "note": "Trasferimento in uscita",
+      "linkedTransactionId": "tx_1794210413187_in"
+    },
+    {
+      "id": "tx_1794210413187_in",
+      "walletId": "w_revolut_main",
+      "sourceWalletId": "w_revolut_savings",
+      "amount": 1000,
+      "type": "TRANSFER",
+      "date": "2026-11-09T11:00:00.000Z",
+      "note": "Trasferimento in entrata",
+      "linkedTransactionId": "tx_1794210413187_out"
+    },
+    {
+      "id": "tx_1794210477962",
+      "walletId": "w_revolut_main",
+      "amount": -1180,
+      "type": "EXPENSE",
+      "date": "2026-11-09T11:00:00.000Z",
+      "note": ""
+    },
+    {
+      "id": "tx_balance_adjustment_1794210549303",
+      "walletId": "w_revolut_savings",
+      "amount": 205,
+      "type": "BALANCE_ADJUSTMENT",
+      "date": "2026-11-09T07:49:09.303Z",
+      "note": "Rettifica saldo contabile"
+    },
+    {
+      "id": "tx_1794304831565",
+      "walletId": "w_bpm_main",
+      "amount": -8,
+      "type": "ACCOUNT_FEE",
+      "date": "2026-11-10T09:00:00.000Z",
+      "note": "Canone Mensile Conto BPM"
+    },
+    {
+      "id": "tx_1794316194090",
+      "walletId": "w_revolut_main",
+      "amount": -280,
+      "type": "EXPENSE",
+      "date": "2026-11-10T11:00:00.000Z",
+      "note": "fisio"
+    },
+    {
+      "id": "tx_1794666766618_w116",
+      "walletId": "w_revolut_savings",
+      "amount": 19300,
+      "type": "INCOME",
+      "date": "2026-11-14T11:00:00.000Z",
+      "note": ""
+    },
+    {
+      "id": "tx_1794666774725_c60s",
+      "walletId": "w_revolut_main",
+      "amount": 700,
+      "type": "INCOME",
+      "date": "2026-11-14T11:00:00.000Z",
+      "note": ""
+    },
+    {
+      "id": "tx_1794666780568_fzdq",
+      "walletId": "w_bpm_main",
+      "amount": 5000,
+      "type": "INCOME",
+      "date": "2026-11-14T11:00:00.000Z",
+      "note": ""
+    },
+    {
+      "id": "tx_1794821987049_rwfg",
+      "walletId": "w_revolut_main",
+      "amount": -350,
+      "type": "EXPENSE",
+      "date": "2026-11-16T11:00:00.000Z",
+      "note": "condominio"
+    },
+    {
+      "id": "tx_1794822027210_6r6p",
+      "walletId": "w_revolut_main",
+      "amount": -60,
+      "type": "EXPENSE",
+      "date": "2026-11-16T11:00:00.000Z",
+      "note": ""
+    },
+    {
+      "id": "tx_1794827141863_wn60_out",
+      "walletId": "w_tr_main",
+      "destinationWalletId": "w_pac_main",
+      "amount": -1000,
+      "type": "TRANSFER",
+      "date": "2026-11-16T11:05:41.863Z",
+      "note": "Ordine PAC (TRADEREPUBLIC)",
+      "linkedTransactionId": "tx_1794827141863_wn60_in"
+    },
+    {
+      "id": "tx_1794827141863_wn60_in",
+      "walletId": "w_pac_main",
+      "sourceWalletId": "w_tr_main",
+      "amount": 1000,
+      "type": "TRANSFER",
+      "date": "2026-11-16T11:05:41.863Z",
+      "note": "Ordine PAC (TRADEREPUBLIC)",
+      "linkedTransactionId": "tx_1794827141863_wn60_out"
+    },
+    {
+      "id": "tx_1794838335957_29w6_out",
+      "walletId": "w_revolut_main",
+      "destinationWalletId": "w_bbva_main",
+      "amount": -300,
+      "type": "TRANSFER",
+      "date": "2026-11-16T11:00:00.000Z",
+      "note": "Trasferimento in uscita",
+      "linkedTransactionId": "tx_1794838335957_29w6_in"
+    },
+    {
+      "id": "tx_1794838335957_29w6_in",
+      "walletId": "w_bbva_main",
+      "sourceWalletId": "w_revolut_main",
+      "amount": 300,
+      "type": "TRANSFER",
+      "date": "2026-11-16T11:00:00.000Z",
+      "note": "Trasferimento in entrata",
+      "linkedTransactionId": "tx_1794838335957_29w6_out"
+    },
+    {
+      "id": "tx_1794863733447_li8z_out",
+      "walletId": "w_revolut_savings",
+      "destinationWalletId": "w_bbva_main",
+      "amount": -600,
+      "type": "TRANSFER",
+      "date": "2026-11-16T11:00:00.000Z",
+      "note": "Trasferimento in uscita",
+      "linkedTransactionId": "tx_1794863733447_li8z_in"
+    },
+    {
+      "id": "tx_1794863733447_li8z_in",
+      "walletId": "w_bbva_main",
+      "sourceWalletId": "w_revolut_savings",
+      "amount": 600,
+      "type": "TRANSFER",
+      "date": "2026-11-16T11:00:00.000Z",
+      "note": "Trasferimento in entrata",
+      "linkedTransactionId": "tx_1794863733447_li8z_out"
+    },
+    {
+      "id": "tx_1794905387018_mm8t_out",
+      "walletId": "w_tr_main",
+      "destinationWalletId": "w_bbva_main",
+      "amount": -2000,
+      "type": "TRANSFER",
+      "date": "2026-11-17T11:00:00.000Z",
+      "note": "Trasferimento in uscita",
+      "linkedTransactionId": "tx_1794905387018_mm8t_in"
+    },
+    {
+      "id": "tx_1794905387018_mm8t_in",
+      "walletId": "w_bbva_main",
+      "sourceWalletId": "w_tr_main",
+      "amount": 2000,
+      "type": "TRANSFER",
+      "date": "2026-11-17T11:00:00.000Z",
+      "note": "Trasferimento in entrata",
+      "linkedTransactionId": "tx_1794905387018_mm8t_out"
+    },
+    {
+      "id": "tx_1794905399680_xzm3_out",
+      "walletId": "w_bbva_main",
+      "destinationWalletId": "w_bpm_main",
+      "amount": -100,
+      "type": "TRANSFER",
+      "date": "2026-11-17T11:00:00.000Z",
+      "note": "Trasferimento in uscita",
+      "linkedTransactionId": "tx_1794905399680_xzm3_in"
+    },
+    {
+      "id": "tx_1794905399680_xzm3_in",
+      "walletId": "w_bpm_main",
+      "sourceWalletId": "w_bbva_main",
+      "amount": 100,
+      "type": "TRANSFER",
+      "date": "2026-11-17T11:00:00.000Z",
+      "note": "Trasferimento in entrata",
+      "linkedTransactionId": "tx_1794905399680_xzm3_out"
+    },
+    {
+      "id": "tx_1794909072032_mdyr_out",
+      "walletId": "w_revolut_savings",
+      "destinationWalletId": "w_bbva_main",
+      "amount": -26500,
+      "type": "TRANSFER",
+      "date": "2026-11-17T11:00:00.000Z",
+      "note": "Trasferimento in uscita",
+      "linkedTransactionId": "tx_1794909072032_mdyr_in"
+    },
+    {
+      "id": "tx_1794909072032_mdyr_in",
+      "walletId": "w_bbva_main",
+      "sourceWalletId": "w_revolut_savings",
+      "amount": 26500,
+      "type": "TRANSFER",
+      "date": "2026-11-17T11:00:00.000Z",
+      "note": "Trasferimento in entrata",
+      "linkedTransactionId": "tx_1794909072032_mdyr_out"
+    },
+    {
+      "id": "tx_1794909081096_xs09_out",
+      "walletId": "w_bbva_main",
+      "destinationWalletId": "w_bpm_main",
+      "amount": -100,
+      "type": "TRANSFER",
+      "date": "2026-11-17T11:00:00.000Z",
+      "note": "Trasferimento in uscita",
+      "linkedTransactionId": "tx_1794909081096_xs09_in"
+    },
+    {
+      "id": "tx_1794909081096_xs09_in",
+      "walletId": "w_bpm_main",
+      "sourceWalletId": "w_bbva_main",
+      "amount": 100,
+      "type": "TRANSFER",
+      "date": "2026-11-17T11:00:00.000Z",
+      "note": "Trasferimento in entrata",
+      "linkedTransactionId": "tx_1794909081096_xs09_out"
+    },
+    {
+      "id": "tx_1794926922424_ww1j_out",
+      "walletId": "w_revolut_savings",
+      "destinationWalletId": "w_bbva_main",
+      "amount": -2500,
+      "type": "TRANSFER",
+      "date": "2026-11-17T11:00:00.000Z",
+      "note": "Trasferimento in uscita",
+      "linkedTransactionId": "tx_1794926922424_ww1j_in"
+    },
+    {
+      "id": "tx_1794926922424_ww1j_in",
+      "walletId": "w_bbva_main",
+      "sourceWalletId": "w_revolut_savings",
+      "amount": 2500,
+      "type": "TRANSFER",
+      "date": "2026-11-17T11:00:00.000Z",
+      "note": "Trasferimento in entrata",
+      "linkedTransactionId": "tx_1794926922424_ww1j_out"
+    },
+    {
+      "id": "tx_1795117179777_pa99_out",
+      "walletId": "w_allianz_main",
+      "destinationWalletId": "w_bpm_main",
+      "amount": -800,
+      "type": "TRANSFER",
+      "date": "2026-11-19T11:00:00.000Z",
+      "note": "Trasferimento in uscita",
+      "linkedTransactionId": "tx_1795117179777_pa99_in"
+    },
+    {
+      "id": "tx_1795117179777_pa99_in",
+      "walletId": "w_bpm_main",
+      "sourceWalletId": "w_allianz_main",
+      "amount": 800,
+      "type": "TRANSFER",
+      "date": "2026-11-19T11:00:00.000Z",
+      "note": "Trasferimento in entrata",
+      "linkedTransactionId": "tx_1795117179777_pa99_out"
+    },
+    {
+      "id": "tx_1795117204881_p435_out",
+      "walletId": "w_revolut_savings",
+      "destinationWalletId": "w_bbva_main",
+      "amount": -550,
+      "type": "TRANSFER",
+      "date": "2026-11-19T11:00:00.000Z",
+      "note": "Trasferimento in uscita",
+      "linkedTransactionId": "tx_1795117204881_p435_in"
+    },
+    {
+      "id": "tx_1795117204881_p435_in",
+      "walletId": "w_bbva_main",
+      "sourceWalletId": "w_revolut_savings",
+      "amount": 550,
+      "type": "TRANSFER",
+      "date": "2026-11-19T11:00:00.000Z",
+      "note": "Trasferimento in entrata",
+      "linkedTransactionId": "tx_1795117204881_p435_out"
+    },
+    {
+      "id": "tx_1795117248812_txu5_out",
+      "walletId": "w_revolut_savings",
+      "destinationWalletId": "w_revolut_main",
+      "amount": -450.62,
+      "type": "TRANSFER",
+      "date": "2026-11-19T11:00:00.000Z",
+      "note": "Trasferimento in uscita",
+      "linkedTransactionId": "tx_1795117248812_txu5_in"
+    },
+    {
+      "id": "tx_1795117248812_txu5_in",
+      "walletId": "w_revolut_main",
+      "sourceWalletId": "w_revolut_savings",
+      "amount": 450.62,
+      "type": "TRANSFER",
+      "date": "2026-11-19T11:00:00.000Z",
+      "note": "Trasferimento in entrata",
+      "linkedTransactionId": "tx_1795117248812_txu5_out"
+    },
+    {
+      "id": "tx_1795117263773_6hi5",
+      "walletId": "w_revolut_main",
+      "amount": -50,
+      "type": "EXPENSE",
+      "date": "2026-11-19T11:00:00.000Z",
+      "note": ""
+    },
+    {
+      "id": "tx_balance_adjustment_1795117295013",
+      "walletId": "w_allianz_main",
+      "amount": -85,
+      "type": "BALANCE_ADJUSTMENT",
+      "date": "2026-11-19T19:41:35.013Z",
+      "note": "Rettifica saldo contabile"
+    },
+    {
+      "id": "tx_1795117480327_xenb",
+      "walletId": "w_tr_main",
+      "amount": -1256,
+      "type": "EXPENSE",
+      "date": "2026-11-19T11:00:00.000Z",
+      "note": ""
+    },
+    {
+      "id": "tx_1795160807587_vt1m",
+      "walletId": "w_bpm_main",
+      "amount": 1100,
+      "type": "INCOME",
+      "date": "2026-11-20T11:00:00.000Z",
+      "note": "assicurazione"
+    },
+    {
+      "id": "tx_balance_adjustment_1795160862888",
+      "walletId": "w_bpm_main",
+      "amount": -175.38,
+      "type": "BALANCE_ADJUSTMENT",
+      "date": "2026-11-20T07:47:42.888Z",
+      "note": "Rettifica saldo contabile"
+    },
+    {
+      "id": "tx_1795426103811_4cvj_out",
+      "walletId": "w_bpm_main",
+      "destinationWalletId": "w_pension_main",
+      "amount": -5300,
+      "type": "TRANSFER",
+      "date": "2026-11-23T11:00:00.000Z",
+      "note": "Versamento Volontario Fondo Pensione (Deduzione IRPEF)",
+      "linkedTransactionId": "tx_1795426103811_4cvj_in"
+    },
+    {
+      "id": "tx_1795426103811_4cvj_in",
+      "walletId": "w_pension_main",
+      "sourceWalletId": "w_bpm_main",
+      "amount": 5300,
+      "type": "TRANSFER",
+      "date": "2026-11-23T11:00:00.000Z",
+      "note": "Versamento Volontario Fondo Pensione (Deduzione IRPEF)",
+      "linkedTransactionId": "tx_1795426103811_4cvj_out"
+    },
+    {
+      "id": "tx_1795426962849_51lx",
+      "walletId": "w_bpm_main",
+      "amount": 1100,
+      "type": "INCOME",
+      "date": "2026-11-23T11:00:00.000Z",
+      "note": ""
+    },
+    {
+      "id": "tx_1795435581292_zt9c",
+      "walletId": "w_bbva_main",
+      "amount": -280,
+      "type": "EXPENSE",
+      "date": "2026-11-23T11:00:00.000Z",
+      "note": ""
+    },
+    {
+      "id": "tx_1795435660166_izc6",
+      "walletId": "w_tr_main",
+      "amount": -280,
+      "type": "EXPENSE",
+      "date": "2026-11-23T11:00:00.000Z",
+      "note": ""
+    },
+    {
+      "id": "tx_1795508618272_05v2",
+      "walletId": "w_tr_main",
+      "amount": -140,
+      "type": "EXPENSE",
+      "date": "2026-11-24T11:00:00.000Z",
+      "note": ""
+    },
+    {
+      "id": "tx_1795696769813_rihe",
+      "walletId": "w_revolut_main",
+      "amount": -180,
+      "type": "EXPENSE",
+      "date": "2026-11-26T11:00:00.000Z",
+      "note": ""
+    },
+    {
+      "id": "tx_1795696810135_d3kw",
+      "walletId": "w_tr_main",
+      "amount": -200,
+      "type": "EXPENSE",
+      "date": "2026-11-26T11:00:00.000Z",
+      "note": ""
+    },
+    {
+      "id": "tx_1795696817167_vcrh",
+      "walletId": "w_tr_main",
+      "amount": -60,
+      "type": "EXPENSE",
+      "date": "2026-11-26T11:00:00.000Z",
+      "note": ""
+    },
+    {
+      "id": "tx_1795696850774_5gxs",
+      "walletId": "w_revolut_main",
+      "amount": -15,
+      "type": "EXPENSE",
+      "date": "2026-11-26T11:00:00.000Z",
+      "note": ""
+    },
+    {
+      "id": "tx_1795715977468_wchn",
+      "walletId": "w_tr_main",
+      "amount": -105,
+      "type": "EXPENSE",
+      "date": "2026-11-26T11:00:00.000Z",
+      "note": ""
+    },
+    {
+      "id": "tx_1795769873419_2zrq",
+      "walletId": "w_bpm_main",
+      "amount": 3140,
+      "type": "INCOME",
+      "date": "2026-11-27T11:00:00.000Z",
+      "note": "Stipendio Mensile"
+    },
+    {
+      "id": "tx_1795877211127_1vc0_out",
+      "walletId": "w_tr_main",
+      "destinationWalletId": "w_revolut_main",
+      "amount": -300,
+      "type": "TRANSFER",
+      "date": "2026-11-28T11:00:00.000Z",
+      "note": "Trasferimento in uscita",
+      "linkedTransactionId": "tx_1795877211127_1vc0_in"
+    },
+    {
+      "id": "tx_1795877211127_1vc0_in",
+      "walletId": "w_revolut_main",
+      "sourceWalletId": "w_tr_main",
+      "amount": 300,
+      "type": "TRANSFER",
+      "date": "2026-11-28T11:00:00.000Z",
+      "note": "Trasferimento in entrata",
+      "linkedTransactionId": "tx_1795877211127_1vc0_out"
+    },
+    {
+      "id": "tx_1795877295956_xntc",
+      "walletId": "w_revolut_main",
+      "amount": -380,
+      "type": "EXPENSE",
+      "date": "2026-11-28T11:00:00.000Z",
+      "note": ""
+    },
+    {
+      "id": "tx_1796024263979_6qw0",
+      "walletId": "w_bpm_main",
+      "amount": -357,
+      "type": "EXPENSE",
+      "date": "2026-11-30T11:00:00.000Z",
+      "note": "telepass"
+    },
+    {
+      "id": "tx_1796024317277_437o",
+      "walletId": "w_revolut_main",
+      "amount": -66,
+      "type": "EXPENSE",
+      "date": "2026-11-30T11:00:00.000Z",
+      "note": ""
+    },
+    {
+      "id": "tx_1796032533690_wymz",
+      "walletId": "w_tr_main",
+      "amount": -150,
+      "type": "EXPENSE",
+      "date": "2026-11-30T11:00:00.000Z",
+      "note": ""
+    },
+    {
+      "id": "tx_1796032560522_jb5d",
+      "walletId": "w_revolut_main",
+      "amount": -20,
+      "type": "EXPENSE",
+      "date": "2026-11-30T11:00:00.000Z",
+      "note": ""
+    },
+    {
+      "id": "tx_1796036633896_jmgg_out",
+      "walletId": "w_bpm_main",
+      "destinationWalletId": "w_bbva_main",
+      "amount": -6600,
+      "type": "TRANSFER",
+      "date": "2026-11-30T11:00:00.000Z",
+      "note": "Trasferimento in uscita",
+      "linkedTransactionId": "tx_1796036633896_jmgg_in"
+    },
+    {
+      "id": "tx_1796036633896_jmgg_in",
+      "walletId": "w_bbva_main",
+      "sourceWalletId": "w_bpm_main",
+      "amount": 6600,
+      "type": "TRANSFER",
+      "date": "2026-11-30T11:00:00.000Z",
+      "note": "Trasferimento in entrata",
+      "linkedTransactionId": "tx_1796036633896_jmgg_out"
+    },
+    {
+      "id": "tx_1796036980706_apix",
+      "walletId": "w_bpm_main",
+      "amount": 150,
+      "type": "INCOME",
+      "date": "2026-11-30T11:00:00.000Z",
+      "note": "quas"
+    },
+    {
+      "id": "tx_1796111706702_6kbf_out",
+      "walletId": "w_bpm_card",
+      "destinationWalletId": "w_revolut_main",
+      "amount": -600,
+      "type": "TRANSFER",
+      "date": "2026-12-01T11:00:00.000Z",
+      "note": "Trasferimento in uscita",
+      "linkedTransactionId": "tx_1796111706702_6kbf_in"
+    },
+    {
+      "id": "tx_1796111706702_6kbf_in",
+      "walletId": "w_revolut_main",
+      "sourceWalletId": "w_bpm_card",
+      "amount": 600,
+      "type": "TRANSFER",
+      "date": "2026-12-01T11:00:00.000Z",
+      "note": "Trasferimento in entrata",
+      "linkedTransactionId": "tx_1796111706702_6kbf_out"
+    },
+    {
+      "id": "tx_1796111736297_prj9_out",
+      "walletId": "w_bpm_card",
+      "destinationWalletId": "w_bbva_main",
+      "amount": -500,
+      "type": "TRANSFER",
+      "date": "2026-12-01T11:00:00.000Z",
+      "note": "Trasferimento in uscita",
+      "linkedTransactionId": "tx_1796111736297_prj9_in"
+    },
+    {
+      "id": "tx_1796111736297_prj9_in",
+      "walletId": "w_bbva_main",
+      "sourceWalletId": "w_bpm_card",
+      "amount": 500,
+      "type": "TRANSFER",
+      "date": "2026-12-01T11:00:00.000Z",
+      "note": "Trasferimento in entrata",
+      "linkedTransactionId": "tx_1796111736297_prj9_out"
+    },
+    {
+      "id": "tx_1796111906508_xm2s",
+      "walletId": "w_tr_main",
+      "amount": 82,
+      "type": "INTEREST",
+      "date": "2026-11-30T11:00:00.000Z",
+      "note": "Interessi Mensili Trade Republic (2.5% lordo - Netto 26%)"
+    },
+    {
+      "id": "tx_1796116761884_092y",
+      "walletId": "w_revolut_main",
+      "amount": -273,
+      "type": "EXPENSE",
+      "date": "2026-12-01T11:00:00.000Z",
+      "note": ""
+    },
+    {
+      "id": "tx_1796116766185_xkzv",
+      "walletId": "w_revolut_main",
+      "amount": -280,
+      "type": "EXPENSE",
+      "date": "2026-12-01T11:00:00.000Z",
+      "note": ""
+    },
+    {
+      "id": "tx_1796116772699_w6xm",
+      "walletId": "w_revolut_main",
+      "amount": -16,
+      "type": "EXPENSE",
+      "date": "2026-12-01T11:00:00.000Z",
+      "note": ""
+    },
+    {
+      "id": "tx_1796132297053_6ieh_out",
+      "walletId": "w_tr_main",
+      "destinationWalletId": "w_bbva_main",
+      "amount": -10000,
+      "type": "TRANSFER",
+      "date": "2026-12-01T11:00:00.000Z",
+      "note": "Trasferimento in uscita",
+      "linkedTransactionId": "tx_1796132297053_6ieh_in"
+    },
+    {
+      "id": "tx_1796132297053_6ieh_in",
+      "walletId": "w_bbva_main",
+      "sourceWalletId": "w_tr_main",
+      "amount": 10000,
+      "type": "TRANSFER",
+      "date": "2026-12-01T11:00:00.000Z",
+      "note": "Trasferimento in entrata",
+      "linkedTransactionId": "tx_1796132297053_6ieh_out"
+    },
+    {
+      "id": "tx_1796132642973_e848_out",
+      "walletId": "w_bpm_card",
+      "destinationWalletId": "w_revolut_main",
+      "amount": -1300,
+      "type": "TRANSFER",
+      "date": "2026-12-01T11:00:00.000Z",
+      "note": "Trasferimento in uscita",
+      "linkedTransactionId": "tx_1796132642973_e848_in"
+    },
+    {
+      "id": "tx_1796132642973_e848_in",
+      "walletId": "w_revolut_main",
+      "sourceWalletId": "w_bpm_card",
+      "amount": 1300,
+      "type": "TRANSFER",
+      "date": "2026-12-01T11:00:00.000Z",
+      "note": "Trasferimento in entrata",
+      "linkedTransactionId": "tx_1796132642973_e848_out"
+    },
+    {
+      "id": "tx_1796133434521_ddu3_out",
+      "walletId": "w_revolut_main",
+      "destinationWalletId": "w_bbva_main",
+      "amount": -1000,
+      "type": "TRANSFER",
+      "date": "2026-12-01T11:00:00.000Z",
+      "note": "Trasferimento in uscita",
+      "linkedTransactionId": "tx_1796133434521_ddu3_in"
+    },
+    {
+      "id": "tx_1796133434521_ddu3_in",
+      "walletId": "w_bbva_main",
+      "sourceWalletId": "w_revolut_main",
+      "amount": 1000,
+      "type": "TRANSFER",
+      "date": "2026-12-01T11:00:00.000Z",
+      "note": "Trasferimento in entrata",
+      "linkedTransactionId": "tx_1796133434521_ddu3_out"
+    },
+    {
+      "id": "tx_1796315535509_5rc6",
+      "walletId": "w_bpm_main",
+      "amount": -214,
+      "type": "EXPENSE",
+      "date": "2026-12-03T11:00:00.000Z",
+      "note": "luce"
+    },
+    {
+      "id": "tx_1796315542149_w0wk",
+      "walletId": "w_bpm_main",
+      "amount": -69,
+      "type": "EXPENSE",
+      "date": "2026-12-03T11:00:00.000Z",
+      "note": "gas"
+    },
+    {
+      "id": "tx_1796315757989_z2j1",
+      "walletId": "w_bbva_main",
+      "amount": 36,
+      "type": "INTEREST",
+      "date": "2026-11-30T11:00:00.000Z",
+      "note": "Interessi Mensili BBVA (4% lordo - Netto 26%)"
+    },
+    {
+      "id": "tx_1796315776814_i98i_out",
+      "walletId": "w_tr_main",
+      "destinationWalletId": "w_bbva_main",
+      "amount": -10000,
+      "type": "TRANSFER",
+      "date": "2026-11-03T11:00:00.000Z",
+      "note": "Trasferimento in uscita",
+      "linkedTransactionId": "tx_1796315776814_i98i_in"
+    },
+    {
+      "id": "tx_1796315776814_i98i_in",
+      "walletId": "w_bbva_main",
+      "sourceWalletId": "w_tr_main",
+      "amount": 10000,
+      "type": "TRANSFER",
+      "date": "2026-11-03T11:00:00.000Z",
+      "note": "Trasferimento in entrata",
+      "linkedTransactionId": "tx_1796315776814_i98i_out"
+    },
+    {
+      "id": "tx_1796373993295_fe5o_out",
+      "walletId": "w_tr_main",
+      "destinationWalletId": "w_bbva_main",
+      "amount": -5000,
+      "type": "TRANSFER",
+      "date": "2026-12-04T11:00:00.000Z",
+      "note": "Trasferimento in uscita",
+      "linkedTransactionId": "tx_1796373993295_fe5o_in"
+    },
+    {
+      "id": "tx_1796373993295_fe5o_in",
+      "walletId": "w_bbva_main",
+      "sourceWalletId": "w_tr_main",
+      "amount": 5000,
+      "type": "TRANSFER",
+      "date": "2026-12-04T11:00:00.000Z",
+      "note": "Trasferimento in entrata",
+      "linkedTransactionId": "tx_1796373993295_fe5o_out"
+    },
+    {
+      "id": "tx_1796375392117_rlta",
+      "walletId": "w_bbva_main",
+      "amount": -220,
+      "type": "EXPENSE",
+      "date": "2026-12-04T11:00:00.000Z",
+      "note": "tari"
+    },
+    {
+      "id": "tx_1796418635857_c97n_out",
+      "walletId": "w_bpm_card",
+      "destinationWalletId": "w_bbva_main",
+      "amount": -400,
+      "type": "TRANSFER",
+      "date": "2026-12-04T11:00:00.000Z",
+      "note": "Trasferimento in uscita",
+      "linkedTransactionId": "tx_1796418635857_c97n_in"
+    },
+    {
+      "id": "tx_1796418635857_c97n_in",
+      "walletId": "w_bbva_main",
+      "sourceWalletId": "w_bpm_card",
+      "amount": 400,
+      "type": "TRANSFER",
+      "date": "2026-12-04T11:00:00.000Z",
+      "note": "Trasferimento in entrata",
+      "linkedTransactionId": "tx_1796418635857_c97n_out"
+    },
+    {
+      "id": "tx_1796726453637_mhhr",
+      "walletId": "w_revolut_main",
+      "amount": -120,
+      "type": "EXPENSE",
+      "date": "2026-12-08T11:00:00.000Z",
+      "note": ""
+    },
+    {
+      "id": "tx_1796726483063_qujl",
+      "walletId": "w_tr_main",
+      "amount": -1700,
+      "type": "EXPENSE",
+      "date": "2026-12-08T11:00:00.000Z",
+      "note": ""
+    },
+    {
+      "id": "tx_1796759307174_kggv_out",
+      "walletId": "w_tr_main",
+      "destinationWalletId": "w_revolut_main",
+      "amount": -400,
+      "type": "TRANSFER",
+      "date": "2026-12-08T11:00:00.000Z",
+      "note": "Trasferimento in uscita",
+      "linkedTransactionId": "tx_1796759307174_kggv_in"
+    },
+    {
+      "id": "tx_1796759307174_kggv_in",
+      "walletId": "w_revolut_main",
+      "sourceWalletId": "w_tr_main",
+      "amount": 400,
+      "type": "TRANSFER",
+      "date": "2026-12-08T11:00:00.000Z",
+      "note": "Trasferimento in entrata",
+      "linkedTransactionId": "tx_1796759307174_kggv_out"
+    },
+    {
+      "id": "tx_1796759330655_yctv",
+      "walletId": "w_revolut_main",
+      "amount": -500,
+      "type": "EXPENSE",
+      "date": "2026-12-08T11:00:00.000Z",
+      "note": ""
+    }
+  ]
 }
