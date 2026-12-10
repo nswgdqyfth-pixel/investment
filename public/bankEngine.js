@@ -674,29 +674,47 @@ export function calculateRecordedInterest(transactions = []) {
     }, 0);
 }
 
-export function calculateConsolidatedPassiveIncome(wallets = [], year = new Date().getFullYear()) {
+export function calculateConsolidatedPassiveIncome(wallets = [], yearOrDate = new Date(), btpPortfolio = null) {
     // 1. Dettaglio Cedole BTP Valore (tassazione agevolata 12.5%)
-    const btpDetails = BTP_COUPON_SCHEDULES.map(btp => {
-        const netQuarterly = btp.getNetCoupon(year);
-        const netAnnual = Math.round(netQuarterly * 4 * 100) / 100;
-        let grossRate = 0;
-        if (btp.id === 'btp1') grossRate = year <= 2026 ? 4.10 : 4.50;
-        else if (btp.id === 'btp2') grossRate = year >= 2031 ? 4.00 : (year >= 2029 ? 3.10 : 2.60);
-        else if (btp.id === 'btp3') grossRate = year >= 2031 ? 4.75 : (year >= 2029 ? 4.20 : 3.75);
-        const grossAnnual = Math.round(btp.nominal * (grossRate / 100) * 100) / 100;
-        const netYield = Math.round(((netAnnual / btp.nominal) * 100) * 100) / 100;
-        return {
-            id: btp.id,
-            name: btp.name,
-            isin: btp.isin,
-            nominal: btp.nominal,
-            grossRate,
-            netQuarterly,
-            netAnnual,
-            grossAnnual,
-            netYield
-        };
-    });
+    // Se viene passato un Date (default: oggi), usa il tasso Step-Up della prossima cedola in maturazione
+    // così Cockpit, Analytics e CFO Metrics mostrano sempre lo stesso dato coerente.
+    // Se viene passato un anno intero esplicito (es. 2026), calcola per quell'anno di calendario.
+    const useDateMode = yearOrDate instanceof Date;
+    const year = useDateMode ? yearOrDate.getFullYear() : Number(yearOrDate);
+    const btpDetails = useDateMode
+        ? getActiveBtpSummary(yearOrDate, btpPortfolio).items.map(item => {
+            const grossAnnual = item.isActive ? Math.round(item.nominal * (item.grossRate / 100) * 100) / 100 : 0;
+            const netYield = item.nominal > 0 ? Math.round(((item.netAnnual / item.nominal) * 100) * 100) / 100 : 0;
+            return {
+                id: item.id,
+                name: item.name,
+                isin: item.isin,
+                nominal: item.isActive ? item.nominal : 0,
+                grossRate: item.grossRate,
+                netQuarterly: item.netQuarterly,
+                netAnnual: item.netAnnual,
+                grossAnnual,
+                netYield
+            };
+        })
+        : BTP_COUPON_SCHEDULES.map(btp => {
+            const netQuarterly = btp.getNetCoupon(year);
+            const netAnnual = Math.round(netQuarterly * 4 * 100) / 100;
+            const grossRate = getBtpGrossRateForYear(btp.id, year);
+            const grossAnnual = Math.round(btp.nominal * (grossRate / 100) * 100) / 100;
+            const netYield = Math.round(((netAnnual / btp.nominal) * 100) * 100) / 100;
+            return {
+                id: btp.id,
+                name: btp.name,
+                isin: btp.isin,
+                nominal: btp.nominal,
+                grossRate,
+                netQuarterly,
+                netAnnual,
+                grossAnnual,
+                netYield
+            };
+        });
 
     const totalBtpNominal = btpDetails.reduce((sum, b) => sum + b.nominal, 0);
     const totalBtpAnnualNet = Math.round(btpDetails.reduce((sum, b) => sum + b.netAnnual, 0) * 100) / 100;
@@ -1688,7 +1706,7 @@ export function calculateCfoMetrics(wallets = [], transactions = []) {
         ? Math.round(((latestActiveMonth.totalIncome - latestActiveMonth.totalExpense) / latestActiveMonth.totalIncome) * 1000) / 10
         : 0;
 
-    const passiveIncome = calculateConsolidatedPassiveIncome(wallets, new Date().getFullYear());
+    const passiveIncome = calculateConsolidatedPassiveIncome(wallets, new Date());
 
     // Tax Shield IRPEF (aliquota massima 43% dell'utente): l'interesse fiscale differito che va all'anno successivo
     const irpefShieldRecovered = pension.nextYearTaxRefund;

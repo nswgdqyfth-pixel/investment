@@ -675,6 +675,15 @@ describe('Investment Agent - BankEngine Unit Tests', () => {
         expect(summary.items[2].netQuarterly).toBe(246.09);
         expect(summary.totalAnnualNet).toBe(2909.40);
     });
+
+    it('should align calculateConsolidatedPassiveIncome with active step-up rates when given a Date', () => {
+        const res = calculateConsolidatedPassiveIncome([], new Date('2026-12-10T15:00:00'));
+        expect(res.totalBtpNominal).toBe(100000);
+        expect(res.totalBtpQuarterlyNet).toBe(727.35);
+        expect(res.totalBtpAnnualNet).toBe(2909.40);
+        expect(res.totalBtpMonthlyNet).toBe(242.45);
+        expect(res.btpWeightedNetYield).toBe(2.91);
+    });
 });
 
 

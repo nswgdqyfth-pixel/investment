@@ -6438,7 +6438,7 @@ function renderInstitutionType(type) {
 
         if (totalInvEl) totalInvEl.textContent = formatEuro(otherInvested);
         if (totalValEl) totalValEl.textContent = formatEuro(otherValue);
-        if (totalCouponsEl) totalCouponsEl.textContent = `~€ 2.839,38 / anno`;
+        if (totalCouponsEl) totalCouponsEl.textContent = `~${formatEuro(getActiveBtpSummary(new Date(), portfolioData?.btp).totalAnnualNet)} / anno`;
 
         // Render BTP Table
         const btpTbody = document.getElementById('other-btp-history-tbody');
@@ -7079,7 +7079,7 @@ function renderInstitutionType(type) {
         const gridEl = document.getElementById('analytics-metrics-grid');
         if (gridEl) {
             const anaWallets = BankEngine.getWallets(true);
-            const anaPassive = calculateConsolidatedPassiveIncome(anaWallets, new Date().getFullYear());
+            const anaPassive = calculateConsolidatedPassiveIncome(anaWallets, new Date(), portfolioData?.btp);
             const eqVal = globalDecomposed.equity || 0;
             const boVal = globalDecomposed.bond || 0;
             const btpVal = btpNominalVal;
@@ -7928,7 +7928,7 @@ function renderInstitutionType(type) {
             const bpmBolloFee = 34.20;
 
             // Calcolo unificato rendita passiva (Cedole BTP + Interessi Conti)
-            const passiveIncome = calculateConsolidatedPassiveIncome(wallets, currentYear);
+            const passiveIncome = calculateConsolidatedPassiveIncome(wallets, new Date(), portfolioData?.btp);
 
             advisoryContainer.innerHTML = `
                 <div class="glass-panel" style="padding: 1.5rem; border-top: 4px solid #10b981; background: linear-gradient(135deg, rgba(255,255,255,0.02) 0%, rgba(16,185,129,0.04) 100%);">
